@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0B3D2E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GetRight" />
   <meta name="description" content="GetRight — Powered by IACT Universal Autonomous Economic Platform (5 Languages, 6 Domains, Zero-Error Double-Entry Ledger)" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
@@ -115,6 +118,12 @@
 
     .pill-btn:hover { border-color: var(--gold); }
     .pill-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+    .pill-btn.install-cta {
+      background: linear-gradient(135deg, var(--orange), #D96B00);
+      border-color: var(--gold);
+      color: #FFFFFF;
+      font-weight: 800;
+    }
     .pill-btn.danger-active { background: var(--danger-soft); border-color: var(--danger); color: #FF8A80; }
 
     main { max-width: 1120px; margin: 16px auto; padding: 0 14px; }
@@ -319,6 +328,16 @@
       box-shadow: var(--shadow);
     }
 
+    .install-step-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .install-step-box strong { color: var(--gold); display: block; margin-bottom: 4px; }
+
     .doc-preview {
       background: #FFFFFF;
       color: #111827;
@@ -369,7 +388,7 @@
         <option value="ne">नेपाली (NE)</option>
       </select>
 
-      <button class="pill-btn active" id="installAppBtn" style="display:none;" onclick="triggerInstallApp()">
+      <button class="pill-btn install-cta" id="installAppBtn" onclick="triggerInstallApp()">
         📲 <span data-i18n="install_app">އެޕް އިންސްޓޯލް</span>
       </button>
 
@@ -670,6 +689,7 @@
   </section>
 </main>
 
+<!-- 95% Confidence Gate Modal -->
 <div class="modal-backdrop" id="confidenceModal">
   <div class="modal">
     <div class="card-title">⚠️ IACT 95% Confidence Gate</div>
@@ -679,6 +699,28 @@
     <div class="row-flex mt-3" style="justify-content:flex-end;">
       <button class="btn btn-outline" onclick="closeConfidenceModal()">Cancel</button>
       <button class="btn btn-gold" onclick="confirmHighValuePost()">✅ Human Confirmed — Post</button>
+    </div>
+  </div>
+</div>
+
+<!-- App Install Guide Modal (Android & iPhone) -->
+<div class="modal-backdrop" id="installGuideModal" onclick="if(event.target===this) closeInstallGuide()">
+  <div class="modal">
+    <div class="card-title">📲 <span data-i18n="install_modal_title">GetRight އެޕް ފޯނަށް އިންސްޓޯލްކުރާނެ ގޮތް</span></div>
+    <p class="small mt-2" data-i18n="install_modal_sub">ފޯނުގެ ހޯމް ސްކްރީނަށް އެޕެއްގެ ގޮތުގައި ލުމަށް ތިރީގައިވާ ގޮތަށް ޢަމަލުކުރައްވާ:</p>
+
+    <div class="install-step-box">
+      <strong>🤖 Android (Chrome)</strong>
+      <span data-i18n="install_android">މަތީ ކަނާތްފަރާތު 3 ތިއްކަށް (⋮) ފިއްތަވާފައި "Install app" ނުވަތަ "Add to Home screen" އަށް ފިއްތަވާލައްވާ.</span>
+    </div>
+
+    <div class="install-step-box">
+      <strong>🍎 iPhone / iPad (Safari)</strong>
+      <span data-i18n="install_ios">ތިރީގައިވާ Share (⬆️) ބަޓަނަށް ފިއްތަވާފައި "Add to Home Screen" ޚިޔާރުކުރައްވާ.</span>
+    </div>
+
+    <div class="row-flex mt-3" style="justify-content:flex-end;">
+      <button class="btn btn-gold" onclick="closeInstallGuide()" data-i18n="install_close">ބަންދުކުރޭ</button>
     </div>
   </div>
 </div>
@@ -695,6 +737,11 @@ const I18N = {
     speechLang: 'dv-MV',
     brand: 'ގެޓްރައިޓް (GetRight)',
     install_app: 'އެޕް އިންސްޓޯލް',
+    install_modal_title: 'GetRight އެޕް ފޯނަށް އިންސްޓޯލްކުރާނެ ގޮތް',
+    install_modal_sub: 'ފޯނުގެ ހޯމް ސްކްރީނަށް އެޕެއްގެ ގޮތުގައި ލުމަށް ތިރީގައިވާ ގޮތަށް ޢަމަލުކުރައްވާ:',
+    install_android: 'މަތީ ކަނާތްފަރާތު 3 ތިއްކަށް (⋮) ފިއްތަވާފައި "Install app" ނުވަތަ "Add to Home screen" އަށް ފިއްތަވާލައްވާ.',
+    install_ios: 'ތިރީގައިވާ Share (⬆️) ބަޓަނަށް ފިއްތަވާފައި "Add to Home Screen" ޚިޔާރުކުރައްވާ.',
+    install_close: 'ބަންދުކުރޭ',
     whisper: 'ސައިލެންޓް',
     dom_hosp: 'ކެފޭ / ރެސްޓޯރަންޓް / ރިސޯޓް',
     dom_micro: 'އުނގުވިޔަފާރި',
@@ -741,6 +788,11 @@ const I18N = {
     speechLang: 'en-US',
     brand: 'GetRight (IACT)',
     install_app: 'Install App',
+    install_modal_title: 'Install GetRight on Your Phone',
+    install_modal_sub: 'Add GetRight to your home screen to launch full-screen like a native app:',
+    install_android: 'Tap the 3-dot menu (⋮) in the top right of Chrome, then tap "Install app" or "Add to Home screen".',
+    install_ios: 'Tap the Share button (⬆️) at the bottom of Safari, then select "Add to Home Screen".',
+    install_close: 'Close',
     whisper: 'Silent Mode',
     dom_hosp: 'Cafe / Restaurant / Resort',
     dom_micro: 'Micro / Home Trade',
@@ -787,6 +839,11 @@ const I18N = {
     speechLang: 'ar-SA',
     brand: 'غيت رايت (GetRight)',
     install_app: 'تثبيت التطبيق',
+    install_modal_title: 'تثبيت تطبيق GetRight على هاتفك',
+    install_modal_sub: 'أضف التطبيق إلى الشاشة الرئيسية لاستخدامه مباشرة بملء الشاشة:',
+    install_android: 'اضغط على القائمة (⋮) أعلى متصفح كروم ثم اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".',
+    install_ios: 'اضغط على زر المشاركة (⬆️) أسفل متصفح سفاري ثم اختر "إضافة إلى الصفحة الرئيسية".',
+    install_close: 'إغلاق',
     whisper: 'الوضع الصامت',
     dom_hosp: 'المطاعم والمنتجعات',
     dom_micro: 'الأعمال المنزلية',
@@ -833,6 +890,11 @@ const I18N = {
     speechLang: 'bn-BD',
     brand: 'গেটরাইট (GetRight)',
     install_app: 'অ্যাপ ইনস্টল',
+    install_modal_title: 'ফোনে GetRight অ্যাপ ইনস্টল করুন',
+    install_modal_sub: 'অ্যাপের মতো সরাসরি ব্যবহার করতে হোম স্ক্রিনে যুক্ত করুন:',
+    install_android: 'Chrome-এর উপরে ডানদিকে ৩-ডট মেনুতে (⋮) ট্যাপ করে "Install app" বা "Add to Home screen" নির্বাচন করুন।',
+    install_ios: 'Safari-র নিচে Share (⬆️) বাটনে ট্যাপ করে "Add to Home Screen" নির্বাচন করুন।',
+    install_close: 'বন্ধ করুন',
     whisper: 'সাইলেন্ট মোড',
     dom_hosp: 'ক্যাফে / রেস্তোরাঁ / রিসোর্ট',
     dom_micro: 'ক্ষুদ্র ব্যবসা',
@@ -879,6 +941,11 @@ const I18N = {
     speechLang: 'ne-NP',
     brand: 'गेटराइट (GetRight)',
     install_app: 'एप इन्स्टल',
+    install_modal_title: 'फोनमा GetRight एप इन्स्टल गर्नुहोस्',
+    install_modal_sub: 'एप जस्तै सिधै खोल्न होम स्क्रिनमा थप्नुहोस्:',
+    install_android: 'Chrome को माथि दायाँतिरको ३-डट (⋮) मा थिची "Install app" वा "Add to Home screen" छान्नुहोस्।',
+    install_ios: 'Safari को तल Share (⬆️) बटनमा थिची "Add to Home Screen" छान्नुहोस्।',
+    install_close: 'बन्द गर्नुहोस्',
     whisper: 'मौन मोड',
     dom_hosp: 'क्याफे / रेस्टुरेन्ट / रिसोर्ट',
     dom_micro: 'साना व्यवसाय',
@@ -1064,20 +1131,40 @@ let currentDraft = null;
 let recognition = null;
 let deferredInstallPrompt = null;
 
+// Hide Install button only when already running as an installed app
+function checkInstalledMode() {
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const btn = document.getElementById('installAppBtn');
+  if (btn && isStandalone) btn.style.display = 'none';
+}
+
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
-  const btn = document.getElementById('installAppBtn');
-  if (btn) btn.style.display = 'inline-flex';
 });
 
-async function triggerInstallApp() {
-  if (!deferredInstallPrompt) return;
-  deferredInstallPrompt.prompt();
-  await deferredInstallPrompt.userChoice;
+window.addEventListener('appinstalled', () => {
   deferredInstallPrompt = null;
   const btn = document.getElementById('installAppBtn');
   if (btn) btn.style.display = 'none';
+});
+
+async function triggerInstallApp() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    if (choice && choice.outcome === 'accepted') {
+      const btn = document.getElementById('installAppBtn');
+      if (btn) btn.style.display = 'none';
+    }
+    return;
+  }
+  document.getElementById('installGuideModal').classList.add('open');
+}
+
+function closeInstallGuide() {
+  document.getElementById('installGuideModal').classList.remove('open');
 }
 
 function defaultState() {
@@ -1745,6 +1832,7 @@ function resetDemoData() {
 }
 
 function init() {
+  checkInstalledMode();
   applyLang(state.lang);
   setDomain(state.domain);
   const staff = STAFF_PINS[state.activePin];
