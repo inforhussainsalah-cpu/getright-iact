@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#0B3D2E" />
   <meta name="description" content="GetRight — Powered by IACT Universal Autonomous Economic Platform (5 Languages, 6 Domains, Zero-Error Double-Entry Ledger)" />
   <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
   <title>GetRight | IACT Universal Economic Platform</title>
   <style>
     :root {
@@ -40,7 +42,6 @@
       padding-bottom: 84px;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -61,11 +62,7 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .logo-badge {
       width: 42px;
@@ -81,35 +78,11 @@
       flex-shrink: 0;
     }
 
-    .brand-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--white);
-      letter-spacing: 0.2px;
-    }
+    .brand-title { font-size: 18px; font-weight: 800; color: var(--white); letter-spacing: 0.2px; }
+    .brand-sub { font-size: 11px; color: var(--gold); display: flex; align-items: center; gap: 6px; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #4CAF50; display: inline-block; }
 
-    .brand-sub {
-      font-size: 11px;
-      color: var(--gold);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #4CAF50;
-      display: inline-block;
-    }
-
-    .top-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
+    .top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     select, input, textarea {
       background: var(--surface-2);
@@ -122,9 +95,7 @@
       outline: none;
     }
 
-    select:focus, input:focus, textarea:focus {
-      border-color: var(--gold);
-    }
+    select:focus, input:focus, textarea:focus { border-color: var(--gold); }
 
     .pill-btn {
       background: var(--surface-2);
@@ -143,25 +114,11 @@
     }
 
     .pill-btn:hover { border-color: var(--gold); }
-    .pill-btn.active {
-      background: var(--gold-soft);
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-    .pill-btn.danger-active {
-      background: var(--danger-soft);
-      border-color: var(--danger);
-      color: #FF8A80;
-    }
+    .pill-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+    .pill-btn.danger-active { background: var(--danger-soft); border-color: var(--danger); color: #FF8A80; }
 
-    /* Main container */
-    main {
-      max-width: 1120px;
-      margin: 16px auto;
-      padding: 0 14px;
-    }
+    main { max-width: 1120px; margin: 16px auto; padding: 0 14px; }
 
-    /* Domain Bar */
     .domain-strip {
       display: flex;
       gap: 8px;
@@ -192,13 +149,7 @@
       box-shadow: 0 4px 12px rgba(245, 124, 0, 0.3);
     }
 
-    /* Nav Tabs */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 16px;
-    }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
 
     .tab-btn {
       background: var(--surface);
@@ -224,12 +175,7 @@
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    /* Grid & Cards */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-      gap: 16px;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
 
     .card {
       background: var(--surface);
@@ -250,11 +196,7 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .card-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--gold);
-    }
+    .card-title { font-size: 15px; font-weight: 800; color: var(--gold); }
 
     .badge {
       font-size: 11px;
@@ -266,19 +208,9 @@
       border: 1px solid rgba(212, 175, 55, 0.35);
     }
 
-    .badge.ok {
-      background: var(--success-soft);
-      color: #81C784;
-      border-color: rgba(129, 199, 132, 0.4);
-    }
+    .badge.ok { background: var(--success-soft); color: #81C784; border-color: rgba(129, 199, 132, 0.4); }
+    .badge.err { background: var(--danger-soft); color: #FF8A80; border-color: rgba(255, 138, 128, 0.4); }
 
-    .badge.err {
-      background: var(--danger-soft);
-      color: #FF8A80;
-      border-color: rgba(255, 138, 128, 0.4);
-    }
-
-    /* Buttons */
     .btn {
       border: none;
       border-radius: 11px;
@@ -294,29 +226,12 @@
       transition: 0.18s;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--orange), #D96B00);
-      color: #fff;
-    }
+    .btn-primary { background: linear-gradient(135deg, var(--orange), #D96B00); color: #fff; }
     .btn-primary:hover { background: var(--orange-hover); }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--gold), #B69024);
-      color: #061C15;
-    }
-
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--white);
-    }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), #B69024); color: #061C15; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--white); }
     .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
-
-    .btn-danger {
-      background: var(--danger-soft);
-      border: 1px solid var(--danger);
-      color: #FF8A80;
-    }
+    .btn-danger { background: var(--danger-soft); border: 1px solid var(--danger); color: #FF8A80; }
 
     .btn-mic {
       width: 100%;
@@ -329,10 +244,7 @@
       margin-bottom: 10px;
     }
 
-    .btn-mic.listening {
-      background: linear-gradient(135deg, #C62828, #F57C00);
-      animation: pulse 1.2s infinite;
-    }
+    .btn-mic.listening { background: linear-gradient(135deg, #C62828, #F57C00); animation: pulse 1.2s infinite; }
 
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(245, 124, 0, 0.6); }
@@ -340,13 +252,7 @@
       100% { box-shadow: 0 0 0 0 rgba(245, 124, 0, 0); }
     }
 
-    /* Presets */
-    .preset-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin: 10px 0;
-    }
+    .preset-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
 
     .preset-btn {
       background: var(--surface-2);
@@ -361,42 +267,15 @@
     }
     .preset-btn:hover { border-color: var(--orange); color: var(--white); }
 
-    /* Receipt & Tables */
-    .bill-box {
-      background: #072219;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
+    .bill-box { background: #072219; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
-
-    th, td {
-      padding: 8px 6px;
-      border-bottom: 1px solid rgba(30, 87, 69, 0.6);
-      text-align: start;
-    }
-
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid rgba(30, 87, 69, 0.6); text-align: start; }
     th { color: var(--gold); font-weight: 700; }
 
-    .num {
-      font-family: ui-monospace, 'Cascadia Code', monospace;
-      direction: ltr;
-      unicode-bidi: embed;
-    }
+    .num { font-family: ui-monospace, 'Cascadia Code', monospace; direction: ltr; unicode-bidi: embed; }
 
-    .totals-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 5px 0;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
+    .totals-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 13px; color: var(--muted); }
     .totals-row.grand {
       border-top: 1px solid var(--gold);
       margin-top: 6px;
@@ -406,46 +285,20 @@
       color: var(--gold);
     }
 
-    /* KPI Strip */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .kpi {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
     .kpi-label { font-size: 11.5px; color: var(--muted); }
-    .kpi-value {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--white);
-      margin-top: 4px;
-    }
+    .kpi-value { font-size: 18px; font-weight: 800; color: var(--white); margin-top: 4px; }
 
     .masked { filter: blur(7px); user-select: none; cursor: pointer; }
     .masked:hover { filter: blur(0); }
 
-    /* Alert banners */
-    .alert {
-      padding: 11px 13px;
-      border-radius: 11px;
-      font-size: 13px;
-      margin: 10px 0;
-      display: none;
-    }
+    .alert { padding: 11px 13px; border-radius: 11px; font-size: 13px; margin: 10px 0; display: none; }
     .alert.show { display: block; }
     .alert.info { background: var(--gold-soft); border: 1px solid var(--gold); color: var(--white); }
     .alert.success { background: var(--success-soft); border: 1px solid #66BB6A; color: #E8F5E9; }
     .alert.error { background: var(--danger-soft); border: 1px solid var(--danger); color: #FFCDD2; font-weight: 700; }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -466,7 +319,6 @@
       box-shadow: var(--shadow);
     }
 
-    /* Print Document Sheet */
     .doc-preview {
       background: #FFFFFF;
       color: #111827;
@@ -479,22 +331,13 @@
     .doc-preview table th { color: #0B3D2E; border-bottom: 2px solid #F57C00; }
     .doc-preview table td { border-bottom: 1px solid #E5E7EB; color: #1F2937; }
 
-    .row-flex {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
+    .row-flex { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .w-full { width: 100%; }
     .mt-2 { margin-top: 8px; }
     .mt-3 { margin-top: 12px; }
     .small { font-size: 12px; color: var(--muted); }
 
-    @media (max-width: 640px) {
-      .tabs { grid-template-columns: repeat(2, 1fr); }
-    }
-
+    @media (max-width: 640px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
     @media print {
       header, .domain-strip, .tabs, .no-print { display: none !important; }
       body { background: #fff; color: #000; padding: 0; }
@@ -526,6 +369,10 @@
         <option value="ne">नेपाली (NE)</option>
       </select>
 
+      <button class="pill-btn active" id="installAppBtn" style="display:none;" onclick="triggerInstallApp()">
+        📲 <span data-i18n="install_app">އެޕް އިންސްޓޯލް</span>
+      </button>
+
       <button class="pill-btn" id="whisperBtn" onclick="toggleWhisper()">
         🔇 <span data-i18n="whisper">ސައިލެންޓް</span>
       </button>
@@ -538,12 +385,10 @@
 </header>
 
 <main>
-  <!-- Kill-Switch Banner -->
   <div class="alert error" id="killSwitchBanner">
     ⛔ Emergency Kill-Switch Active — Transactions are temporarily paused by Super Admin.
   </div>
 
-  <!-- 6 Domain Packs -->
   <div class="domain-strip" id="domainStrip">
     <button class="domain-chip active" data-domain="hospitality_resort" onclick="setDomain('hospitality_resort')">🍽️ <span data-i18n="dom_hosp">ކެފޭ / ރެސްޓޯރަންޓް / ރިސޯޓް</span></button>
     <button class="domain-chip" data-domain="micro_trade" onclick="setDomain('micro_trade')">🏠 <span data-i18n="dom_micro">އުނގުވިޔަފާރި</span></button>
@@ -553,7 +398,6 @@
     <button class="domain-chip" data-domain="auction" onclick="setDomain('auction')">🔨 <span data-i18n="dom_auction">ނީލަން</span></button>
   </div>
 
-  <!-- Main Tabs -->
   <nav class="tabs no-print">
     <button class="tab-btn active" data-tab="pos" onclick="switchTab('pos')">🎙️ <span data-i18n="tab_pos">ވޮއިސް &amp; ބިލިންގ</span></button>
     <button class="tab-btn" data-tab="ledger" onclick="switchTab('ledger')">📊 <span data-i18n="tab_ledger">ކޭޝްފްލޯ &amp; ލެޖަރ</span></button>
@@ -574,7 +418,7 @@
           🎙️ <span id="micLabel" data-i18n="tap_speak">ވޮއިސްއިން ބުނެލަން ފިތާލާ</span>
         </button>
 
-        <textarea id="voiceText" rows="3" class="w-full" placeholder="މިސާލު: ތިންވަނަ ޓޭބަލަށް ގެންދިޔައީ ތިން ސަބްމެރިން، ތިން މިލްކްޝޭކް، ދުފާއެއްޗިއްސާ ފެން"></textarea>
+        <textarea id="voiceText" rows="3" class="w-full" placeholder=""></textarea>
 
         <div class="small mt-2" data-i18n="quick_presets">އަވަސް ޓެސްޓް ޕްރީސެޓްތައް (1 ކްލިކް):</div>
         <div class="preset-list" id="presetContainer"></div>
@@ -597,7 +441,6 @@
         <div class="alert info" id="iactReplyBox"></div>
       </div>
 
-      <!-- Live Bill / Receipt Preview -->
       <div class="card">
         <div class="card-header">
           <div class="card-title" data-i18n="bill_preview_title">ލައިވް ބިލް &amp; ޑިޖިޓަލް ރަސީދު</div>
@@ -727,14 +570,13 @@
   <!-- TAB 3: PHOTO OCR, SANITIZER & BML SLIP GUARD -->
   <section class="tab-panel" id="panel-ocr">
     <div class="grid-2">
-      <!-- BML/MIB Duplicate Slip Guard -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">🛡️ BML / MIB Duplicate Slip Guard</div>
           <span class="badge ok">UNIQUE Ref Check</span>
         </div>
 
-        <div class="small" data-i18n="slip_hint">ޓްރާންސްފަރ ސްލިޕްގެ ފޮޓޯ ނަގާ ނުވަތަ ރެފަރެންސް ނަންބަރު ޗެކްކުރޭ (ދެވަނަ ފަހަރަށް ޖެހުމުން ރަތް އެލާޓް ދޭނެ):</div>
+        <div class="small" data-i18n="slip_hint">ޓްރާންސްފަރ ސްލިޕްގެ ރެފަރެންސް ޗެކްކުރޭ:</div>
 
         <div class="row-flex mt-2">
           <input type="text" id="slipRefInput" placeholder="e.g. BML-2026-889412" style="flex:1;" />
@@ -754,23 +596,20 @@
         </div>
       </div>
 
-      <!-- Photo Sanitizer & Document Studio -->
       <div class="card">
         <div class="card-header">
           <div class="card-title">📷 Photo Sanitizer &amp; Document Studio</div>
           <span class="badge">EXIF Strip + ≤150KB</span>
         </div>
 
-        <div class="small" data-i18n="photo_hint">ލިސްޓެއް ނުވަތަ ބިލެއްގެ ފޮޓޯ ނެގުމުން، ވައިރަސް/EXIF މެޓާޑޭޓާ ފޮހެލައި 150KB އަށް ކުޑަކޮށް ޑޮކިއުމެންޓަށް ފަރުމާކޮށްދޭނެ:</div>
+        <div class="small" data-i18n="photo_hint">ފޮޓޯ ނެގުމުން ވައިރަސް/EXIF ފޮހެލައި 150KB އަށް ކުޑަކޮށް ޑޮކިއުމެންޓަށް ފަރުމާކޮށްދޭނެ:</div>
 
         <div class="row-flex mt-2">
           <input type="file" id="photoFileInput" accept="image/*" capture="environment" onchange="sanitizeUploadedPhoto(event)" class="w-full" />
         </div>
         <div class="alert" id="sanitizeAlertBox"></div>
 
-        <textarea id="ocrRawList" rows="4" class="w-full mt-2" placeholder="އަތުލިޔުން ލިސްޓު (ކޮންމެ ލައިނެއްގައި އައިޓަމް - ޢަދަދު - އަގު):">ފުށް ބަސްތާ - 2 - 420
-ތެޔޮ ކޭސް - 1 - 650
-ބޯޓު ނާލު (Landed Cost) - 1 - 180</textarea>
+        <textarea id="ocrRawList" rows="4" class="w-full mt-2" placeholder=""></textarea>
 
         <div class="row-flex mt-2">
           <button class="btn btn-primary" onclick="generateFormalDoc()">📄 <span data-i18n="gen_doc_btn">ރަސްމީ ޑޮކިއުމެންޓަށް ފަރުމާކުރޭ</span></button>
@@ -831,7 +670,6 @@
   </section>
 </main>
 
-<!-- 95% Confidence Gate Modal -->
 <div class="modal-backdrop" id="confidenceModal">
   <div class="modal">
     <div class="card-title">⚠️ IACT 95% Confidence Gate</div>
@@ -854,7 +692,9 @@
 const I18N = {
   dv: {
     dir: 'rtl',
+    speechLang: 'dv-MV',
     brand: 'ގެޓްރައިޓް (GetRight)',
+    install_app: 'އެޕް އިންސްޓޯލް',
     whisper: 'ސައިލެންޓް',
     dom_hosp: 'ކެފޭ / ރެސްޓޯރަންޓް / ރިސޯޓް',
     dom_micro: 'އުނގުވިޔަފާރި',
@@ -868,6 +708,7 @@ const I18N = {
     tab_sec: 'ސެކިއުރިޓީ & PIN',
     voice_engine_title: 'IACT ވޮއިސް & ކޮމާންޑް އިންޖީން',
     tap_speak: 'ވޮއިސްއިން ބުނެލަން ފިތާލާ',
+    voice_placeholder: 'މިސާލު: ތިންވަނަ ޓޭބަލަށް ގެންދިޔައީ ތިން ސަބްމެރިން، ތިން މިލްކްޝޭކް، ދުފާއެއްޗިއްސާ ފެން',
     quick_presets: 'އަވަސް ޓެސްޓް ޕްރީސެޓްތައް (1 ކްލިކް):',
     svc_charge: '10% ސާވިސް ޗާޖް',
     gst_8: '8% GST',
@@ -885,11 +726,21 @@ const I18N = {
     blind_close_hint: 'ވަތްގަނޑުގައި ހުރި ނަޤުދު ފައިސާ ގުނާފައި ޖަހާ (ލެޖަރ ޢަދަދު ފޮރުވިފައި):',
     slip_hint: 'ޓްރާންސްފަރ ސްލިޕްގެ ރެފަރެންސް ޗެކްކުރޭ (ދެވަނަ ފަހަރަށް ޖެހުމުން ރަތް އެލާޓް ދޭނެ):',
     photo_hint: 'ފޮޓޯ ނެގުމުން ވައިރަސް/EXIF ފޮހެލައި 150KB އަށް ކުޑަކޮށް ޑޮކިއުމެންޓަށް ފަރުމާކޮށްދޭނެ:',
-    gen_doc_btn: 'ރަސްމީ ޑޮކިއުމެންޓަށް ފަރުމާކުރޭ'
+    ocr_placeholder: 'އަތުލިޔުން ލިސްޓު (ކޮންމެ ލައިނެއްގައި އައިޓަމް - ޢަދަދު - އަގު):',
+    ocr_default: 'ފުށް ބަސްތާ - 2 - 420\nތެޔޮ ކޭސް - 1 - 650\nބޯޓު ނާލު (Landed Cost) - 1 - 180',
+    gen_doc_btn: 'ރަސްމީ ޑޮކިއުމެންޓަށް ފަރުމާކުރޭ',
+    msg_no_mic: 'ℹ️ މި ބްރައުޒަރގައި ލައިވް މައިކް ސަޕޯޓެއް ނުކުރޭ — ތިރީގައިވާ ޕްރީސެޓް ނުވަތަ ޓެކްސްޓް ފޮށިން ޓެސްޓްކޮށްލާ.',
+    msg_need_draft: '⚠️ ފުރަތަމަ IACT ޕްރޮސެސްކޮށް ބިލް ތައްޔާރުކުރޭ.',
+    msg_rbac_cash: '🔒 RBAC: ތި ރޯލަށް ޑެއިލީ ކޭޝްފްލޯ ބެލުމުގެ ހުއްދައެއް ނެތް.',
+    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — ޖުމްލަ ${total}. ލެޖަރއަށް ޕޯސްޓްކުރަން 'ލެޖަރއަށް ޕޯސްޓްކުރޭ' އަށް ފިތާލާ.`,
+    msg_posted: (inv, total) => `✅ ${inv} (${total}) Double-Entry ލެޖަރއަށް ރައްކާކުރެވިއްޖެ!`,
+    msg_daily_cash: (m) => `📊 މިއަދުގެ ޑެއިލީ ކޭޝްފްލޯ — އާމްދަނީ: ${fmtCents(m.rev)} | ނަޤުދު: ${fmtCents(m.cash)} | ޓްރާންސްފަރ: ${fmtCents(m.bank)} | ޚަރަދު: ${fmtCents(m.exp)} | ބާކީ: ${fmtCents(m.net)}`
   },
   en: {
     dir: 'ltr',
+    speechLang: 'en-US',
     brand: 'GetRight (IACT)',
+    install_app: 'Install App',
     whisper: 'Silent Mode',
     dom_hosp: 'Cafe / Restaurant / Resort',
     dom_micro: 'Micro / Home Trade',
@@ -903,6 +754,7 @@ const I18N = {
     tab_sec: 'Security & PIN',
     voice_engine_title: 'IACT Voice & Command Engine',
     tap_speak: 'Tap to Speak Command',
+    voice_placeholder: 'Example: Table 3 ordered 3 submarines, 3 milkshakes, betel leaf platter, and water',
     quick_presets: '1-Click Domain Presets:',
     svc_charge: '10% Service Charge',
     gst_8: '8% GST',
@@ -920,11 +772,21 @@ const I18N = {
     blind_close_hint: 'Enter counted drawer cash without seeing ledger balance:',
     slip_hint: 'Verify BML/MIB transfer reference (duplicates trigger red fraud alert):',
     photo_hint: 'Client-side EXIF strip + ≤150KB compression + Formal Letterhead:',
-    gen_doc_btn: 'Format Formal Document'
+    ocr_placeholder: 'Handwritten list (one item per line: Item - Qty - Unit Price):',
+    ocr_default: 'Flour Sack - 2 - 420\nCooking Oil Case - 1 - 650\nBoat Freight (Landed Cost) - 1 - 180',
+    gen_doc_btn: 'Format Formal Document',
+    msg_no_mic: 'ℹ️ Live mic is not supported in this browser — try a 1-Click preset or type your command below.',
+    msg_need_draft: '⚠️ Run the IACT Parser first to prepare a bill before posting.',
+    msg_rbac_cash: '🔒 RBAC: Your current staff role does not have permission to view daily cashflow.',
+    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — Total ${total}. Tap "Post to Ledger" to record.`,
+    msg_posted: (inv, total) => `✅ ${inv} (${total}) posted to Double-Entry Ledger!`,
+    msg_daily_cash: (m) => `📊 Daily Cashflow — Revenue: ${fmtCents(m.rev)} | Cash: ${fmtCents(m.cash)} | Bank: ${fmtCents(m.bank)} | Expense: ${fmtCents(m.exp)} | Net: ${fmtCents(m.net)}`
   },
   ar: {
     dir: 'rtl',
+    speechLang: 'ar-SA',
     brand: 'غيت رايت (GetRight)',
+    install_app: 'تثبيت التطبيق',
     whisper: 'الوضع الصامت',
     dom_hosp: 'المطاعم والمنتجعات',
     dom_micro: 'الأعمال المنزلية',
@@ -938,6 +800,7 @@ const I18N = {
     tab_sec: 'الأمان والرمز',
     voice_engine_title: 'محرك IACT الصوتي',
     tap_speak: 'اضغط للتحدث',
+    voice_placeholder: 'مثال: الطاولة 3 طلبت 3 ساندويتش صبمارين، 3 ميلك شيك، وماء',
     quick_presets: 'أوامر تجريبية سريعة:',
     svc_charge: 'رسوم الخدمة 10%',
     gst_8: 'ضريبة 8% GST',
@@ -955,11 +818,21 @@ const I18N = {
     blind_close_hint: 'أدخل المبلغ المعدود في الصندوق:',
     slip_hint: 'فحص إيصال التحويل البنكي لمنع التكرار:',
     photo_hint: 'تنظيف الصورة وضغطها وتصميم مستند رسمي:',
-    gen_doc_btn: 'تصميم مستند رسمي'
+    ocr_placeholder: 'قائمة يدوية (الصنف - الكمية - السعر في كل سطر):',
+    ocr_default: 'كيس دقيق - 2 - 420\nكرتون زيت طبخ - 1 - 650\nشحن بحري - 1 - 180',
+    gen_doc_btn: 'تصميم مستند رسمي',
+    msg_no_mic: 'ℹ️ الميكروفون المباشر غير مدعوم في هذا المتصفح — استخدم الأوامر السريعة أو اكتب الأمر.',
+    msg_need_draft: '⚠️ قم بمعالجة الطلب أولاً لإعداد الفاتورة قبل الترحيل.',
+    msg_rbac_cash: '🔒 الصلاحيات: لا يملك هذا الدور إذن عرض التدفق النقدي.',
+    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — الإجمالي ${total}. اضغط "ترحيل للدفتر" للحفظ.`,
+    msg_posted: (inv, total) => `✅ تم ترحيل الفاتورة ${inv} (${total}) إلى دفتر القيد المزدوج!`,
+    msg_daily_cash: (m) => `📊 التدفق النقدي اليوم — الإيرادات: ${fmtCents(m.rev)} | النقد: ${fmtCents(m.cash)} | التحويل: ${fmtCents(m.bank)} | المصروفات: ${fmtCents(m.exp)} | الصافي: ${fmtCents(m.net)}`
   },
   bn: {
     dir: 'ltr',
+    speechLang: 'bn-BD',
     brand: 'গেটরাইট (GetRight)',
+    install_app: 'অ্যাপ ইনস্টল',
     whisper: 'সাইলেন্ট মোড',
     dom_hosp: 'ক্যাফে / রেস্তোরাঁ / রিসোর্ট',
     dom_micro: 'ক্ষুদ্র ব্যবসা',
@@ -973,6 +846,7 @@ const I18N = {
     tab_sec: 'সিকিউরিটি ও পিন',
     voice_engine_title: 'IACT ভয়েস কমান্ড ইঞ্জিন',
     tap_speak: 'কথা বলতে ট্যাপ করুন',
+    voice_placeholder: 'উদাহরণ: টেবিল ৩-এ ৩টি সাবমেরিন, ৩টি মিল্কশেক, পান-সুপারি এবং পানি দেওয়া হয়েছে',
     quick_presets: 'দ্রুত টেস্ট প্রিসেট:',
     svc_charge: '১০% সার্ভিস চার্জ',
     gst_8: '৮% জিএসটি',
@@ -990,11 +864,21 @@ const I18N = {
     blind_close_hint: 'ক্যাশবক্সে গণনা করা টাকা লিখুন:',
     slip_hint: 'ডুপ্লিকেট ব্যাংক স্লিপ যাচাই করুন:',
     photo_hint: 'ছবি স্যানিটাইজ এবং অফিসিয়াল ডকুমেন্ট তৈরি:',
-    gen_doc_btn: 'ডকুমেন্ট তৈরি করুন'
+    ocr_placeholder: 'হাতে লেখা তালিকা (প্রতি লাইনে আইটেম - পরিমাণ - দাম):',
+    ocr_default: 'ময়দার বস্তা - 2 - 420\nভোজ্য তেল কেস - 1 - 650\nবোট ভাড়া (Landed Cost) - 1 - 180',
+    gen_doc_btn: 'ডকুমেন্ট তৈরি করুন',
+    msg_no_mic: 'ℹ️ এই ব্রাউজারে লাইভ মাইক সাপোর্ট নেই — নিচের প্রিসেট বা টেক্সট বক্স ব্যবহার করুন।',
+    msg_need_draft: '⚠️ লেজারে পোস্ট করার আগে IACT প্রসেস করে বিল তৈরি করুন।',
+    msg_rbac_cash: '🔒 RBAC: এই রোলের দৈনিক ক্যাশফ্লো দেখার অনুমতি নেই।',
+    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — মোট ${total}। সংরক্ষণ করতে "লেজারে পোস্ট করুন" ট্যাপ করুন।`,
+    msg_posted: (inv, total) => `✅ ${inv} (${total}) ডাবল-এন্ট্রি লেজারে সংরক্ষিত হয়েছে!`,
+    msg_daily_cash: (m) => `📊 আজকের ক্যাশফ্লো — আয়: ${fmtCents(m.rev)} | ক্যাশ: ${fmtCents(m.cash)} | ব্যাংক: ${fmtCents(m.bank)} | খরচ: ${fmtCents(m.exp)} | নিট: ${fmtCents(m.net)}`
   },
   ne: {
     dir: 'ltr',
+    speechLang: 'ne-NP',
     brand: 'गेटराइट (GetRight)',
+    install_app: 'एप इन्स्टल',
     whisper: 'मौन मोड',
     dom_hosp: 'क्याफे / रेस्टुरेन्ट / रिसोर्ट',
     dom_micro: 'साना व्यवसाय',
@@ -1008,6 +892,7 @@ const I18N = {
     tab_sec: 'सुरक्षा र PIN',
     voice_engine_title: 'IACT भ्वाइस इन्जिन',
     tap_speak: 'बोल्नको लागि थिच्नुहोस्',
+    voice_placeholder: 'उदाहरण: टेबल ३ मा ३ सबमरिन, ३ मिल्कसेक, सुपारी र पानी लगियो',
     quick_presets: 'द्रुत परीक्षण आदेशहरू:',
     svc_charge: '१०% सेवा शुल्क',
     gst_8: '८% GST',
@@ -1025,7 +910,15 @@ const I18N = {
     blind_close_hint: 'काउन्टरमा गनेको नगद रकम लेख्नुहोस्:',
     slip_hint: 'डुप्लिकेट बैंक स्लिप जाँच गर्नुहोस्:',
     photo_hint: 'फोटो सफा गरी औपचारिक कागजात बनाउनुहोस्:',
-    gen_doc_btn: 'कागजात तयार पार्नुहोस्'
+    ocr_placeholder: 'हस्तलिखित सूची (प्रत्येक लाइनमा सामान - मात्रा - मूल्य):',
+    ocr_default: 'मैदा बोरा - 2 - 420\nतेल केस - 1 - 650\nडुङ्गा ढुवानी (Landed Cost) - 1 - 180',
+    gen_doc_btn: 'कागजात तयार पार्नुहोस्',
+    msg_no_mic: 'ℹ️ यो ब्राउजरमा लाइभ माइक चल्दैन — तलको प्रিসেट वा टेक्स्ट बक्स प्रयोग गर्नुहोस्।',
+    msg_need_draft: '⚠️ लेजरमा पोस्ट गर्नुअघि पहिले IACT प्रशोधन गरी बिल तयार पार्नुहोस्।',
+    msg_rbac_cash: '🔒 RBAC: यो भूमिकामा दैनिक क्यासफ्लो हेर्ने अनुमति छैन।',
+    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — कुल ${total}। सेभ गर्न "लेजरमा पोस्ट गर्नुहोस्" थिच्नुहोस्।`,
+    msg_posted: (inv, total) => `✅ ${inv} (${total}) डबल-इन्ट्री लेजरमा पोस्ट भयो!`,
+    msg_daily_cash: (m) => `📊 आजको क्यासफ्लो — आम्दानी: ${fmtCents(m.rev)} | नगद: ${fmtCents(m.cash)} | बैंक: ${fmtCents(m.bank)} | खर्च: ${fmtCents(m.exp)} | खुद: ${fmtCents(m.net)}`
   }
 };
 
@@ -1038,36 +931,154 @@ const STAFF_PINS = {
 };
 
 const DOMAIN_PRESETS = {
-  hospitality_resort: [
-    { label: '🍽️ ޓޭބަލް 3 (ސަބްމެރިން + މިލްކްޝޭކް + ދުފާ + ފެން)', text: 'ތިންވަނަ ޓޭބަލަށް ގެންދިޔައީ ތިން ސަބްމެރިން، ތިން މިލްކްޝޭކް، ދުފާއެއްޗިއްސާ ފެން' },
-    { label: '🏝️ Villa 104 (2 Lobster + 2 Fresh Juice)', text: 'Villa 104: 2 Lobster Dinner, 2 Fresh Juice' },
-    { label: '💸 ޚަރަދު: 500 MVR ތަރުކާރީ', text: 'މިއަދު 500 ރުފިޔާގެ ތަރުކާރީ ގަތިން' }
-  ],
-  micro_trade: [
-    { label: '🥟 ހެދިކާ ވިއްކުން (1,200 MVR)', text: 'މިއަދު ހެދިކާ ވިއްކައިގެން 1200 ރުފިޔާ' },
-    { label: '💸 ފުށާއި ތެޔޮ ޚަރަދު (450 MVR)', text: 'ތެޔޮ ފުށަށް 450 ރުފިޔާ ޚަރަދުވި' }
-  ],
-  retail_wholesale: [
-    { label: '📦 އަޙްމަދު ފިހާރައަށް 5 ކޭސް ފެން (Credit)', text: 'އަޙްމަދު ފިހާރައަށް 5 ކޭސް ފެން ކްރެޑިޓަށް' },
-    { label: '🛒 2 ޕެކެޓް ހަނޑޫ + 3 ކޭސް ޖޫސް', text: '2 Rice Bag, 3 Juice Case' }
-  ],
-  ngo_charity: [
-    { label: '🤝 ރަމަޟާން ފަންޑު ޞަދަޤާތް (2,500 MVR)', text: 'ރަމަޟާން ފަންޑަށް 2500 ރުފިޔާ ޞަދަޤާތް ލިބުނު' },
-    { label: '🚤 ޕްރޮޖެކްޓް ދޯނި ދަތުރު (600 MVR)', text: 'ދޯނި ދަތުރު ޚަރަދު 600 ރުފިޔާ' }
-  ],
-  cooperative: [
-    { label: '🏛️ މެންބަރު ޙިއްޞާ 10 ޝެއަރ (5,000 MVR)', text: 'Member Share Capital 10 shares 5000 MVR' }
-  ],
-  auction: [
-    { label: '🔨 ލޮޓް 4 — ބިޑަރ 12 — 2,500 MVR (10% Comm)', text: 'ލޮޓް 4، ބިޑަރ 12، 2500 ރުފިޔާ' }
-  ]
+  dv: {
+    hospitality_resort: [
+      { label: '🍽️ ޓޭބަލް 3 (ސަބްމެރިން + މިލްކްޝޭކް + ދުފާ + ފެން)', text: 'ތިންވަނަ ޓޭބަލަށް ގެންދިޔައީ ތިން ސަބްމެރިން، ތިން މިލްކްޝޭކް، ދުފާއެއްޗިއްސާ ފެން' },
+      { label: '🏝️ ވިލާ 104 (2 ލޮބްސްޓަރ + 2 ޖޫސް)', text: 'ވިލާ 104: 2 ލޮބްސްޓަރ ޑިނަރ، 2 ފްރެޝް ޖޫސް' },
+      { label: '💸 ޚަރަދު: 500 MVR ތަރުކާރީ', text: 'މިއަދު 500 ރުފިޔާގެ ތަރުކާރީ ގަތިން' }
+    ],
+    micro_trade: [
+      { label: '🥟 ހެދިކާ ވިއްކުން (1,200 MVR)', text: 'މިއަދު ހެދިކާ ވިއްކައިގެން 1200 ރުފިޔާ' },
+      { label: '💸 ފުށާއި ތެޔޮ ޚަރަދު (450 MVR)', text: 'ތެޔޮ ފުށަށް 450 ރުފިޔާ ޚަރަދުވި' }
+    ],
+    retail_wholesale: [
+      { label: '📦 އަޙްމަދު ފިހާރައަށް 5 ކޭސް ފެން (Credit)', text: 'އަޙްމަދު ފިހާރައަށް 5 ކޭސް ފެން ކްރެޑިޓަށް' },
+      { label: '🛒 2 ބަސްތާ ހަނޑޫ + 3 ކޭސް ޖޫސް', text: '2 ބަސްތާ ހަނޑޫ، 3 ކޭސް ޖޫސް 850 ރުފިޔާ' }
+    ],
+    ngo_charity: [
+      { label: '🤝 ރަމަޟާން ފަންޑު ޞަދަޤާތް (2,500 MVR)', text: 'ރަމަޟާން ފަންޑަށް 2500 ރުފިޔާ ޞަދަޤާތް ލިބުނު' },
+      { label: '🚤 ޕްރޮޖެކްޓް ދޯނި ދަތުރު (600 MVR)', text: 'ދޯނި ދަތުރު ޚަރަދު 600 ރުފިޔާ' }
+    ],
+    cooperative: [
+      { label: '🏛️ މެންބަރު ޙިއްޞާ 10 ޝެއަރ (5,000 MVR)', text: 'މެންބަރު ޙިއްޞާ 10 ޝެއަރ 5000 ރުފިޔާ' }
+    ],
+    auction: [
+      { label: '🔨 ލޮޓް 4 — ބިޑަރ 12 — 2,500 MVR (10% Comm)', text: 'ލޮޓް 4، ބިޑަރ 12، 2500 ރުފިޔާ' }
+    ]
+  },
+  en: {
+    hospitality_resort: [
+      { label: '🍽️ Table 3 (3 Submarines + 3 Milkshakes + Water)', text: 'Table 3: 3 Submarines, 3 Milkshakes, Betel Leaf Platter, Water' },
+      { label: '🏝️ Villa 104 (2 Lobster + 2 Fresh Juice)', text: 'Villa 104: 2 Lobster Dinner, 2 Fresh Juice' },
+      { label: '💸 Expense: 500 MVR Vegetables', text: 'Expense: Bought vegetables for 500 MVR today' }
+    ],
+    micro_trade: [
+      { label: '🥟 Homemade Snacks Sale (1,200 MVR)', text: 'Sold homemade snacks today for 1200 MVR' },
+      { label: '💸 Flour & Oil Expense (450 MVR)', text: 'Expense: Flour and oil cost 450 MVR' }
+    ],
+    retail_wholesale: [
+      { label: '📦 Ahmed Shop: 5 Water Cases (Credit)', text: 'Ahmed Shop: 5 Water Cases on credit' },
+      { label: '🛒 2 Rice Bags + 3 Juice Cases (850 MVR)', text: '2 Rice Bags and 3 Juice Cases for 850 MVR' }
+    ],
+    ngo_charity: [
+      { label: '🤝 Ramadan Aid Donation (2,500 MVR)', text: 'Received 2500 MVR donation for Ramadan Aid Fund' },
+      { label: '🚤 Project Boat Trip Expense (600 MVR)', text: 'Expense: Project boat transport 600 MVR' }
+    ],
+    cooperative: [
+      { label: '🏛️ Member Share Capital: 10 Shares (5,000 MVR)', text: 'Member Share Capital 10 shares 5000 MVR' }
+    ],
+    auction: [
+      { label: '🔨 Lot 4 — Bidder 12 — 2,500 MVR (10% Comm)', text: 'Auction Lot 4, Bidder 12, 2500 MVR' }
+    ]
+  },
+  ar: {
+    hospitality_resort: [
+      { label: '🍽️ طاولة 3 (3 صبمارين + 3 ميلك شيك + ماء)', text: 'طاولة 3: 3 صبمارين، 3 ميلك شيك، وماء' },
+      { label: '🏝️ فيلا 104 (2 عشاء لوبستر + 2 عصير طازج)', text: 'فيلا 104: 2 عشاء لوبستر، 2 عصير طازج' },
+      { label: '💸 مصروف: 500 MVR خضروات', text: 'مصروف شراء خضروات اليوم 500 MVR' }
+    ],
+    micro_trade: [
+      { label: '🥟 مبيعات وجبات منزلية (1,200 MVR)', text: 'مبيعات وجبات منزلية اليوم 1200 MVR' },
+      { label: '💸 مصروف دقيق وزيت (450 MVR)', text: 'مصروف شراء دقيق وزيت 450 MVR' }
+    ],
+    retail_wholesale: [
+      { label: '📦 متجر أحمد: 5 كرتون ماء (آجل)', text: 'متجر أحمد: 5 كرتون ماء بالآجل' },
+      { label: '🛒 2 كيس أرز + 3 كرتون عصير (850 MVR)', text: '2 كيس أرز و 3 كرتون عصير 850 MVR' }
+    ],
+    ngo_charity: [
+      { label: '🤝 تبرع صندوق رمضان (2,500 MVR)', text: 'تبرع بقيمة 2500 MVR لصندوق رمضان الخيري' },
+      { label: '🚤 مصروف رحلة قارب المشروع (600 MVR)', text: 'مصروف رحلة قارب المشروع 600 MVR' }
+    ],
+    cooperative: [
+      { label: '🏛️ أسهم عضو التعاونية: 10 أسهم (5,000 MVR)', text: 'رأس مال أسهم عضو 10 أسهم 5000 MVR' }
+    ],
+    auction: [
+      { label: '🔨 المزاد لوت 4 — المزايد 12 — 2,500 MVR', text: 'مزاد لوت 4، المزايد 12، 2500 MVR' }
+    ]
+  },
+  bn: {
+    hospitality_resort: [
+      { label: '🍽️ টেবিল ৩ (৩ সাবমেরিন + ৩ মিল্কশেক + পানি)', text: 'টেবিল ৩: ৩টি সাবমেরিন, ৩টি মিল্কশেক, পান ও পানি' },
+      { label: '🏝️ ভিলা ১০৪ (২ লবস্টার + ২ ফ্রেশ জুস)', text: 'ভিলা ১০৪: ২টি লবস্টার ডিনার, ২টি ফ্রেশ জুস' },
+      { label: '💸 খরচ: ৫০০ MVR সবজি কেনা', text: 'আজ ৫০০ MVR সবজি কেনা খরচ' }
+    ],
+    micro_trade: [
+      { label: '🥟 ঘরোয়া নাস্তা বিক্রি (১,২০০ MVR)', text: 'আজ ঘরোয়া নাস্তা বিক্রি ১২০০ MVR' },
+      { label: '💸 ময়দা ও তেল খরচ (৪৫০ MVR)', text: 'ময়দা ও তেল খরচ ৪৫০ MVR' }
+    ],
+    retail_wholesale: [
+      { label: '📦 আহমেদ স্টোর: ৫ কেস পানি (বাকি)', text: 'আহমেদ স্টোরকে ৫ কেস পানি বাকিতে দেওয়া হলো' },
+      { label: '🛒 ২ বস্তা চাল + ৩ কেস জুস (৮৫০ MVR)', text: '২ বস্তা চাল ও ৩ কেস জুস ৮৫০ MVR' }
+    ],
+    ngo_charity: [
+      { label: '🤝 রমজান ফান্ড দান (২,৫০০ MVR)', text: 'রমজান ফান্ডে ২৫০০ MVR দান পাওয়া গেছে' },
+      { label: '🚤 প্রজেক্ট বোট ভাড়া খরচ (৬০০ MVR)', text: 'প্রজেক্ট বোট ভাড়া খরচ ৬০০ MVR' }
+    ],
+    cooperative: [
+      { label: '🏛️ সদস্য শেয়ার মূলধন: ১০ শেয়ার (৫,০০০ MVR)', text: 'সদস্য শেয়ার ১০ শেয়ার ৫০০০ MVR' }
+    ],
+    auction: [
+      { label: '🔨 লট ৪ — বিডার ১২ — ২,৫০০ MVR (১০% কমিশন)', text: 'নিলাম লট ৪, বিডার ১২, ২৫০০ MVR' }
+    ]
+  },
+  ne: {
+    hospitality_resort: [
+      { label: '🍽️ टेबल ३ (३ सबमरिन + ३ मिल्कसेक + पानी)', text: 'टेबल ३: ३ सबमरिन, ३ मिल्कसेक, सुपारी र पानी' },
+      { label: '🏝️ भिला १०४ (२ लब्स्टर + २ ताजा जुस)', text: 'भिला १०४: २ लब्स्टर डिनर, २ ताजा जुस' },
+      { label: '💸 खर्च: ५०० MVR तरकारी खरिद', text: 'आज ५०० MVR को तरकारी किनियो खर्च' }
+    ],
+    micro_trade: [
+      { label: '🥟 घरेलु खाजा बिक्री (१,२०० MVR)', text: 'आज घरेलु खाजा बिक्री १२०० MVR' },
+      { label: '💸 मैदा र तेल खर्च (४५० MVR)', text: 'मैदा र तेल खर्च ४५० MVR' }
+    ],
+    retail_wholesale: [
+      { label: '📦 अहमद पसल: ५ केस पानी (उधारो)', text: 'अहमद पसललाई ५ केस पानी उधारोमा' },
+      { label: '🛒 २ बोरा चामल + ३ केस जुस (८५० MVR)', text: '२ बोरा चामल र ३ केस जुस ८५० MVR' }
+    ],
+    ngo_charity: [
+      { label: '🤝 रमजान कोष दान (२,५०० MVR)', text: 'रमजान कोषमा २५०० MVR दान प्राप्त भयो' },
+      { label: '🚤 परियोजना डुङ्गा यात्रा खर्च (६०० MVR)', text: 'परियोजना डुङ्गा यात्रा खर्च ६०० MVR' }
+    ],
+    cooperative: [
+      { label: '🏛️ सदस्य शेयर पुँजी: १० शेयर (५,००० MVR)', text: 'सदस्य शेयर १० शेयर ५००० MVR' }
+    ],
+    auction: [
+      { label: '🔨 लट ४ — बोलकबोल १२ — २,५०० MVR (१०% कमिसन)', text: 'लिलामी लट ४, बिडर १२, २५०० MVR' }
+    ]
+  }
 };
 
-// State persisted in localStorage
 const STORAGE_KEY = 'getright_iact_state_v1';
 let state = loadState();
 let currentDraft = null;
 let recognition = null;
+let deferredInstallPrompt = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = document.getElementById('installAppBtn');
+  if (btn) btn.style.display = 'inline-flex';
+});
+
+async function triggerInstallApp() {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  const btn = document.getElementById('installAppBtn');
+  if (btn) btn.style.display = 'none';
+}
 
 function defaultState() {
   return {
@@ -1099,7 +1110,13 @@ function saveState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
 }
 
-// Deterministic Integer-Cent Money Helper (Zero Float Drift)
+function normalizeDigits(str) {
+  return str
+    .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[০-৯]/g, d => String(d.charCodeAt(0) - 0x09E6))
+    .replace(/[०-९]/g, d => String(d.charCodeAt(0) - 0x0966));
+}
+
 const toCents = (v) => Math.round(Number(v) * 100);
 const fmtCents = (c) => (c / 100).toFixed(2) + ' MVR';
 
@@ -1115,7 +1132,20 @@ function addAudit(action, detail) {
   renderAudit();
 }
 
-// Language & Direction
+function isAnyPresetText(val) {
+  const trimmed = (val || '').trim();
+  if (!trimmed) return false;
+  return Object.values(DOMAIN_PRESETS).some(domMap =>
+    Object.values(domMap).some(list => list.some(p => p.text === trimmed))
+  );
+}
+
+function isAnyDefaultOcr(val) {
+  const trimmed = (val || '').trim();
+  if (!trimmed) return true;
+  return Object.values(I18N).some(d => d.ocr_default.trim() === trimmed);
+}
+
 function applyLang(lang) {
   if (!I18N[lang]) return;
   state.lang = lang;
@@ -1124,23 +1154,32 @@ function applyLang(lang) {
   document.documentElement.dir = dict.dir;
   document.getElementById('langSelect').value = lang;
   document.getElementById('appBrandTitle').textContent = dict.brand;
+
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
-    if (dict[key]) el.textContent = dict[key];
+    if (dict[key] && typeof dict[key] === 'string') el.textContent = dict[key];
   });
+
+  const voiceBox = document.getElementById('voiceText');
+  voiceBox.placeholder = dict.voice_placeholder;
+  if (isAnyPresetText(voiceBox.value)) voiceBox.value = '';
+
+  const ocrBox = document.getElementById('ocrRawList');
+  ocrBox.placeholder = dict.ocr_placeholder;
+  if (isAnyDefaultOcr(ocrBox.value)) ocrBox.value = dict.ocr_default;
+
+  renderPresets();
   saveState();
 }
 
 document.getElementById('langSelect').addEventListener('change', (e) => applyLang(e.target.value));
 
-// Domain Pack Switching
 function setDomain(domain) {
   state.domain = domain;
   document.querySelectorAll('.domain-chip').forEach(c => {
     c.classList.toggle('active', c.dataset.domain === domain);
   });
   document.getElementById('domainModeBadge').textContent = domain.replace('_', ' ').toUpperCase();
-  // Auto-toggle service charge for hospitality
   document.getElementById('chkServiceCharge').checked = (domain === 'hospitality_resort');
   renderPresets();
   saveState();
@@ -1149,7 +1188,8 @@ function setDomain(domain) {
 function renderPresets() {
   const container = document.getElementById('presetContainer');
   container.innerHTML = '';
-  (DOMAIN_PRESETS[state.domain] || []).forEach(p => {
+  const langPresets = DOMAIN_PRESETS[state.lang] || DOMAIN_PRESETS.en;
+  (langPresets[state.domain] || []).forEach(p => {
     const b = document.createElement('button');
     b.className = 'preset-btn';
     b.textContent = p.label;
@@ -1161,7 +1201,6 @@ function renderPresets() {
   });
 }
 
-// Tabs
 function switchTab(tab) {
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tab}`));
@@ -1169,11 +1208,9 @@ function switchTab(tab) {
   if (tab === 'security') renderAudit();
 }
 
-// Whisper Privacy Mode
 function toggleWhisper() {
   state.whisper = !state.whisper;
-  const btn = document.getElementById('whisperBtn');
-  btn.classList.toggle('active', state.whisper);
+  document.getElementById('whisperBtn').classList.toggle('active', state.whisper);
   updateKpiMasking();
   saveState();
 }
@@ -1185,12 +1222,11 @@ function updateKpiMasking() {
   });
 }
 
-// Speech Recognition (Browser Native Web Speech API)
 function toggleVoiceCapture() {
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   const btn = document.getElementById('micBtn');
   if (!SpeechRec) {
-    showReply('ℹ️ މި ބްރައުޒަރގައި ލައިވް މައިކް ސަޕޯޓެއް ނުކުރޭ — ތިރީގައިވާ ޕްރީސެޓް ނުވަތަ ޓެކްސްޓް ފޮށިން ޓެސްޓްކޮށްލާ.');
+    showReply(I18N[state.lang].msg_no_mic);
     return;
   }
   if (recognition) {
@@ -1200,13 +1236,11 @@ function toggleVoiceCapture() {
     return;
   }
   recognition = new SpeechRec();
-  const langMap = { dv: 'dv-MV', en: 'en-US', ar: 'ar-SA', bn: 'bn-BD', ne: 'ne-NP' };
-  recognition.lang = langMap[state.lang] || 'en-US';
+  recognition.lang = I18N[state.lang].speechLang || 'en-US';
   recognition.interimResults = false;
   btn.classList.add('listening');
   recognition.onresult = (e) => {
-    const transcript = e.results[0][0].transcript;
-    document.getElementById('voiceText').value = transcript;
+    document.getElementById('voiceText').value = e.results[0][0].transcript;
     btn.classList.remove('listening');
     recognition = null;
     processIACTCommand();
@@ -1226,25 +1260,23 @@ function showReply(msg) {
     try {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(msg);
-      u.lang = state.lang === 'ar' ? 'ar-SA' : 'en-US';
+      u.lang = I18N[state.lang].speechLang || 'en-US';
       window.speechSynthesis.speak(u);
     } catch {}
   }
 }
 
-// IACT Deterministic Parser
 function processIACTCommand() {
   if (state.killSwitch) {
     showReply('⛔ Kill-Switch Active: Transactions paused.');
     return;
   }
-  const text = (document.getElementById('voiceText').value || '').trim();
-  if (!text) return;
+  const rawText = (document.getElementById('voiceText').value || '').trim();
+  if (!rawText) return;
 
-  const lower = text.toLowerCase();
+  const text = normalizeDigits(rawText);
 
-  // Check if user is asking for daily cashflow
-  if (text.includes('ޑެއިލީ') || text.includes('ކިހާވަރެއް') || lower.includes('cashflow') || lower.includes('daily cash')) {
+  if (/ޑެއިލީ|ކިހާވަރެއް|cashflow|daily cash|التدفق|اليومي|ক্যাশফ্লো|আজকের|क्यासफ्लो|आजको/i.test(text)) {
     askDailyCash();
     return;
   }
@@ -1255,16 +1287,14 @@ function processIACTCommand() {
   let confidence = 0.98;
   let payMethod = document.getElementById('paymentMethodSelect').value;
 
-  // Detect Expense
-  if (text.includes('ޚަރަދު') || text.includes('ގަތިން') || lower.includes('expense')) {
+  if (/ޚަރަދު|ގަތިން|expense|bought|مصروف|شراء|খরচ|কেনা|खर्च|किनियो/i.test(text)) {
     type = 'expense';
     const numMatch = text.match(/(\d+(\.\d+)?)/);
     const amt = numMatch ? Number(numMatch[1]) : 500;
     target = 'Expense Entry';
-    items = [{ name: text.slice(0, 40), qty: 1, priceCents: toCents(amt) }];
+    items = [{ name: rawText.slice(0, 42), qty: 1, priceCents: toCents(amt) }];
   }
-  // Detect Auction
-  else if (state.domain === 'auction' || text.includes('ލޮޓް') || lower.includes('lot')) {
+  else if (state.domain === 'auction' || /ލޮޓް|lot\s*\d|مزاد|لوت|নিলাম|লট|लिलामी|लट/i.test(text)) {
     type = 'auction';
     const numMatch = text.match(/(\d{3,})/);
     const hammer = numMatch ? Number(numMatch[1]) : 2500;
@@ -1275,55 +1305,49 @@ function processIACTCommand() {
       { name: 'Auctioneer Commission (10%)', qty: 1, priceCents: comm }
     ];
   }
-  // Detect NGO Donation
-  else if (state.domain === 'ngo_charity' || text.includes('ޞަދަޤާތް') || text.includes('ފަންޑ')) {
+  else if (state.domain === 'ngo_charity' || /ޞަދަޤާތް|ފަންޑ|donation|fund|تبرع|صندوق|দান|ফান্ড|दान|कोष/i.test(text)) {
     type = 'donation';
     const numMatch = text.match(/(\d{2,})/);
     const amt = numMatch ? Number(numMatch[1]) : 2500;
     target = 'Restricted Fund: Ramadan Aid';
     items = [{ name: 'Donor Contribution (Public QR Verified)', qty: 1, priceCents: toCents(amt) }];
   }
-  // Detect Cooperative Share
-  else if (state.domain === 'cooperative' || lower.includes('share')) {
+  else if (state.domain === 'cooperative' || /share|ޙިއްޞާ|أسهم|শেয়ার|शेयर/i.test(text)) {
     type = 'coop';
     target = 'Cooperative Share Capital';
     items = [{ name: 'Member Shares (10 Units)', qty: 10, priceCents: toCents(500) }];
   }
-  // Detect Classic Table 3 Dhivehi Example
-  else if (text.includes('ސަބްމެރިން') || text.includes('މިލްކްޝޭކް') || text.includes('ޓޭބަލ')) {
+  else if (/ސަބްމެރިން|މިލްކްޝޭކް|ޓޭބަލ|submarine|milkshake|table\s*3|صبمارين|ميلك شيك|طاولة|সাবমেরিন|মিল্কশেক|টেবিল|सबमरिन|मिल्कसेक|टेबल/i.test(text)) {
     target = 'Table 3';
     items = [
-      { name: 'ސަބްމެރިން (Submarine)', qty: 3, priceCents: toCents(65) },
-      { name: 'މިލްކްޝޭކް (Milkshake)', qty: 3, priceCents: toCents(55) },
-      { name: 'ދުފާއެއްޗެހި (Dhufaa)', qty: 1, priceCents: toCents(15) },
-      { name: 'ފެން (Water)', qty: 1, priceCents: toCents(10) }
+      { name: 'Submarine', qty: 3, priceCents: toCents(65) },
+      { name: 'Milkshake', qty: 3, priceCents: toCents(55) },
+      { name: 'Dhufaa / Betel Platter', qty: 1, priceCents: toCents(15) },
+      { name: 'Water', qty: 1, priceCents: toCents(10) }
     ];
   }
-  // Detect Wholesale Water Credit
-  else if (text.includes('ކޭސް') || text.includes('ކްރެޑިޓ')) {
-    target = 'Ahmed Fihaara (Wholesale)';
-    if (text.includes('ކްރެޑިޓ')) {
-      payMethod = 'credit';
-      document.getElementById('paymentMethodSelect').value = 'credit';
-    }
-    items = [{ name: 'ފެން ކޭސް (Water Case x24)', qty: 5, priceCents: toCents(75) }];
-  }
-  // Detect Villa 104
-  else if (lower.includes('villa') || lower.includes('lobster')) {
+  else if (/villa|lobster|ވިލާ|ލޮބްސްޓަރ|فيلا|لوبستر|ভিলা|লবস্টার|भिला|लब्स्टर/i.test(text)) {
     target = 'Villa 104 (Room Folio)';
     items = [
       { name: 'Maldivian Lobster Dinner', qty: 2, priceCents: toCents(850) },
       { name: 'Fresh Tropical Juice', qty: 2, priceCents: toCents(110) }
     ];
-    confidence = 0.92; // Triggers 95% Confidence Gate demo!
+    confidence = 0.92;
   }
-  // Generic Micro / Amount parser
+  else if (/ކްރެޑިޓ|credit|آجل|বাকি|उधारो/i.test(text) || (/ކޭސް|water case|كرتون ماء|কেস পানি|केस पानी/i.test(text) && state.domain === 'retail_wholesale')) {
+    target = 'Ahmed Shop (Wholesale)';
+    if (/ކްރެޑިޓ|credit|آجل|বাকি|उधारो/i.test(text)) {
+      payMethod = 'credit';
+      document.getElementById('paymentMethodSelect').value = 'credit';
+    }
+    items = [{ name: 'Water Case (x24)', qty: 5, priceCents: toCents(75) }];
+  }
   else {
-    const numMatch = text.match(/(\d+(\.\d+)?)/);
-    const amt = numMatch ? Number(numMatch[1]) : 150;
+    const nums = text.match(/(\d+(\.\d+)?)/g);
+    const amt = nums ? Number(nums[nums.length - 1]) : 150;
     target = state.domain === 'micro_trade' ? 'Home Trade Sale' : 'Counter Sale';
-    items = [{ name: text.slice(0, 36), qty: 1, priceCents: toCents(amt) }];
-    if (!numMatch) confidence = 0.88;
+    items = [{ name: rawText.slice(0, 38), qty: 1, priceCents: toCents(amt) }];
+    if (!nums) confidence = 0.88;
   }
 
   const applySvc = document.getElementById('chkServiceCharge').checked && type === 'sale';
@@ -1342,7 +1366,7 @@ function processIACTCommand() {
   };
 
   renderDraftBill();
-  showReply(`✅ IACT (${Math.round(confidence * 100)}%): ${target} — ޖުމްލަ ${fmtCents(totalCents)}. ލެޖަރއަށް ޕޯސްޓްކުރަން 'ލެޖަރއަށް ޕޯސްޓްކުރޭ' އަށް ފިތާލާ.`);
+  showReply(I18N[state.lang].msg_processed(Math.round(confidence * 100), target, fmtCents(totalCents)));
 }
 
 function renderDraftBill() {
@@ -1351,8 +1375,7 @@ function renderDraftBill() {
   document.getElementById('billTargetLabel').textContent = currentDraft.target;
   document.getElementById('billMetaLabel').textContent = `GetRight IACT • ${state.domain} • ${currentDraft.payMethod.toUpperCase()}`;
 
-  const tbody = document.getElementById('billItemsBody');
-  tbody.innerHTML = currentDraft.items.map(it => `
+  document.getElementById('billItemsBody').innerHTML = currentDraft.items.map(it => `
     <tr>
       <td>${it.name}</td>
       <td class="num">${it.qty}</td>
@@ -1369,7 +1392,6 @@ function renderDraftBill() {
   drawPseudoQR(currentDraft.invNo + '|' + currentDraft.totalCents);
 }
 
-// Pure-JS deterministic verification QR pattern (offline, zero dependencies)
 function drawPseudoQR(seedStr) {
   const c = document.getElementById('qrCanvas');
   const ctx = c.getContext('2d');
@@ -1386,26 +1408,15 @@ function drawPseudoQR(seedStr) {
     for (let x = 0; x < size; x++) {
       const isCorner = (x < 3 && y < 3) || (x > size - 4 && y < 3) || (x < 3 && y > size - 4);
       const bit = ((h >>> ((x * 7 + y * 13) % 24)) & 1) === 1;
-      if (isCorner || bit) {
-        ctx.fillRect(offset + x * cell, offset + y * cell, cell - 1, cell - 1);
-      }
+      if (isCorner || bit) ctx.fillRect(offset + x * cell, offset + y * cell, cell - 1, cell - 1);
     }
   }
 }
 
 function commitCurrentDraft(bypassConfidence = false) {
-  if (!currentDraft) {
-    showReply('⚠️ ފުރަތަމަ IACT ޕްރޮސެސްކޮށް ބިލް ތައްޔާރުކުރޭ.');
-    return;
-  }
-  if (state.killSwitch) {
-    showReply('⛔ Kill-Switch Active — Commit Blocked.');
-    return;
-  }
-  if (state.periodLocked) {
-    showReply('🔒 Accounting Period is Locked — Cannot post new entries.');
-    return;
-  }
+  if (!currentDraft) { showReply(I18N[state.lang].msg_need_draft); return; }
+  if (state.killSwitch) { showReply('⛔ Kill-Switch Active — Commit Blocked.'); return; }
+  if (state.periodLocked) { showReply('🔒 Accounting Period is Locked — Cannot post new entries.'); return; }
   if (!bypassConfidence && (currentDraft.confidence < 0.95 || currentDraft.totalCents >= 150000)) {
     document.getElementById('confidenceModalText').textContent =
       `Invoice ${currentDraft.invNo} (${fmtCents(currentDraft.totalCents)}) requires human confirmation (Confidence: ${Math.round(currentDraft.confidence * 100)}%).`;
@@ -1413,7 +1424,6 @@ function commitCurrentDraft(bypassConfidence = false) {
     return;
   }
 
-  // Build Double-Entry Journal Lines (DR == CR invariant)
   const payAcct = currentDraft.payMethod === 'cash' ? '1010' : currentDraft.payMethod === 'bank_transfer' ? '1020' : '1200';
   let lines = [];
 
@@ -1429,13 +1439,9 @@ function commitCurrentDraft(bypassConfidence = false) {
     if (currentDraft.taxCents > 0) lines.push({ acct: '2100', dr: 0, cr: currentDraft.taxCents });
   }
 
-  // Hard Zero-Error Invariant Check
   const totalDr = lines.reduce((s, l) => s + l.dr, 0);
   const totalCr = lines.reduce((s, l) => s + l.cr, 0);
-  if (totalDr !== totalCr) {
-    alert('CRITICAL LEDGER IMBALANCE BLOCKED!');
-    return;
-  }
+  if (totalDr !== totalCr) { alert('CRITICAL LEDGER IMBALANCE BLOCKED!'); return; }
 
   state.journals.unshift({
     ref: currentDraft.invNo,
@@ -1448,23 +1454,16 @@ function commitCurrentDraft(bypassConfidence = false) {
   state.invoiceCounter += 1;
 
   addAudit('POST_LEDGER', `${currentDraft.invNo} | ${fmtCents(totalDr)} | DR=CR OK`);
-  showReply(`✅ ${currentDraft.invNo} (${fmtCents(totalDr)}) Double-Entry ލެޖަރއަށް ރައްކާކުރެވިއްޖެ!`);
+  showReply(I18N[state.lang].msg_posted(currentDraft.invNo, fmtCents(totalDr)));
   currentDraft = null;
   document.getElementById('invoiceSeqBadge').textContent = `GR-2026-${String(state.invoiceCounter).padStart(4, '0')}`;
   saveState();
   renderLedger();
 }
 
-function closeConfidenceModal() {
-  document.getElementById('confidenceModal').classList.remove('open');
-}
+function closeConfidenceModal() { document.getElementById('confidenceModal').classList.remove('open'); }
+function confirmHighValuePost() { closeConfidenceModal(); commitCurrentDraft(true); }
 
-function confirmHighValuePost() {
-  closeConfidenceModal();
-  commitCurrentDraft(true);
-}
-
-// Compute Cashflow KPIs from Double-Entry Lines
 function computeLedgerMetrics() {
   let rev = 0, cash = 0, bank = 0, exp = 0, tax = 0, svc = 0;
   state.journals.forEach(j => {
@@ -1482,12 +1481,8 @@ function computeLedgerMetrics() {
 
 function askDailyCash() {
   const staff = STAFF_PINS[state.activePin];
-  if (!staff.canViewLedger) {
-    showReply('🔒 RBAC: ތި ރޯލަށް ޑެއިލީ ކޭޝްފްލޯ ބެލުމުގެ ހުއްދައެއް ނެތް.');
-    return;
-  }
-  const m = computeLedgerMetrics();
-  const msg = `📊 މިއަދުގެ ޑެއިލީ ކޭޝްފްލޯ — ޖުމްލަ އާމްދަނީ: ${fmtCents(m.rev)} | ނަޤުދު (Cash): ${fmtCents(m.cash)} | ޓްރާންސްފަރ: ${fmtCents(m.bank)} | ޚަރަދު: ${fmtCents(m.exp)} | ބާކީ: ${fmtCents(m.net)}`;
+  if (!staff.canViewLedger) { showReply(I18N[state.lang].msg_rbac_cash); return; }
+  const msg = I18N[state.lang].msg_daily_cash(computeLedgerMetrics());
   showReply(state.whisper ? '🔇 [Whisper Mode] ' + msg : msg);
 }
 
@@ -1511,8 +1506,7 @@ function renderLedger() {
   document.getElementById('kpiNet').textContent = fmtCents(m.net);
   document.getElementById('miraTaxVal').textContent = fmtCents(m.tax);
   document.getElementById('svcPoolVal').textContent = fmtCents(m.svc);
-  const zakatBase = Math.max(0, m.cash + m.bank);
-  document.getElementById('zakatEstVal').textContent = fmtCents(Math.round(zakatBase * 0.025));
+  document.getElementById('zakatEstVal').textContent = fmtCents(Math.round(Math.max(0, m.cash + m.bank) * 0.025));
   updateKpiMasking();
 
   const tbody = document.getElementById('journalTableBody');
@@ -1534,17 +1528,10 @@ function renderLedger() {
   `).join('');
 }
 
-// No-Delete Reversing Entry (IFRS Compliant)
 function reverseJournal(idx) {
   const staff = STAFF_PINS[state.activePin];
-  if (!staff.canReverse) {
-    alert('RBAC: Your PIN role cannot reverse ledger entries.');
-    return;
-  }
-  if (state.periodLocked) {
-    alert('Period Locked: Reversals blocked.');
-    return;
-  }
+  if (!staff.canReverse) { alert('RBAC: Your PIN role cannot reverse ledger entries.'); return; }
+  if (state.periodLocked) { alert('Period Locked: Reversals blocked.'); return; }
   const orig = state.journals[idx];
   if (orig.reversed) return;
   orig.reversed = true;
@@ -1563,7 +1550,6 @@ function reverseJournal(idx) {
   renderLedger();
 }
 
-// Blind Shift Close
 function runBlindShiftClose() {
   const val = Number(document.getElementById('blindCashInput').value);
   if (isNaN(val)) return;
@@ -1572,15 +1558,12 @@ function runBlindShiftClose() {
   const diff = countedCents - expectedCents;
   const box = document.getElementById('blindCloseResult');
   box.className = 'alert show ' + (diff === 0 ? 'success' : 'error');
-  if (diff === 0) {
-    box.textContent = `✅ Z-Report Balanced! Drawer matches Cash Ledger (${fmtCents(expectedCents)}).`;
-  } else {
-    box.textContent = `⚠️ Variance Detected! Counted: ${fmtCents(countedCents)} | Ledger: ${fmtCents(expectedCents)} | Diff: ${fmtCents(diff)}`;
-  }
+  box.textContent = diff === 0
+    ? `✅ Z-Report Balanced! Drawer matches Cash Ledger (${fmtCents(expectedCents)}).`
+    : `⚠️ Variance Detected! Counted: ${fmtCents(countedCents)} | Ledger: ${fmtCents(expectedCents)} | Diff: ${fmtCents(diff)}`;
   addAudit('BLIND_CLOSE', `Counted ${fmtCents(countedCents)} vs Expected ${fmtCents(expectedCents)}`);
 }
 
-// BML / MIB Duplicate Slip Guard
 function verifyBankSlip() {
   const ref = (document.getElementById('slipRefInput').value || '').trim().toUpperCase();
   const amt = Number(document.getElementById('slipAmtInput').value || 0);
@@ -1610,13 +1593,11 @@ function demoDuplicateSlip() {
 }
 
 function renderSlips() {
-  const el = document.getElementById('slipRegistryList');
-  el.textContent = state.slips.length
+  document.getElementById('slipRegistryList').textContent = state.slips.length
     ? state.slips.map(s => `${s.ref} (${fmtCents(s.amtCents)})`).join(' • ')
     : 'None yet';
 }
 
-// Client-Side Image Sanitizer (Re-encode on Canvas -> Strips EXIF/Polyglot Malware + Compress)
 function sanitizeUploadedPhoto(event) {
   const file = event.target.files[0];
   if (!file) return;
@@ -1646,7 +1627,6 @@ function sanitizeUploadedPhoto(event) {
   reader.readAsDataURL(file);
 }
 
-// Photo-to-Formal Document Studio
 function generateFormalDoc() {
   const raw = document.getElementById('ocrRawList').value.trim();
   const lines = raw.split('\n').filter(Boolean);
@@ -1655,8 +1635,8 @@ function generateFormalDoc() {
   lines.forEach((ln, i) => {
     const parts = ln.split('-').map(p => p.trim());
     const name = parts[0] || ln;
-    const qty = Number(parts[1] || 1);
-    const priceCents = toCents(parts[2] || 0);
+    const qty = Number(normalizeDigits(parts[1] || '1')) || 1;
+    const priceCents = toCents(normalizeDigits(parts[2] || '0') || 0);
     const totalCents = qty * priceCents;
     sumCents += totalCents;
     rowsHtml += `<tr><td>${i + 1}</td><td>${name}</td><td class="num">${qty}</td><td class="num">${fmtCents(priceCents)}</td><td class="num">${fmtCents(totalCents)}</td></tr>`;
@@ -1682,7 +1662,6 @@ function generateFormalDoc() {
   addAudit('DOC_FORMAT', `Formatted ${lines.length} items (${fmtCents(sumCents)})`);
 }
 
-// Viber / WhatsApp Share
 function shareWhatsAppViber() {
   const m = computeLedgerMetrics();
   const text = currentDraft
@@ -1695,7 +1674,6 @@ function shareWhatsAppViber() {
   }
 }
 
-// Export Audit Bundle JSON
 function exportAuditJSON() {
   const bundle = {
     exported_at: new Date().toISOString(),
@@ -1713,7 +1691,6 @@ function exportAuditJSON() {
   addAudit('EXPORT_AUDIT', 'Downloaded One-Click Audit Bundle JSON');
 }
 
-// Staff PIN & Security Controls
 function quickPin(pin) {
   document.getElementById('staffPinInput').value = pin;
   switchStaffByPin();
@@ -1722,10 +1699,7 @@ function quickPin(pin) {
 function switchStaffByPin() {
   const pin = document.getElementById('staffPinInput').value.trim();
   const staff = STAFF_PINS[pin];
-  if (!staff) {
-    alert('Invalid 4-Digit Staff PIN. Try 1111, 2222, 3333, 4444, or 5555.');
-    return;
-  }
+  if (!staff) { alert('Invalid 4-Digit Staff PIN. Try 1111, 2222, 3333, 4444, or 5555.'); return; }
   state.activePin = pin;
   document.getElementById('activeStaffBadge').textContent = `${staff.name} (${pin})`;
   applyLang(staff.lang);
@@ -1785,7 +1759,6 @@ function init() {
   renderSlips();
   renderLedger();
   renderAudit();
-  // Safe PWA Service Worker registration (works with or without sw.js)
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
