@@ -223,7 +223,7 @@
     .btn {
       border: none;
       border-radius: 11px;
-      padding: 10px 15px;
+      padding: 10px 14px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -231,10 +231,11 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       transition: 0.18s;
     }
 
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
     .btn-primary { background: linear-gradient(135deg, var(--orange), #D96B00); color: #fff; }
     .btn-primary:hover { background: var(--orange-hover); }
     .btn-gold { background: linear-gradient(135deg, var(--gold), #B69024); color: #061C15; }
@@ -276,6 +277,31 @@
     }
     .preset-btn:hover { border-color: var(--orange); color: var(--white); }
 
+    /* Saved Templates / Reusable Pages List */
+    .saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .saved-item {
+      background: #072219;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .saved-item-info { min-width: 150px; flex: 1; }
+    .saved-item-title { font-size: 13.5px; font-weight: 800; color: var(--white); }
+    .saved-item-meta { font-size: 11.5px; color: var(--muted); }
+    .saved-item-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
     .bill-box { background: #072219; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
 
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
@@ -311,22 +337,35 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.72);
+      background: rgba(0, 0, 0, 0.76);
       display: none;
       place-items: center;
       z-index: 100;
-      padding: 16px;
+      padding: 14px;
+      overflow-y: auto;
     }
     .modal-backdrop.open { display: grid; }
     .modal {
       background: var(--surface);
       border: 1px solid var(--gold);
       border-radius: 16px;
-      max-width: 460px;
+      max-width: 520px;
       width: 100%;
-      padding: 20px;
+      padding: 18px;
       box-shadow: var(--shadow);
+      max-height: 90vh;
+      overflow-y: auto;
     }
+
+    .edit-row {
+      display: grid;
+      grid-template-columns: 1fr 62px 86px 34px;
+      gap: 6px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .edit-row input { width: 100%; padding: 7px 8px; font-size: 12.5px; }
 
     .install-step-box {
       background: var(--surface-2);
@@ -356,7 +395,10 @@
     .mt-3 { margin-top: 12px; }
     .small { font-size: 12px; color: var(--muted); }
 
-    @media (max-width: 640px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) {
+      .tabs { grid-template-columns: repeat(2, 1fr); }
+      .edit-row { grid-template-columns: 1fr 54px 76px 32px; }
+    }
     @media print {
       header, .domain-strip, .tabs, .no-print { display: none !important; }
       body { background: #fff; color: #000; padding: 0; }
@@ -443,9 +485,9 @@
         <div class="preset-list" id="presetContainer"></div>
 
         <div class="row-flex mt-3">
-          <label class="small"><input type="checkbox" id="chkServiceCharge" checked /> <span data-i18n="svc_charge">10% ސާވިސް ޗާޖް</span></label>
-          <label class="small"><input type="checkbox" id="chkGst" /> <span data-i18n="gst_8">8% GST</span></label>
-          <select id="paymentMethodSelect">
+          <label class="small"><input type="checkbox" id="chkServiceCharge" checked onchange="recalcCurrentDraft()" /> <span data-i18n="svc_charge">10% ސާވިސް ޗާޖް</span></label>
+          <label class="small"><input type="checkbox" id="chkGst" onchange="recalcCurrentDraft()" /> <span data-i18n="gst_8">8% GST</span></label>
+          <select id="paymentMethodSelect" onchange="recalcCurrentDraft()">
             <option value="cash">💵 Cash (1010)</option>
             <option value="bank_transfer">🏦 BML/MIB Transfer (1020)</option>
             <option value="credit">📝 Credit / Receivable (1200)</option>
@@ -455,6 +497,7 @@
         <div class="row-flex mt-3">
           <button class="btn btn-primary" onclick="processIACTCommand()">⚡ <span data-i18n="process_btn">IACT ޕްރޮސެސްކުރޭ</span></button>
           <button class="btn btn-outline" onclick="askDailyCash()">💬 <span data-i18n="ask_cash_btn">މިއަދުގެ ޑެއިލީ ކޭޝް؟</span></button>
+          <button class="btn btn-outline" onclick="startNewBlankPage()">📄 <span data-i18n="new_page">އާ ޕޭޖެއް</span></button>
         </div>
 
         <div class="alert info" id="iactReplyBox"></div>
@@ -469,7 +512,7 @@
         <div class="bill-box" id="billBox">
           <div class="row-flex" style="justify-content:space-between; margin-bottom:8px;">
             <div>
-              <strong id="billTargetLabel">Table 3</strong>
+              <strong id="billTargetLabel">—</strong>
               <div class="small" id="billMetaLabel">GetRight IACT • Zero-Error Math</div>
             </div>
             <canvas id="qrCanvas" width="68" height="68" style="background:#fff; border-radius:6px; padding:3px;"></canvas>
@@ -499,10 +542,22 @@
 
         <div class="row-flex mt-3 no-print">
           <button class="btn btn-gold" id="postBillBtn" onclick="commitCurrentDraft()">✅ <span data-i18n="commit_ledger">ލެޖަރއަށް ޕޯސްޓްކުރޭ</span></button>
+          <button class="btn btn-outline" onclick="openEditor('draft')">✏️ <span data-i18n="edit_bill">އެޑިޓްކުރޭ</span></button>
+          <button class="btn btn-outline" onclick="openEditor('new_template')">💾 <span data-i18n="save_tpl">ސޭވްކުރޭ</span></button>
           <button class="btn btn-outline" onclick="shareWhatsAppViber()">📲 <span data-i18n="share_viber">ވައިބަރ / ވަޓްސްއެޕް</span></button>
           <button class="btn btn-outline" onclick="window.print()">🖨️ <span data-i18n="print_btn">ޕްރިންޓް</span></button>
         </div>
       </div>
+    </div>
+
+    <!-- Saved Reusable Templates / Quick Pages -->
+    <div class="card no-print">
+      <div class="card-header">
+        <div class="card-title">⭐ <span data-i18n="saved_tpl_title">ސޭވްކުރެވިފައިވާ ޓެމްޕްލޭޓްތައް (އަލުން ނުޖަހާ ބޭނުންކުރޭ)</span></div>
+        <button class="btn btn-gold btn-sm" onclick="openEditor('new_template')">➕ <span data-i18n="create_tpl_btn">އާ ޓެމްޕްލޭޓް</span></button>
+      </div>
+      <div class="small" data-i18n="saved_tpl_hint">އެއްފަހަރު ސޭވްކޮށްލުމުން، ފަހުން އެޑިޓްކުރެވޭނެ އަދި އަސްލަށް ބަދަލެއް ނައިސް އާ ޕޭޖެއްގެ ގޮތުގައި 1 ކްލިކުން ހުޅުވާލެވޭނެ:</div>
+      <div class="saved-list" id="savedTemplatesList"></div>
     </div>
   </section>
 
@@ -628,14 +683,24 @@
         </div>
         <div class="alert" id="sanitizeAlertBox"></div>
 
+        <div class="row-flex mt-2">
+          <input type="text" id="docTitleInput" class="w-full" placeholder="Document Title / ޑޮކިއުމެންޓްގެ ނަން" />
+        </div>
+
         <textarea id="ocrRawList" rows="4" class="w-full mt-2" placeholder=""></textarea>
 
         <div class="row-flex mt-2">
           <button class="btn btn-primary" onclick="generateFormalDoc()">📄 <span data-i18n="gen_doc_btn">ރަސްމީ ޑޮކިއުމެންޓަށް ފަރުމާކުރޭ</span></button>
+          <button class="btn btn-gold" onclick="saveCurrentDoc()">💾 <span data-i18n="save_doc">ސޭވްކުރޭ</span></button>
+          <button class="btn btn-outline" onclick="newBlankDocPage()">📄 <span data-i18n="new_page">އާ ޕޭޖެއް</span></button>
           <button class="btn btn-outline" onclick="window.print()">🖨️ PDF / Print</button>
         </div>
 
         <div class="doc-preview" id="formalDocPreview" style="display:none;"></div>
+
+        <hr style="border-color:var(--border); margin:14px 0;" />
+        <div class="small" data-i18n="saved_docs_title">⭐ ސޭވްކުރެވިފައިވާ ޑޮކިއުމެންޓް ޕޭޖްތައް:</div>
+        <div class="saved-list" id="savedDocsList"></div>
       </div>
     </div>
   </section>
@@ -703,6 +768,36 @@
   </div>
 </div>
 
+<!-- Bill & Reusable Template Editor Modal -->
+<div class="modal-backdrop" id="editorModal" onclick="if(event.target===this) closeEditor()">
+  <div class="modal">
+    <div class="card-title" id="editorModalTitle">✏️ Edit Bill / Template</div>
+
+    <div id="editorTitleGroup" class="mt-2">
+      <div class="small" data-i18n="tpl_name_label">ޓެމްޕްލޭޓް / ޕޭޖްގެ ނަން:</div>
+      <input type="text" id="editorTitleInput" class="w-full mt-2" placeholder="e.g. VIP Breakfast / Regular Order" />
+    </div>
+
+    <div class="mt-2">
+      <div class="small" data-i18n="target_label">ޓޭބަލް / ކަސްޓަމަރު / ތަފްޞީލު:</div>
+      <input type="text" id="editorTargetInput" class="w-full mt-2" placeholder="e.g. Table 3 / Ahmed Shop" />
+    </div>
+
+    <div class="row-flex mt-3" style="justify-content:space-between;">
+      <div class="small"><strong data-i18n="col_item">އައިޓަމް</strong> • <span data-i18n="col_qty">ޢަދަދު</span> • <span data-i18n="col_price">އަގު</span></div>
+      <button class="btn btn-outline btn-sm" onclick="addEditorItemRow('', 1, 0)">➕ <span data-i18n="add_item">އައިޓަމް އިތުރުކުރޭ</span></button>
+    </div>
+
+    <div id="editorItemsContainer" class="mt-2"></div>
+
+    <div class="row-flex mt-3" style="justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeEditor()" data-i18n="cancel_btn">ކެންސަލް</button>
+      <button class="btn btn-primary" id="editorSaveNewPageBtn" style="display:none;" onclick="saveEditorChanges(true)">📄 <span data-i18n="save_and_open">ސޭވްކޮށް އާ ޕޭޖެއްގައި ހުޅުވާ</span></button>
+      <button class="btn btn-gold" onclick="saveEditorChanges(false)">💾 <span data-i18n="save_btn">ސޭވްކުރޭ</span></button>
+    </div>
+  </div>
+</div>
+
 <!-- App Install Guide Modal (Android & iPhone) -->
 <div class="modal-backdrop" id="installGuideModal" onclick="if(event.target===this) closeInstallGuide()">
   <div class="modal">
@@ -729,6 +824,7 @@
 // ============================================================
 // GetRight — Powered by IACT Universal Core (Zero-Error Cents)
 // Strictly 5 Languages: en, dv, ar, bn, ne | 6 Domain Packs
+// + Reusable Saved Templates, Live Editing & Fresh New Pages
 // ============================================================
 
 const I18N = {
@@ -761,6 +857,26 @@ const I18N = {
     gst_8: '8% GST',
     process_btn: 'IACT ޕްރޮސެސްކުރޭ',
     ask_cash_btn: 'މިއަދުގެ ޑެއިލީ ކޭޝް؟',
+    new_page: 'އާ ޕޭޖެއް',
+    edit_bill: 'އެޑިޓްކުރޭ',
+    save_tpl: 'ސޭވްކުރޭ',
+    save_doc: 'ސޭވްކުރޭ',
+    saved_tpl_title: 'ސޭވްކުރެވިފައިވާ ޓެމްޕްލޭޓްތައް (އަލުން ނުޖަހާ ބޭނުންކުރޭ)',
+    saved_tpl_hint: 'އެއްފަހަރު ސޭވްކޮށްލުމުން، ފަހުން އެޑިޓްކުރެވޭނެ އަދި އަސްލަށް ބަދަލެއް ނައިސް އާ ޕޭޖެއްގެ ގޮތުގައި 1 ކްލިކުން ހުޅުވާލެވޭނެ:',
+    create_tpl_btn: 'އާ ޓެމްޕްލޭޓް',
+    no_saved_tpl: 'އަދި އެއްވެސް ޓެމްޕްލޭޓެއް ސޭވްކޮށްފައެއް ނެތް. ބިލެއް ހަދާފައި "💾 ސޭވްކުރޭ" އަށް ފިތާލާ.',
+    saved_docs_title: '⭐ ސޭވްކުރެވިފައިވާ ޑޮކިއުމެންޓް ޕޭޖްތައް:',
+    no_saved_docs: 'އަދި ސޭވްކޮށްފައިވާ ޑޮކިއުމެންޓެއް ނެތް.',
+    use_new_page: '📄 އާ ޕޭޖް',
+    edit_btn: '✏️ އެޑިޓް',
+    tpl_name_label: 'ޓެމްޕްލޭޓް / ޕޭޖްގެ ނަން:',
+    target_label: 'ޓޭބަލް / ކަސްޓަމަރު / ތަފްޞީލު:',
+    add_item: 'އައިޓަމް އިތުރުކުރޭ',
+    cancel_btn: 'ކެންސަލް',
+    save_btn: 'ސޭވްކުރޭ',
+    save_and_open: 'ސޭވްކޮށް އާ ޕޭޖެއްގައި ހުޅުވާ',
+    editor_bill_hdr: '✏️ ލައިވް ބިލް އެޑިޓްކުރޭ',
+    editor_tpl_hdr: '💾 ޓެމްޕްލޭޓް ސޭވް / އެޑިޓްކުރޭ',
     bill_preview_title: 'ލައިވް ބިލް & ޑިޖިޓަލް ރަސީދު',
     col_item: 'އައިޓަމް', col_qty: 'ޢަދަދު', col_price: 'އަގު', col_total: 'ޖުމްލަ',
     subtotal: 'ސަބްޓޯޓަލް', tax_label: 'ޓެކްސް (GST/TGST)', grand_total: 'ޖުމްލަ ބިލް',
@@ -779,6 +895,9 @@ const I18N = {
     msg_no_mic: 'ℹ️ މި ބްރައުޒަރގައި ލައިވް މައިކް ސަޕޯޓެއް ނުކުރޭ — ތިރީގައިވާ ޕްރީސެޓް ނުވަތަ ޓެކްސްޓް ފޮށިން ޓެސްޓްކޮށްލާ.',
     msg_need_draft: '⚠️ ފުރަތަމަ IACT ޕްރޮސެސްކޮށް ބިލް ތައްޔާރުކުރޭ.',
     msg_rbac_cash: '🔒 RBAC: ތި ރޯލަށް ޑެއިލީ ކޭޝްފްލޯ ބެލުމުގެ ހުއްދައެއް ނެތް.',
+    msg_new_page: '📄 އާ ޕޭޖެއް ހުޅުވިއްޖެ — އާ ބިލެއް ޖަހަން ތައްޔާރު!',
+    msg_tpl_saved: (name) => `💾 "${name}" ސޭވްކުރެވިއްޖެ! ދެން 1 ކްލިކުން އާ ޕޭޖެއްގައި ހުޅުވާލެވޭނެ.`,
+    msg_tpl_opened: (name, inv) => `📄 "${name}" އާ ޕޭޖެއްގައި (${inv}) ހުޅުވިއްޖެ! ބޭނުންނަމަ އެޑިޓްކޮށްލާފައި ޕޯސްޓްކުރޭ.`,
     msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — ޖުމްލަ ${total}. ލެޖަރއަށް ޕޯސްޓްކުރަން 'ލެޖަރއަށް ޕޯސްޓްކުރޭ' އަށް ފިތާލާ.`,
     msg_posted: (inv, total) => `✅ ${inv} (${total}) Double-Entry ލެޖަރއަށް ރައްކާކުރެވިއްޖެ!`,
     msg_daily_cash: (m) => `📊 މިއަދުގެ ޑެއިލީ ކޭޝްފްލޯ — އާމްދަނީ: ${fmtCents(m.rev)} | ނަޤުދު: ${fmtCents(m.cash)} | ޓްރާންސްފަރ: ${fmtCents(m.bank)} | ޚަރަދު: ${fmtCents(m.exp)} | ބާކީ: ${fmtCents(m.net)}`
@@ -812,6 +931,26 @@ const I18N = {
     gst_8: '8% GST',
     process_btn: 'Run IACT Parser',
     ask_cash_btn: 'Daily Cashflow?',
+    new_page: 'New Page',
+    edit_bill: 'Edit Bill',
+    save_tpl: 'Save Template',
+    save_doc: 'Save Page',
+    saved_tpl_title: 'Saved Templates (Reuse Without Retyping)',
+    saved_tpl_hint: 'Save once to reuse anytime — edit later or launch as a fresh new page without changing the saved original:',
+    create_tpl_btn: 'New Template',
+    no_saved_tpl: 'No saved templates yet. Create a bill and tap "💾 Save Template" to keep it for 1-click reuse.',
+    saved_docs_title: '⭐ Saved Document Pages:',
+    no_saved_docs: 'No saved documents yet.',
+    use_new_page: '📄 New Page',
+    edit_btn: '✏️ Edit',
+    tpl_name_label: 'Template / Page Name:',
+    target_label: 'Table / Customer / Target:',
+    add_item: 'Add Item',
+    cancel_btn: 'Cancel',
+    save_btn: 'Save',
+    save_and_open: 'Save & Open New Page',
+    editor_bill_hdr: '✏️ Edit Live Bill',
+    editor_tpl_hdr: '💾 Save / Edit Reusable Template',
     bill_preview_title: 'Live Bill & Digital Receipt',
     col_item: 'Item', col_qty: 'Qty', col_price: 'Price', col_total: 'Total',
     subtotal: 'Subtotal', tax_label: 'Tax (GST/TGST)', grand_total: 'Grand Total',
@@ -830,6 +969,9 @@ const I18N = {
     msg_no_mic: 'ℹ️ Live mic is not supported in this browser — try a 1-Click preset or type your command below.',
     msg_need_draft: '⚠️ Run the IACT Parser first to prepare a bill before posting.',
     msg_rbac_cash: '🔒 RBAC: Your current staff role does not have permission to view daily cashflow.',
+    msg_new_page: '📄 Fresh blank page opened — ready for a new bill!',
+    msg_tpl_saved: (name) => `💾 Saved "${name}"! Tap "New Page" anytime to reuse without retyping.`,
+    msg_tpl_opened: (name, inv) => `📄 Opened "${name}" as a fresh page (${inv}). Edit if needed or post to ledger.`,
     msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — Total ${total}. Tap "Post to Ledger" to record.`,
     msg_posted: (inv, total) => `✅ ${inv} (${total}) posted to Double-Entry Ledger!`,
     msg_daily_cash: (m) => `📊 Daily Cashflow — Revenue: ${fmtCents(m.rev)} | Cash: ${fmtCents(m.cash)} | Bank: ${fmtCents(m.bank)} | Expense: ${fmtCents(m.exp)} | Net: ${fmtCents(m.net)}`
@@ -863,6 +1005,26 @@ const I18N = {
     gst_8: 'ضريبة 8% GST',
     process_btn: 'معالجة IACT',
     ask_cash_btn: 'التدفق النقدي اليوم؟',
+    new_page: 'صفحة جديدة',
+    edit_bill: 'تعديل',
+    save_tpl: 'حفظ قالب',
+    save_doc: 'حفظ الصفحة',
+    saved_tpl_title: 'القوالب المحفوظة (لإعادة الاستخدام السريع)',
+    saved_tpl_hint: 'احفظ مرة واحدة لتوفير الوقت — يمكنك التعديل لاحقاً أو فتحه كصفحة جديدة بنقرة واحدة:',
+    create_tpl_btn: 'قالب جديد',
+    no_saved_tpl: 'لا توجد قوالب محفوظة بعد. أنشئ فاتورة واضغط "💾 حفظ قالب".',
+    saved_docs_title: '⭐ صفحات المستندات المحفوظة:',
+    no_saved_docs: 'لا توجد مستندات محفوظة بعد.',
+    use_new_page: '📄 صفحة جديدة',
+    edit_btn: '✏️ تعديل',
+    tpl_name_label: 'اسم القالب / الصفحة:',
+    target_label: 'الطاولة / العميل / البيان:',
+    add_item: 'إضافة صنف',
+    cancel_btn: 'إلغاء',
+    save_btn: 'حفظ',
+    save_and_open: 'حفظ وفتح صفحة جديدة',
+    editor_bill_hdr: '✏️ تعديل الفاتورة المباشرة',
+    editor_tpl_hdr: '💾 حفظ / تعديل القالب',
     bill_preview_title: 'الفاتورة المباشرة والإيصال',
     col_item: 'الصنف', col_qty: 'الكمية', col_price: 'السعر', col_total: 'الإجمالي',
     subtotal: 'المجموع الفرعي', tax_label: 'الضريبة', grand_total: 'الإجمالي النهائي',
@@ -881,6 +1043,9 @@ const I18N = {
     msg_no_mic: 'ℹ️ الميكروفون المباشر غير مدعوم في هذا المتصفح — استخدم الأوامر السريعة أو اكتب الأمر.',
     msg_need_draft: '⚠️ قم بمعالجة الطلب أولاً لإعداد الفاتورة قبل الترحيل.',
     msg_rbac_cash: '🔒 الصلاحيات: لا يملك هذا الدور إذن عرض التدفق النقدي.',
+    msg_new_page: '📄 تم فتح صفحة فارغة جديدة!',
+    msg_tpl_saved: (name) => `💾 تم حفظ "${name}" بنجاح!`,
+    msg_tpl_opened: (name, inv) => `📄 تم فتح "${name}" كصفحة جديدة (${inv}).`,
     msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — الإجمالي ${total}. اضغط "ترحيل للدفتر" للحفظ.`,
     msg_posted: (inv, total) => `✅ تم ترحيل الفاتورة ${inv} (${total}) إلى دفتر القيد المزدوج!`,
     msg_daily_cash: (m) => `📊 التدفق النقدي اليوم — الإيرادات: ${fmtCents(m.rev)} | النقد: ${fmtCents(m.cash)} | التحويل: ${fmtCents(m.bank)} | المصروفات: ${fmtCents(m.exp)} | الصافي: ${fmtCents(m.net)}`
@@ -914,6 +1079,26 @@ const I18N = {
     gst_8: '৮% জিএসটি',
     process_btn: 'IACT প্রসেস করুন',
     ask_cash_btn: 'আজকের ক্যাশফ্লো?',
+    new_page: 'নতুন পেজ',
+    edit_bill: 'এডিট',
+    save_tpl: 'সেভ করুন',
+    save_doc: 'সেভ করুন',
+    saved_tpl_title: 'সেভ করা টেমপ্লেট (বারবার না লিখে ব্যবহার করুন)',
+    saved_tpl_hint: 'একবার সেভ করে রাখুন — পরে এডিট করতে বা ১ ক্লিকে নতুন পেজ হিসেবে খুলতে পারবেন:',
+    create_tpl_btn: 'নতুন টেমপ্লেট',
+    no_saved_tpl: 'এখনো কোনো টেমপ্লেট সেভ করা নেই।',
+    saved_docs_title: '⭐ সেভ করা ডকুমেন্ট পেজ:',
+    no_saved_docs: 'কোনো সেভ করা ডকুমেন্ট নেই।',
+    use_new_page: '📄 নতুন পেজ',
+    edit_btn: '✏️ এডিট',
+    tpl_name_label: 'টেমপ্লেট / পেজের নাম:',
+    target_label: 'টেবিল / কাস্টমার:',
+    add_item: 'আইটেম যোগ করুন',
+    cancel_btn: 'বাতিল',
+    save_btn: 'সেভ করুন',
+    save_and_open: 'সেভ করে নতুন পেজ খুলুন',
+    editor_bill_hdr: '✏️ লাইভ বিল এডিট করুন',
+    editor_tpl_hdr: '💾 টেমপ্লেট সেভ / এডিট করুন',
     bill_preview_title: 'লাইভ বিল ও রসিদ',
     col_item: 'আইটেম', col_qty: 'পরিমাণ', col_price: 'দাম', col_total: 'মোট',
     subtotal: 'সাবটোটাল', tax_label: 'ট্যাক্স', grand_total: 'সর্বমোট বিল',
@@ -932,6 +1117,9 @@ const I18N = {
     msg_no_mic: 'ℹ️ এই ব্রাউজারে লাইভ মাইক সাপোর্ট নেই — নিচের প্রিসেট বা টেক্সট বক্স ব্যবহার করুন।',
     msg_need_draft: '⚠️ লেজারে পোস্ট করার আগে IACT প্রসেস করে বিল তৈরি করুন।',
     msg_rbac_cash: '🔒 RBAC: এই রোলের দৈনিক ক্যাশফ্লো দেখার অনুমতি নেই।',
+    msg_new_page: '📄 নতুন খালি পেজ খোলা হয়েছে!',
+    msg_tpl_saved: (name) => `💾 "${name}" সেভ করা হয়েছে!`,
+    msg_tpl_opened: (name, inv) => `📄 "${name}" নতুন পেজ (${inv}) হিসেবে খোলা হয়েছে।`,
     msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — মোট ${total}। সংরক্ষণ করতে "লেজারে পোস্ট করুন" ট্যাপ করুন।`,
     msg_posted: (inv, total) => `✅ ${inv} (${total}) ডাবল-এন্ট্রি লেজারে সংরক্ষিত হয়েছে!`,
     msg_daily_cash: (m) => `📊 আজকের ক্যাশফ্লো — আয়: ${fmtCents(m.rev)} | ক্যাশ: ${fmtCents(m.cash)} | ব্যাংক: ${fmtCents(m.bank)} | খরচ: ${fmtCents(m.exp)} | নিট: ${fmtCents(m.net)}`
@@ -965,6 +1153,26 @@ const I18N = {
     gst_8: '८% GST',
     process_btn: 'IACT प्रशोधन',
     ask_cash_btn: 'आजको क्यासफ्लो?',
+    new_page: 'नयाँ पेज',
+    edit_bill: 'एडिट',
+    save_tpl: 'सेभ गर्नुहोस्',
+    save_doc: 'सेभ गर्नुहोस्',
+    saved_tpl_title: 'सेभ गरिएका टेम्प्लेटहरू (पुनः प्रयोग)',
+    saved_tpl_hint: 'एकपटक सेभ गरेपछि समय बचत हुन्छ — पछि एडिट गर्न वा नयाँ पेजमा खोल्न मिल्छ:',
+    create_tpl_btn: 'नयाँ टेम्प्लेट',
+    no_saved_tpl: 'अहिलेसम्म कुनै टेम्प्लेट सेभ गरिएको छैन।',
+    saved_docs_title: '⭐ सेभ गरिएका कागजात पेजहरू:',
+    no_saved_docs: 'कुनै सेभ गरिएको कागजात छैन।',
+    use_new_page: '📄 नयाँ पेज',
+    edit_btn: '✏️ एडिट',
+    tpl_name_label: 'टेम्प्लेट / पेजको नाम:',
+    target_label: 'टेबल / ग्राहक:',
+    add_item: 'सामान थप्नुहोस्',
+    cancel_btn: 'रद्द',
+    save_btn: 'सेभ गर्नुहोस्',
+    save_and_open: 'सेभ गरी नयाँ पेज खोल्नुहोस्',
+    editor_bill_hdr: '✏️ लाइभ बिल एडिट गर्नुहोस्',
+    editor_tpl_hdr: '💾 टेम्प्लेट सेभ / एडिट गर्नुहोस्',
     bill_preview_title: 'लाइभ बिल र रसिद',
     col_item: 'सामान', col_qty: 'मात्रा', col_price: 'मूल्य', col_total: 'जम्मा',
     subtotal: 'उप-जम्मा', tax_label: 'कर', grand_total: 'कुल बिल',
@@ -983,6 +1191,9 @@ const I18N = {
     msg_no_mic: 'ℹ️ यो ब्राउजरमा लाइभ माइक चल्दैन — तलको प्रিসেट वा टेक्स्ट बक्स प्रयोग गर्नुहोस्।',
     msg_need_draft: '⚠️ लेजरमा पोस्ट गर्नुअघि पहिले IACT प्रशोधन गरी बिल तयार पार्नुहोस्।',
     msg_rbac_cash: '🔒 RBAC: यो भूमिकामा दैनिक क्यासफ्लो हेर्ने अनुमति छैन।',
+    msg_new_page: '📄 नयाँ खाली पेज खुल्यो!',
+    msg_tpl_saved: (name) => `💾 "${name}" सेभ भयो!`,
+    msg_tpl_opened: (name, inv) => `📄 "${name}" नयाँ पेज (${inv}) मा खुल्यो।`,
     msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — कुल ${total}। सेभ गर्न "लेजरमा पोस्ट गर्नुहोस्" थिच्नुहोस्।`,
     msg_posted: (inv, total) => `✅ ${inv} (${total}) डबल-इन्ट्री लेजरमा पोस्ट भयो!`,
     msg_daily_cash: (m) => `📊 आजको क्यासफ्लो — आम्दानी: ${fmtCents(m.rev)} | नगद: ${fmtCents(m.cash)} | बैंक: ${fmtCents(m.bank)} | खर्च: ${fmtCents(m.exp)} | खुद: ${fmtCents(m.net)}`
@@ -1130,8 +1341,19 @@ let state = loadState();
 let currentDraft = null;
 let recognition = null;
 let deferredInstallPrompt = null;
+let editorMode = 'draft'; // 'draft' | 'new_template' | 'edit_template'
+let editingTemplateId = null;
+let editingDocId = null;
 
-// Hide Install button only when already running as an installed app
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
 function checkInstalledMode() {
   const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
   const btn = document.getElementById('installAppBtn');
@@ -1178,6 +1400,8 @@ function defaultState() {
     invoiceCounter: 1,
     journals: [],
     slips: [],
+    savedTemplates: [],
+    savedDocs: [],
     auditLogs: [
       { time: new Date().toLocaleTimeString(), actor: 'SYSTEM', action: 'BOOT', detail: 'IACT Universal Core initialized (Zero-Error Ledger)' }
     ]
@@ -1187,7 +1411,13 @@ function defaultState() {
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+    const parsed = raw ? JSON.parse(raw) : {};
+    return {
+      ...defaultState(),
+      ...parsed,
+      savedTemplates: Array.isArray(parsed.savedTemplates) ? parsed.savedTemplates : [],
+      savedDocs: Array.isArray(parsed.savedDocs) ? parsed.savedDocs : []
+    };
   } catch {
     return defaultState();
   }
@@ -1198,13 +1428,13 @@ function saveState() {
 }
 
 function normalizeDigits(str) {
-  return str
+  return String(str || '')
     .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
     .replace(/[০-৯]/g, d => String(d.charCodeAt(0) - 0x09E6))
     .replace(/[०-९]/g, d => String(d.charCodeAt(0) - 0x0966));
 }
 
-const toCents = (v) => Math.round(Number(v) * 100);
+const toCents = (v) => Math.round((Number(normalizeDigits(v)) || 0) * 100);
 const fmtCents = (c) => (c / 100).toFixed(2) + ' MVR';
 
 function addAudit(action, detail) {
@@ -1256,6 +1486,8 @@ function applyLang(lang) {
   if (isAnyDefaultOcr(ocrBox.value)) ocrBox.value = dict.ocr_default;
 
   renderPresets();
+  renderSavedTemplates();
+  renderSavedDocs();
   saveState();
 }
 
@@ -1269,6 +1501,7 @@ function setDomain(domain) {
   document.getElementById('domainModeBadge').textContent = domain.replace('_', ' ').toUpperCase();
   document.getElementById('chkServiceCharge').checked = (domain === 'hospitality_resort');
   renderPresets();
+  recalcCurrentDraft();
   saveState();
 }
 
@@ -1351,6 +1584,38 @@ function showReply(msg) {
       window.speechSynthesis.speak(u);
     } catch {}
   }
+}
+
+// Start a completely fresh blank page without touching saved templates
+function startNewBlankPage() {
+  currentDraft = null;
+  document.getElementById('voiceText').value = '';
+  document.getElementById('invoiceSeqBadge').textContent = `GR-2026-${String(state.invoiceCounter).padStart(4, '0')}`;
+  document.getElementById('billTargetLabel').textContent = '—';
+  document.getElementById('billMetaLabel').textContent = `GetRight IACT • ${state.domain}`;
+  document.getElementById('billItemsBody').innerHTML = '<tr><td colspan="4" class="small" style="text-align:center;">—</td></tr>';
+  document.getElementById('billSubtotal').textContent = '0.00 MVR';
+  document.getElementById('billSvc').textContent = '0.00 MVR';
+  document.getElementById('billTax').textContent = '0.00 MVR';
+  document.getElementById('billTotal').textContent = '0.00 MVR';
+  showReply(I18N[state.lang].msg_new_page);
+}
+
+function recalcDraftObject(draft) {
+  const applySvc = document.getElementById('chkServiceCharge').checked && draft.type === 'sale';
+  const applyGst = document.getElementById('chkGst').checked && draft.type === 'sale';
+  draft.payMethod = document.getElementById('paymentMethodSelect').value;
+  draft.subtotalCents = draft.items.reduce((s, it) => s + Math.round(it.qty * it.priceCents), 0);
+  draft.svcCents = applySvc ? Math.round(draft.subtotalCents * 0.10) : 0;
+  draft.taxCents = applyGst ? Math.round((draft.subtotalCents + draft.svcCents) * 0.08) : 0;
+  draft.totalCents = draft.subtotalCents + draft.svcCents + draft.taxCents;
+  return draft;
+}
+
+function recalcCurrentDraft() {
+  if (!currentDraft) return;
+  recalcDraftObject(currentDraft);
+  renderDraftBill();
 }
 
 function processIACTCommand() {
@@ -1437,23 +1702,13 @@ function processIACTCommand() {
     if (!nums) confidence = 0.88;
   }
 
-  const applySvc = document.getElementById('chkServiceCharge').checked && type === 'sale';
-  const applyGst = document.getElementById('chkGst').checked && type === 'sale';
-
-  const subtotalCents = items.reduce((s, it) => s + it.qty * it.priceCents, 0);
-  const svcCents = applySvc ? Math.round(subtotalCents * 0.10) : 0;
-  const taxCents = applyGst ? Math.round((subtotalCents + svcCents) * 0.08) : 0;
-  const totalCents = subtotalCents + svcCents + taxCents;
-
   const invNo = `GR-2026-${String(state.invoiceCounter).padStart(4, '0')}`;
-
-  currentDraft = {
-    invNo, target, type, payMethod, items,
-    subtotalCents, svcCents, taxCents, totalCents, confidence
-  };
+  currentDraft = recalcDraftObject({
+    invNo, target, type, payMethod, items, confidence
+  });
 
   renderDraftBill();
-  showReply(I18N[state.lang].msg_processed(Math.round(confidence * 100), target, fmtCents(totalCents)));
+  showReply(I18N[state.lang].msg_processed(Math.round(confidence * 100), target, fmtCents(currentDraft.totalCents)));
 }
 
 function renderDraftBill() {
@@ -1464,10 +1719,10 @@ function renderDraftBill() {
 
   document.getElementById('billItemsBody').innerHTML = currentDraft.items.map(it => `
     <tr>
-      <td>${it.name}</td>
+      <td>${escapeHtml(it.name)}</td>
       <td class="num">${it.qty}</td>
       <td class="num">${fmtCents(it.priceCents)}</td>
-      <td class="num">${fmtCents(it.qty * it.priceCents)}</td>
+      <td class="num">${fmtCents(Math.round(it.qty * it.priceCents))}</td>
     </tr>
   `).join('');
 
@@ -1477,6 +1732,258 @@ function renderDraftBill() {
   document.getElementById('billTotal').textContent = fmtCents(currentDraft.totalCents);
 
   drawPseudoQR(currentDraft.invNo + '|' + currentDraft.totalCents);
+}
+
+// ============================================================
+// Reusable Saved Templates & Live Bill Editor
+// ============================================================
+function openEditor(mode, templateId = null) {
+  editorMode = mode;
+  editingTemplateId = templateId;
+  const dict = I18N[state.lang];
+  const titleGroup = document.getElementById('editorTitleGroup');
+  const saveOpenBtn = document.getElementById('editorSaveNewPageBtn');
+  const titleInput = document.getElementById('editorTitleInput');
+  const targetInput = document.getElementById('editorTargetInput');
+  const container = document.getElementById('editorItemsContainer');
+  container.innerHTML = '';
+
+  let items = [];
+
+  if (mode === 'draft') {
+    document.getElementById('editorModalTitle').textContent = dict.editor_bill_hdr;
+    titleGroup.style.display = 'none';
+    saveOpenBtn.style.display = 'none';
+    targetInput.value = currentDraft ? currentDraft.target : 'Counter Sale';
+    items = currentDraft && currentDraft.items.length
+      ? currentDraft.items
+      : [{ name: '', qty: 1, priceCents: 0 }];
+  } else if (mode === 'edit_template') {
+    const tpl = state.savedTemplates.find(t => t.id === templateId);
+    if (!tpl) return;
+    document.getElementById('editorModalTitle').textContent = dict.editor_tpl_hdr;
+    titleGroup.style.display = 'block';
+    saveOpenBtn.style.display = 'inline-flex';
+    titleInput.value = tpl.title;
+    targetInput.value = tpl.target;
+    items = tpl.items.length ? tpl.items : [{ name: '', qty: 1, priceCents: 0 }];
+  } else {
+    // new_template
+    document.getElementById('editorModalTitle').textContent = dict.editor_tpl_hdr;
+    titleGroup.style.display = 'block';
+    saveOpenBtn.style.display = 'inline-flex';
+    titleInput.value = currentDraft ? currentDraft.target : '';
+    targetInput.value = currentDraft ? currentDraft.target : 'Regular Order';
+    items = currentDraft && currentDraft.items.length
+      ? currentDraft.items
+      : [{ name: '', qty: 1, priceCents: 0 }];
+  }
+
+  items.forEach(it => addEditorItemRow(it.name, it.qty, (it.priceCents / 100).toFixed(2)));
+  document.getElementById('editorModal').classList.add('open');
+}
+
+function addEditorItemRow(name = '', qty = 1, price = '') {
+  const container = document.getElementById('editorItemsContainer');
+  const row = document.createElement('div');
+  row.className = 'edit-row';
+  row.innerHTML = `
+    <input type="text" class="ed-name" placeholder="Item" value="${escapeHtml(name)}" />
+    <input type="number" class="ed-qty num" step="1" min="1" placeholder="Qty" value="${qty}" />
+    <input type="number" class="ed-price num" step="0.01" min="0" placeholder="MVR" value="${price}" />
+    <button type="button" class="btn btn-danger btn-sm" style="padding:6px 0;" onclick="this.parentElement.remove()">✕</button>
+  `;
+  container.appendChild(row);
+}
+
+function closeEditor() {
+  document.getElementById('editorModal').classList.remove('open');
+}
+
+function saveEditorChanges(alsoOpenAsNewPage = false) {
+  const rows = Array.from(document.querySelectorAll('#editorItemsContainer .edit-row'));
+  const items = [];
+  rows.forEach(r => {
+    const name = r.querySelector('.ed-name').value.trim();
+    const qty = Number(normalizeDigits(r.querySelector('.ed-qty').value)) || 1;
+    const priceCents = toCents(r.querySelector('.ed-price').value);
+    if (name) items.push({ name, qty, priceCents });
+  });
+
+  if (!items.length) {
+    alert('Please enter at least one item.');
+    return;
+  }
+
+  const target = document.getElementById('editorTargetInput').value.trim() || 'Counter Sale';
+  const title = document.getElementById('editorTitleInput').value.trim() || target;
+
+  if (editorMode === 'draft') {
+    const invNo = currentDraft ? currentDraft.invNo : `GR-2026-${String(state.invoiceCounter).padStart(4, '0')}`;
+    currentDraft = recalcDraftObject({
+      invNo,
+      target,
+      type: currentDraft ? currentDraft.type : 'sale',
+      payMethod: document.getElementById('paymentMethodSelect').value,
+      items,
+      confidence: 1.0
+    });
+    renderDraftBill();
+    addAudit('EDIT_BILL', `Updated ${invNo} (${fmtCents(currentDraft.totalCents)})`);
+    closeEditor();
+    return;
+  }
+
+  const tplData = {
+    id: editingTemplateId || ('tpl_' + Date.now()),
+    title,
+    target,
+    domain: state.domain,
+    type: currentDraft ? currentDraft.type : 'sale',
+    payMethod: document.getElementById('paymentMethodSelect').value,
+    items,
+    updatedAt: new Date().toLocaleDateString()
+  };
+
+  if (editorMode === 'edit_template') {
+    const idx = state.savedTemplates.findIndex(t => t.id === editingTemplateId);
+    if (idx !== -1) state.savedTemplates[idx] = tplData;
+    addAudit('EDIT_TEMPLATE', `Edited template "${title}"`);
+  } else {
+    state.savedTemplates.unshift(tplData);
+    addAudit('SAVE_TEMPLATE', `Saved reusable template "${title}"`);
+  }
+
+  saveState();
+  renderSavedTemplates();
+  closeEditor();
+
+  if (alsoOpenAsNewPage) {
+    openTemplateAsNewPage(tplData.id);
+  } else {
+    showReply(I18N[state.lang].msg_tpl_saved(title));
+  }
+}
+
+function openTemplateAsNewPage(id) {
+  const tpl = state.savedTemplates.find(t => t.id === id);
+  if (!tpl) return;
+  const invNo = `GR-2026-${String(state.invoiceCounter).padStart(4, '0')}`;
+  // Clone items so editing the new page never mutates the saved template
+  const clonedItems = tpl.items.map(it => ({ ...it }));
+  document.getElementById('paymentMethodSelect').value = tpl.payMethod || 'cash';
+  currentDraft = recalcDraftObject({
+    invNo,
+    target: tpl.target,
+    type: tpl.type || 'sale',
+    payMethod: tpl.payMethod || 'cash',
+    items: clonedItems,
+    confidence: 1.0
+  });
+  renderDraftBill();
+  showReply(I18N[state.lang].msg_tpl_opened(tpl.title, invNo));
+  document.getElementById('billBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function deleteSavedTemplate(id) {
+  state.savedTemplates = state.savedTemplates.filter(t => t.id !== id);
+  saveState();
+  renderSavedTemplates();
+  addAudit('DELETE_TEMPLATE', `Deleted template ${id}`);
+}
+
+function renderSavedTemplates() {
+  const list = document.getElementById('savedTemplatesList');
+  const dict = I18N[state.lang];
+  if (!state.savedTemplates.length) {
+    list.innerHTML = `<div class="small">${dict.no_saved_tpl}</div>`;
+    return;
+  }
+  list.innerHTML = state.savedTemplates.map(t => {
+    const sum = t.items.reduce((s, it) => s + Math.round(it.qty * it.priceCents), 0);
+    return `
+      <div class="saved-item">
+        <div class="saved-item-info">
+          <div class="saved-item-title">${escapeHtml(t.title)}</div>
+          <div class="saved-item-meta">${escapeHtml(t.target)} • ${t.items.length} items • <span class="num">${fmtCents(sum)}</span></div>
+        </div>
+        <div class="saved-item-actions">
+          <button class="btn btn-primary btn-sm" onclick="openTemplateAsNewPage('${t.id}')">${dict.use_new_page}</button>
+          <button class="btn btn-outline btn-sm" onclick="openEditor('edit_template', '${t.id}')">${dict.edit_btn}</button>
+          <button class="btn btn-danger btn-sm" onclick="deleteSavedTemplate('${t.id}')">🗑️</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ============================================================
+// Saved Document Pages (Tab 3: Document Studio)
+// ============================================================
+function saveCurrentDoc() {
+  const content = document.getElementById('ocrRawList').value.trim();
+  if (!content) return;
+  const titleInput = document.getElementById('docTitleInput');
+  const title = titleInput.value.trim() || `Doc Page #${state.savedDocs.length + 1}`;
+  if (editingDocId) {
+    const idx = state.savedDocs.findIndex(d => d.id === editingDocId);
+    if (idx !== -1) {
+      state.savedDocs[idx] = { ...state.savedDocs[idx], title, content, updatedAt: new Date().toLocaleDateString() };
+    }
+    editingDocId = null;
+  } else {
+    state.savedDocs.unshift({ id: 'doc_' + Date.now(), title, content, updatedAt: new Date().toLocaleDateString() });
+  }
+  saveState();
+  renderSavedDocs();
+  generateFormalDoc();
+  addAudit('SAVE_DOC', `Saved document page "${title}"`);
+}
+
+function newBlankDocPage() {
+  editingDocId = null;
+  document.getElementById('docTitleInput').value = '';
+  document.getElementById('ocrRawList').value = '';
+  document.getElementById('formalDocPreview').style.display = 'none';
+}
+
+function openSavedDoc(id, asNewPage) {
+  const doc = state.savedDocs.find(d => d.id === id);
+  if (!doc) return;
+  editingDocId = asNewPage ? null : doc.id;
+  document.getElementById('docTitleInput').value = asNewPage ? `${doc.title} (Copy)` : doc.title;
+  document.getElementById('ocrRawList').value = doc.content;
+  generateFormalDoc();
+}
+
+function deleteSavedDoc(id) {
+  state.savedDocs = state.savedDocs.filter(d => d.id !== id);
+  if (editingDocId === id) editingDocId = null;
+  saveState();
+  renderSavedDocs();
+}
+
+function renderSavedDocs() {
+  const list = document.getElementById('savedDocsList');
+  if (!list) return;
+  const dict = I18N[state.lang];
+  if (!state.savedDocs.length) {
+    list.innerHTML = `<div class="small">${dict.no_saved_docs}</div>`;
+    return;
+  }
+  list.innerHTML = state.savedDocs.map(d => `
+    <div class="saved-item">
+      <div class="saved-item-info">
+        <div class="saved-item-title">${escapeHtml(d.title)}</div>
+        <div class="saved-item-meta">${d.updatedAt}</div>
+      </div>
+      <div class="saved-item-actions">
+        <button class="btn btn-primary btn-sm" onclick="openSavedDoc('${d.id}', true)">${dict.use_new_page}</button>
+        <button class="btn btn-outline btn-sm" onclick="openSavedDoc('${d.id}', false)">${dict.edit_btn}</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteSavedDoc('${d.id}')">🗑️</button>
+      </div>
+    </div>
+  `).join('');
 }
 
 function drawPseudoQR(seedStr) {
@@ -1604,7 +2111,7 @@ function renderLedger() {
   tbody.innerHTML = state.journals.map((j, idx) => `
     <tr>
       <td class="num">${j.ref}</td>
-      <td>${j.desc}</td>
+      <td>${escapeHtml(j.desc)}</td>
       <td class="num">${fmtCents(j.totalCents)}</td>
       <td class="num">${fmtCents(j.totalCents)}</td>
       <td>
@@ -1716,6 +2223,7 @@ function sanitizeUploadedPhoto(event) {
 
 function generateFormalDoc() {
   const raw = document.getElementById('ocrRawList').value.trim();
+  const docTitle = document.getElementById('docTitleInput').value.trim() || 'GetRight Official Document';
   const lines = raw.split('\n').filter(Boolean);
   let rowsHtml = '';
   let sumCents = 0;
@@ -1723,17 +2231,17 @@ function generateFormalDoc() {
     const parts = ln.split('-').map(p => p.trim());
     const name = parts[0] || ln;
     const qty = Number(normalizeDigits(parts[1] || '1')) || 1;
-    const priceCents = toCents(normalizeDigits(parts[2] || '0') || 0);
+    const priceCents = toCents(parts[2] || '0');
     const totalCents = qty * priceCents;
     sumCents += totalCents;
-    rowsHtml += `<tr><td>${i + 1}</td><td>${name}</td><td class="num">${qty}</td><td class="num">${fmtCents(priceCents)}</td><td class="num">${fmtCents(totalCents)}</td></tr>`;
+    rowsHtml += `<tr><td>${i + 1}</td><td>${escapeHtml(name)}</td><td class="num">${qty}</td><td class="num">${fmtCents(priceCents)}</td><td class="num">${fmtCents(totalCents)}</td></tr>`;
   });
   const doc = document.getElementById('formalDocPreview');
   doc.style.display = 'block';
   doc.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #D4AF37; padding-bottom:8px; margin-bottom:10px;">
       <div>
-        <h3>GetRight Official Document</h3>
+        <h3>${escapeHtml(docTitle)}</h3>
         <div style="font-size:11px; color:#4B5563;">Powered by IACT Universal Core • ${new Date().toLocaleDateString()}</div>
       </div>
       <div style="font-weight:800; color:#F57C00;">VERIFIED</div>
@@ -1746,7 +2254,7 @@ function generateFormalDoc() {
       Grand Total: <span class="num">${fmtCents(sumCents)}</span>
     </div>
   `;
-  addAudit('DOC_FORMAT', `Formatted ${lines.length} items (${fmtCents(sumCents)})`);
+  addAudit('DOC_FORMAT', `Formatted "${docTitle}" (${lines.length} items, ${fmtCents(sumCents)})`);
 }
 
 function shareWhatsAppViber() {
@@ -1767,6 +2275,8 @@ function exportAuditJSON() {
     platform: 'GetRight — IACT Universal Core',
     metrics: computeLedgerMetrics(),
     journals: state.journals,
+    saved_templates: state.savedTemplates,
+    saved_docs: state.savedDocs,
     verified_slips: state.slips,
     immutable_audit_logs: state.auditLogs
   };
@@ -1818,9 +2328,9 @@ function renderAudit() {
   document.getElementById('auditLogBody').innerHTML = state.auditLogs.map(a => `
     <tr>
       <td class="num">${a.time}</td>
-      <td>${a.actor}</td>
-      <td><span class="badge">${a.action}</span></td>
-      <td>${a.detail}</td>
+      <td>${escapeHtml(a.actor)}</td>
+      <td><span class="badge">${escapeHtml(a.action)}</span></td>
+      <td>${escapeHtml(a.detail)}</td>
     </tr>
   `).join('');
 }
@@ -1847,6 +2357,8 @@ function init() {
   renderSlips();
   renderLedger();
   renderAudit();
+  renderSavedTemplates();
+  renderSavedDocs();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
