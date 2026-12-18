@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="GetRight" />
-  <meta name="description" content="GetRight — Powered by IACT Universal Autonomous Economic Platform (5 Languages, 6 Domains, Zero-Error Double-Entry Ledger)" />
+  <meta name="description" content="GetRight — Powered by IACT Universal Autonomous Economic Platform" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
@@ -277,13 +277,7 @@
     }
     .preset-btn:hover { border-color: var(--orange); color: var(--white); }
 
-    /* Saved Templates / Reusable Pages List */
-    .saved-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
-    }
+    .saved-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 
     .saved-item {
       background: #072219;
@@ -416,7 +410,7 @@
         <div class="brand-title" id="appBrandTitle">ގެޓްރައިޓް (GetRight)</div>
         <div class="brand-sub">
           <span class="status-dot" id="netDot"></span>
-          <span id="appBrandSub">IACT Universal Core • 6 Domains • 5 Languages</span>
+          <span id="appBrandSub" data-i18n="brand_sub">IACT ޔުނިވާސަލް ކޯ • 6 ދާއިރާ • 5 ބަސް</span>
         </div>
       </div>
     </div>
@@ -446,8 +440,8 @@
 </header>
 
 <main>
-  <div class="alert error" id="killSwitchBanner">
-    ⛔ Emergency Kill-Switch Active — Transactions are temporarily paused by Super Admin.
+  <div class="alert error" id="killSwitchBanner" data-i18n="kill_banner">
+    ⛔ އެމަޖެންސީ ކިލް-ސްވިޗް އޮންކޮށްފައި — މުޢާމަލާތްތައް ވަގުތީގޮތުން މެދުކަނޑާލެވިފައި.
   </div>
 
   <div class="domain-strip" id="domainStrip">
@@ -488,9 +482,9 @@
           <label class="small"><input type="checkbox" id="chkServiceCharge" checked onchange="recalcCurrentDraft()" /> <span data-i18n="svc_charge">10% ސާވިސް ޗާޖް</span></label>
           <label class="small"><input type="checkbox" id="chkGst" onchange="recalcCurrentDraft()" /> <span data-i18n="gst_8">8% GST</span></label>
           <select id="paymentMethodSelect" onchange="recalcCurrentDraft()">
-            <option value="cash">💵 Cash (1010)</option>
-            <option value="bank_transfer">🏦 BML/MIB Transfer (1020)</option>
-            <option value="credit">📝 Credit / Receivable (1200)</option>
+            <option value="cash" id="optPayCash">💵 ނަޤުދު (1010)</option>
+            <option value="bank_transfer" id="optPayBank">🏦 ބޭންކް ޓްރާންސްފަރ (1020)</option>
+            <option value="credit" id="optPayCredit">📝 ކްރެޑިޓް / ދަރަނި (1200)</option>
           </select>
         </div>
 
@@ -513,7 +507,7 @@
           <div class="row-flex" style="justify-content:space-between; margin-bottom:8px;">
             <div>
               <strong id="billTargetLabel">—</strong>
-              <div class="small" id="billMetaLabel">GetRight IACT • Zero-Error Math</div>
+              <div class="small" id="billMetaLabel">GetRight IACT</div>
             </div>
             <canvas id="qrCanvas" width="68" height="68" style="background:#fff; border-radius:6px; padding:3px;"></canvas>
           </div>
@@ -550,21 +544,20 @@
       </div>
     </div>
 
-    <!-- Saved Reusable Templates / Quick Pages -->
     <div class="card no-print">
       <div class="card-header">
-        <div class="card-title">⭐ <span data-i18n="saved_tpl_title">ސޭވްކުރެވިފައިވާ ޓެމްޕްލޭޓްތައް (އަލުން ނުޖަހާ ބޭނުންކުރޭ)</span></div>
+        <div class="card-title">⭐ <span data-i18n="saved_tpl_title">ސޭވްކުރެވިފައިވާ ޓެމްޕްލޭޓްތައް</span></div>
         <button class="btn btn-gold btn-sm" onclick="openEditor('new_template')">➕ <span data-i18n="create_tpl_btn">އާ ޓެމްޕްލޭޓް</span></button>
       </div>
-      <div class="small" data-i18n="saved_tpl_hint">އެއްފަހަރު ސޭވްކޮށްލުމުން، ފަހުން އެޑިޓްކުރެވޭނެ އަދި އަސްލަށް ބަދަލެއް ނައިސް އާ ޕޭޖެއްގެ ގޮތުގައި 1 ކްލިކުން ހުޅުވާލެވޭނެ:</div>
+      <div class="small" data-i18n="saved_tpl_hint"></div>
       <div class="saved-list" id="savedTemplatesList"></div>
     </div>
   </section>
 
   <!-- TAB 2: CASHFLOW & DOUBLE-ENTRY LEDGER -->
   <section class="tab-panel" id="panel-ledger">
-    <div id="rbacLedgerLock" class="alert error">
-      🔒 RBAC Restricted: Waiter role cannot view Cashflow or Ledger. Switch PIN to Owner (1111) or Manager (4444).
+    <div id="rbacLedgerLock" class="alert error" data-i18n="rbac_lock_msg">
+      🔒 ހުއްދަ ނެތް: ވެއިޓަރު ރޯލަށް ކޭޝްފްލޯ އަދި ލެޖަރ ނުފެންނާނެ.
     </div>
 
     <div id="ledgerContent">
@@ -574,15 +567,15 @@
           <div class="kpi-value num" id="kpiRevenue">0.00 MVR</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label" data-i18n="kpi_cash">ނަޤުދު (Cash 1010)</div>
+          <div class="kpi-label" data-i18n="kpi_cash">ނަޤުދު (1010)</div>
           <div class="kpi-value num" id="kpiCash">0.00 MVR</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label" data-i18n="kpi_bank">ޓްރާންސްފަރ (Bank 1020)</div>
+          <div class="kpi-label" data-i18n="kpi_bank">ޓްރާންސްފަރ (1020)</div>
           <div class="kpi-value num" id="kpiBank">0.00 MVR</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label" data-i18n="kpi_expense">ޚަރަދު (Expense 5000)</div>
+          <div class="kpi-label" data-i18n="kpi_expense">ޚަރަދު (5000)</div>
           <div class="kpi-value num" id="kpiExpense">0.00 MVR</div>
         </div>
         <div class="kpi">
@@ -594,48 +587,46 @@
       <div class="grid-2">
         <div class="card">
           <div class="card-header">
-            <div class="card-title" data-i18n="journal_title">Double-Entry Journal (No-Delete)</div>
+            <div class="card-title" data-i18n="journal_title">ޑަބަލް-އެންޓްރީ ލެޖަރ (ޑިލީޓް ނުކުރެވޭ)</div>
             <span class="badge ok" id="ledgerBalanceBadge">DR = CR ✓</span>
           </div>
           <div style="overflow-x:auto;">
             <table>
               <thead>
                 <tr>
-                  <th>Ref</th>
+                  <th data-i18n="col_ref">ރެފް</th>
                   <th data-i18n="col_desc">ތަފްޞީލު</th>
-                  <th>DR</th>
-                  <th>CR</th>
-                  <th>Action</th>
+                  <th data-i18n="col_dr">ޑެބިޓް (DR)</th>
+                  <th data-i18n="col_cr">ކްރެޑިޓް (CR)</th>
+                  <th data-i18n="col_action">ޢަމަލު</th>
                 </tr>
               </thead>
-              <tbody id="journalTableBody">
-                <tr><td colspan="5" class="small" style="text-align:center;">No entries yet</td></tr>
-              </tbody>
+              <tbody id="journalTableBody"></tbody>
             </table>
           </div>
           <div class="row-flex mt-3">
-            <button class="btn btn-outline" onclick="exportAuditJSON()">📦 <span data-i18n="export_audit">One-Click Audit Bundle (JSON)</span></button>
+            <button class="btn btn-outline" onclick="exportAuditJSON()">📦 <span data-i18n="export_audit">އޮޑިޓް ބަންޑަލް (JSON)</span></button>
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title" data-i18n="blind_close_title">Blind Shift Close &amp; Zakat / MIRA</div>
+            <div class="card-title" data-i18n="blind_close_title">ޝިފްޓް ނިންމުން &amp; ޒަކާތް / މީރާ</div>
             <span class="badge">IFRS + MIRA</span>
           </div>
 
-          <div class="small" data-i18n="blind_close_hint">ވަތްގަނޑުގައި ހުރި ނަޤުދު ފައިސާ ގުނާފައި ޖަހާ (ލެޖަރ ޢަދަދު ފޮރުވިފައި):</div>
+          <div class="small" data-i18n="blind_close_hint"></div>
           <div class="row-flex mt-2">
-            <input type="number" step="0.01" id="blindCashInput" placeholder="Counted Cash (MVR)" style="flex:1;" />
-            <button class="btn btn-primary" onclick="runBlindShiftClose()">🔍 Z-Report</button>
+            <input type="number" step="0.01" id="blindCashInput" placeholder="" style="flex:1;" />
+            <button class="btn btn-primary" onclick="runBlindShiftClose()">🔍 <span data-i18n="z_report_btn">Z-ރިޕޯޓް</span></button>
           </div>
           <div class="alert" id="blindCloseResult"></div>
 
           <hr style="border-color:var(--border); margin:14px 0;" />
 
-          <div class="totals-row"><span>MIRA Output Tax Payable (2100)</span><span class="num" id="miraTaxVal">0.00 MVR</span></div>
-          <div class="totals-row"><span>10% Service Charge Pool (2150)</span><span class="num" id="svcPoolVal">0.00 MVR</span></div>
-          <div class="totals-row"><span>Estimated Zakat Base (2.5% if Nisab met)</span><span class="num" id="zakatEstVal" style="color:var(--gold);">0.00 MVR</span></div>
+          <div class="totals-row"><span data-i18n="mira_tax_lbl">މީރާ ޓެކްސް (2100)</span><span class="num" id="miraTaxVal">0.00 MVR</span></div>
+          <div class="totals-row"><span data-i18n="svc_pool_lbl">10% ސާވިސް ޗާޖް ޕޫލް (2150)</span><span class="num" id="svcPoolVal">0.00 MVR</span></div>
+          <div class="totals-row"><span data-i18n="zakat_est_lbl">އަންދާޒާ ޒަކާތް (2.5%)</span><span class="num" id="zakatEstVal" style="color:var(--gold);">0.00 MVR</span></div>
         </div>
       </div>
     </div>
@@ -646,37 +637,37 @@
     <div class="grid-2">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">🛡️ BML / MIB Duplicate Slip Guard</div>
-          <span class="badge ok">UNIQUE Ref Check</span>
+          <div class="card-title">🛡️ <span data-i18n="slip_guard_title">BML / MIB ޑުޕްލިކޭޓް ސްލިޕް ގާޑް</span></div>
+          <span class="badge ok" data-i18n="slip_guard_badge">ރެފަރެންސް ޗެކް</span>
         </div>
 
-        <div class="small" data-i18n="slip_hint">ޓްރާންސްފަރ ސްލިޕްގެ ރެފަރެންސް ޗެކްކުރޭ:</div>
+        <div class="small" data-i18n="slip_hint"></div>
 
         <div class="row-flex mt-2">
-          <input type="text" id="slipRefInput" placeholder="e.g. BML-2026-889412" style="flex:1;" />
+          <input type="text" id="slipRefInput" placeholder="BML-2026-889412" style="flex:1;" />
           <input type="number" id="slipAmtInput" placeholder="MVR" style="width:110px;" value="423.50" />
         </div>
 
         <div class="row-flex mt-2">
-          <button class="btn btn-primary" onclick="verifyBankSlip()">✅ Verify Slip</button>
-          <button class="btn btn-gold" onclick="demoDuplicateSlip()">⚡ Demo Scan (Tap 2x)</button>
+          <button class="btn btn-primary" onclick="verifyBankSlip()">✅ <span data-i18n="verify_slip_btn">ސްލިޕް ޗެކްކުރޭ</span></button>
+          <button class="btn btn-gold" onclick="demoDuplicateSlip()">⚡ <span data-i18n="demo_scan_btn">ޑެމޯ ސްކޭން (2 ފަހަރު)</span></button>
         </div>
 
         <div class="alert" id="slipAlertBox"></div>
 
         <div class="mt-3">
-          <div class="small">Verified Slip Registry:</div>
-          <div id="slipRegistryList" class="small mt-2 num">None yet</div>
+          <div class="small" data-i18n="verified_slips_lbl">ޗެކްކުރެވިފައިވާ ސްލިޕްތައް:</div>
+          <div id="slipRegistryList" class="small mt-2 num"></div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📷 Photo Sanitizer &amp; Document Studio</div>
-          <span class="badge">EXIF Strip + ≤150KB</span>
+          <div class="card-title">📷 <span data-i18n="photo_studio_title">ފޮޓޯ ސެނިޓައިޒާ &amp; ޑޮކިއުމެންޓް ސްޓޫޑިއޯ</span></div>
+          <span class="badge" data-i18n="photo_studio_badge">EXIF ފޮހެލުން + ≤150KB</span>
         </div>
 
-        <div class="small" data-i18n="photo_hint">ފޮޓޯ ނެގުމުން ވައިރަސް/EXIF ފޮހެލައި 150KB އަށް ކުޑަކޮށް ޑޮކިއުމެންޓަށް ފަރުމާކޮށްދޭނެ:</div>
+        <div class="small" data-i18n="photo_hint"></div>
 
         <div class="row-flex mt-2">
           <input type="file" id="photoFileInput" accept="image/*" capture="environment" onchange="sanitizeUploadedPhoto(event)" class="w-full" />
@@ -684,7 +675,7 @@
         <div class="alert" id="sanitizeAlertBox"></div>
 
         <div class="row-flex mt-2">
-          <input type="text" id="docTitleInput" class="w-full" placeholder="Document Title / ޑޮކިއުމެންޓްގެ ނަން" />
+          <input type="text" id="docTitleInput" class="w-full" placeholder="" />
         </div>
 
         <textarea id="ocrRawList" rows="4" class="w-full mt-2" placeholder=""></textarea>
@@ -693,7 +684,7 @@
           <button class="btn btn-primary" onclick="generateFormalDoc()">📄 <span data-i18n="gen_doc_btn">ރަސްމީ ޑޮކިއުމެންޓަށް ފަރުމާކުރޭ</span></button>
           <button class="btn btn-gold" onclick="saveCurrentDoc()">💾 <span data-i18n="save_doc">ސޭވްކުރޭ</span></button>
           <button class="btn btn-outline" onclick="newBlankDocPage()">📄 <span data-i18n="new_page">އާ ޕޭޖެއް</span></button>
-          <button class="btn btn-outline" onclick="window.print()">🖨️ PDF / Print</button>
+          <button class="btn btn-outline" onclick="window.print()">🖨️ <span data-i18n="pdf_print_btn">PDF / ޕްރިންޓް</span></button>
         </div>
 
         <div class="doc-preview" id="formalDocPreview" style="display:none;"></div>
@@ -710,41 +701,46 @@
     <div class="grid-2">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">🔐 4-Digit Fast Staff PIN (RBAC + Auto Language)</div>
-          <span class="badge ok">2FA Device Verified</span>
+          <div class="card-title">🔐 <span data-i18n="pin_card_title">4-އަކުރު ސްޓާފް PIN (RBAC + އޮޓޯ ބަސް)</span></div>
+          <span class="badge ok" data-i18n="pin_verified_badge">2FA ވެރިފައިޑް</span>
         </div>
 
         <div class="row-flex">
-          <input type="password" maxlength="4" id="staffPinInput" placeholder="PIN (1111, 2222, 3333, 4444, 5555)" style="flex:1;" />
-          <button class="btn btn-gold" onclick="switchStaffByPin()">🔓 Switch Staff</button>
+          <input type="password" maxlength="4" id="staffPinInput" placeholder="PIN (1111 - 5555)" style="flex:1;" />
+          <button class="btn btn-gold" onclick="switchStaffByPin()">🔓 <span data-i18n="switch_staff_btn">ސްޓާފް ބަދަލުކުރޭ</span></button>
         </div>
 
         <div class="preset-list mt-2">
-          <button class="preset-btn" onclick="quickPin('1111')">1111 • Owner (DV)</button>
-          <button class="preset-btn" onclick="quickPin('2222')">2222 • Waiter (BN - Restricted)</button>
-          <button class="preset-btn" onclick="quickPin('3333')">3333 • Treasurer (AR)</button>
-          <button class="preset-btn" onclick="quickPin('4444')">4444 • Manager (EN)</button>
-          <button class="preset-btn" onclick="quickPin('5555')">5555 • Resort Staff (NE)</button>
+          <button class="preset-btn" onclick="quickPin('1111')">1111 • <span data-i18n="role_owner">ވެރިމީހާ (DV)</span></button>
+          <button class="preset-btn" onclick="quickPin('2222')">2222 • <span data-i18n="role_waiter">ވެއިޓަރު (BN)</span></button>
+          <button class="preset-btn" onclick="quickPin('3333')">3333 • <span data-i18n="role_treasurer">ޚަޒާންދާރު (AR)</span></button>
+          <button class="preset-btn" onclick="quickPin('4444')">4444 • <span data-i18n="role_manager">މެނޭޖަރު (EN)</span></button>
+          <button class="preset-btn" onclick="quickPin('5555')">5555 • <span data-i18n="role_staff">ރިސޯޓް ސްޓާފް (NE)</span></button>
         </div>
 
         <hr style="border-color:var(--border); margin:14px 0;" />
 
         <div class="row-flex">
-          <button class="pill-btn" id="periodLockBtn" onclick="togglePeriodLock()">🔒 Accounting Period Lock: OFF</button>
-          <button class="pill-btn" id="killSwitchBtn" onclick="toggleKillSwitch()">🚨 Emergency Kill-Switch: OFF</button>
-          <button class="pill-btn" onclick="resetDemoData()">♻️ Reset Local Demo</button>
+          <button class="pill-btn" id="periodLockBtn" onclick="togglePeriodLock()"></button>
+          <button class="pill-btn" id="killSwitchBtn" onclick="toggleKillSwitch()"></button>
+          <button class="pill-btn" onclick="resetDemoData()">♻️ <span data-i18n="reset_demo_btn">ޑެމޯ ރީސެޓްކުރޭ</span></button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📜 Immutable Audit Trail (Append-Only)</div>
-          <span class="badge">NO UPDATE/DELETE</span>
+          <div class="card-title">📜 <span data-i18n="audit_trail_title">އޮޑިޓް ޓްރެއިލް (ބަދަލު ނުކުރެވޭ)</span></div>
+          <span class="badge" data-i18n="audit_badge">ޑިލީޓް ނުކުރެވޭ</span>
         </div>
         <div style="max-height:280px; overflow-y:auto;">
           <table>
             <thead>
-              <tr><th>Time</th><th>Actor</th><th>Action</th><th>Detail</th></tr>
+              <tr>
+                <th data-i18n="col_time">ވަގުތު</th>
+                <th data-i18n="col_actor">މުވައްޒަފު</th>
+                <th data-i18n="col_action">ޢަމަލު</th>
+                <th data-i18n="col_detail">ތަފްޞީލު</th>
+              </tr>
             </thead>
             <tbody id="auditLogBody"></tbody>
           </table>
@@ -757,13 +753,11 @@
 <!-- 95% Confidence Gate Modal -->
 <div class="modal-backdrop" id="confidenceModal">
   <div class="modal">
-    <div class="card-title">⚠️ IACT 95% Confidence Gate</div>
-    <p class="small mt-2" id="confidenceModalText">
-      This transaction is above the auto-commit threshold or below 95% voice certainty. Please confirm before posting to the Double-Entry Ledger.
-    </p>
+    <div class="card-title">⚠️ <span data-i18n="conf_title">IACT 95% ޔަޤީންކުރުމުގެ ގޭޓް</span></div>
+    <p class="small mt-2" id="confidenceModalText"></p>
     <div class="row-flex mt-3" style="justify-content:flex-end;">
-      <button class="btn btn-outline" onclick="closeConfidenceModal()">Cancel</button>
-      <button class="btn btn-gold" onclick="confirmHighValuePost()">✅ Human Confirmed — Post</button>
+      <button class="btn btn-outline" onclick="closeConfidenceModal()" data-i18n="cancel_btn">ކެންސަލް</button>
+      <button class="btn btn-gold" onclick="confirmHighValuePost()">✅ <span data-i18n="conf_ok_btn">ޔަޤީން — ޕޯސްޓްކުރޭ</span></button>
     </div>
   </div>
 </div>
@@ -771,67 +765,65 @@
 <!-- Bill & Reusable Template Editor Modal -->
 <div class="modal-backdrop" id="editorModal" onclick="if(event.target===this) closeEditor()">
   <div class="modal">
-    <div class="card-title" id="editorModalTitle">✏️ Edit Bill / Template</div>
+    <div class="card-title" id="editorModalTitle"></div>
 
     <div id="editorTitleGroup" class="mt-2">
-      <div class="small" data-i18n="tpl_name_label">ޓެމްޕްލޭޓް / ޕޭޖްގެ ނަން:</div>
-      <input type="text" id="editorTitleInput" class="w-full mt-2" placeholder="e.g. VIP Breakfast / Regular Order" />
+      <div class="small" data-i18n="tpl_name_label"></div>
+      <input type="text" id="editorTitleInput" class="w-full mt-2" placeholder="" />
     </div>
 
     <div class="mt-2">
-      <div class="small" data-i18n="target_label">ޓޭބަލް / ކަސްޓަމަރު / ތަފްޞީލު:</div>
-      <input type="text" id="editorTargetInput" class="w-full mt-2" placeholder="e.g. Table 3 / Ahmed Shop" />
+      <div class="small" data-i18n="target_label"></div>
+      <input type="text" id="editorTargetInput" class="w-full mt-2" placeholder="" />
     </div>
 
     <div class="row-flex mt-3" style="justify-content:space-between;">
-      <div class="small"><strong data-i18n="col_item">އައިޓަމް</strong> • <span data-i18n="col_qty">ޢަދަދު</span> • <span data-i18n="col_price">އަގު</span></div>
-      <button class="btn btn-outline btn-sm" onclick="addEditorItemRow('', 1, 0)">➕ <span data-i18n="add_item">އައިޓަމް އިތުރުކުރޭ</span></button>
+      <div class="small"><strong data-i18n="col_item"></strong> • <span data-i18n="col_qty"></span> • <span data-i18n="col_price"></span></div>
+      <button class="btn btn-outline btn-sm" onclick="addEditorItemRow('', 1, '')">➕ <span data-i18n="add_item"></span></button>
     </div>
 
     <div id="editorItemsContainer" class="mt-2"></div>
 
     <div class="row-flex mt-3" style="justify-content:flex-end;">
-      <button class="btn btn-outline" onclick="closeEditor()" data-i18n="cancel_btn">ކެންސަލް</button>
-      <button class="btn btn-primary" id="editorSaveNewPageBtn" style="display:none;" onclick="saveEditorChanges(true)">📄 <span data-i18n="save_and_open">ސޭވްކޮށް އާ ޕޭޖެއްގައި ހުޅުވާ</span></button>
-      <button class="btn btn-gold" onclick="saveEditorChanges(false)">💾 <span data-i18n="save_btn">ސޭވްކުރޭ</span></button>
+      <button class="btn btn-outline" onclick="closeEditor()" data-i18n="cancel_btn"></button>
+      <button class="btn btn-primary" id="editorSaveNewPageBtn" style="display:none;" onclick="saveEditorChanges(true)">📄 <span data-i18n="save_and_open"></span></button>
+      <button class="btn btn-gold" onclick="saveEditorChanges(false)">💾 <span data-i18n="save_btn"></span></button>
     </div>
   </div>
 </div>
 
-<!-- App Install Guide Modal (Android & iPhone) -->
+<!-- App Install Guide Modal -->
 <div class="modal-backdrop" id="installGuideModal" onclick="if(event.target===this) closeInstallGuide()">
   <div class="modal">
-    <div class="card-title">📲 <span data-i18n="install_modal_title">GetRight އެޕް ފޯނަށް އިންސްޓޯލްކުރާނެ ގޮތް</span></div>
-    <p class="small mt-2" data-i18n="install_modal_sub">ފޯނުގެ ހޯމް ސްކްރީނަށް އެޕެއްގެ ގޮތުގައި ލުމަށް ތިރީގައިވާ ގޮތަށް ޢަމަލުކުރައްވާ:</p>
+    <div class="card-title">📲 <span data-i18n="install_modal_title"></span></div>
+    <p class="small mt-2" data-i18n="install_modal_sub"></p>
 
     <div class="install-step-box">
       <strong>🤖 Android (Chrome)</strong>
-      <span data-i18n="install_android">މަތީ ކަނާތްފަރާތު 3 ތިއްކަށް (⋮) ފިއްތަވާފައި "Install app" ނުވަތަ "Add to Home screen" އަށް ފިއްތަވާލައްވާ.</span>
+      <span data-i18n="install_android"></span>
     </div>
 
     <div class="install-step-box">
       <strong>🍎 iPhone / iPad (Safari)</strong>
-      <span data-i18n="install_ios">ތިރީގައިވާ Share (⬆️) ބަޓަނަށް ފިއްތަވާފައި "Add to Home Screen" ޚިޔާރުކުރައްވާ.</span>
+      <span data-i18n="install_ios"></span>
     </div>
 
     <div class="row-flex mt-3" style="justify-content:flex-end;">
-      <button class="btn btn-gold" onclick="closeInstallGuide()" data-i18n="install_close">ބަންދުކުރޭ</button>
+      <button class="btn btn-gold" onclick="closeInstallGuide()" data-i18n="install_close"></button>
     </div>
   </div>
 </div>
 
 <script>
 // ============================================================
-// GetRight — Powered by IACT Universal Core (Zero-Error Cents)
-// Strictly 5 Languages: en, dv, ar, bn, ne | 6 Domain Packs
-// + Reusable Saved Templates, Live Editing & Fresh New Pages
+// GetRight — Powered by IACT Universal Core (100% 5-Language UI)
 // ============================================================
 
 const I18N = {
   dv: {
-    dir: 'rtl',
-    speechLang: 'dv-MV',
+    dir: 'rtl', speechLang: 'dv-MV',
     brand: 'ގެޓްރައިޓް (GetRight)',
+    brand_sub: 'IACT ޔުނިވާސަލް ކޯ • 6 ދާއިރާ • 5 ބަސް',
     install_app: 'އެޕް އިންސްޓޯލް',
     install_modal_title: 'GetRight އެޕް ފޯނަށް އިންސްޓޯލްކުރާނެ ގޮތް',
     install_modal_sub: 'ފޯނުގެ ހޯމް ސްކްރީނަށް އެޕެއްގެ ގޮތުގައި ލުމަށް ތިރީގައިވާ ގޮތަށް ޢަމަލުކުރައްވާ:',
@@ -839,147 +831,147 @@ const I18N = {
     install_ios: 'ތިރީގައިވާ Share (⬆️) ބަޓަނަށް ފިއްތަވާފައި "Add to Home Screen" ޚިޔާރުކުރައްވާ.',
     install_close: 'ބަންދުކުރޭ',
     whisper: 'ސައިލެންޓް',
-    dom_hosp: 'ކެފޭ / ރެސްޓޯރަންޓް / ރިސޯޓް',
-    dom_micro: 'އުނގުވިޔަފާރި',
-    dom_retail: 'ހޯލްސޭލް & ރީޓޭލް',
-    dom_ngo: 'ޖަމްޢިއްޔާ & ޗެރިޓީ',
-    dom_coop: 'ކޯޕަރޭޓިވް',
-    dom_auction: 'ނީލަން',
-    tab_pos: 'ވޮއިސް & ބިލިންގ',
-    tab_ledger: 'ކޭޝްފްލޯ & ލެޖަރ',
-    tab_ocr: 'ފޮޓޯ OCR & ސްލިޕް',
-    tab_sec: 'ސެކިއުރިޓީ & PIN',
+    kill_banner: '⛔ އެމަޖެންސީ ކިލް-ސްވިޗް އޮންކޮށްފައި — މުޢާމަލާތްތައް ވަގުތީގޮތުން މެދުކަނޑާލެވިފައި.',
+    dom_hosp: 'ކެފޭ / ރެސްޓޯރަންޓް / ރިސޯޓް', dom_micro: 'އުނގުވިޔަފާރި', dom_retail: 'ހޯލްސޭލް & ރީޓޭލް',
+    dom_ngo: 'ޖަމްޢިއްޔާ & ޗެރިޓީ', dom_coop: 'ކޯޕަރޭޓިވް', dom_auction: 'ނީލަން',
+    tab_pos: 'ވޮއިސް & ބިލިންގ', tab_ledger: 'ކޭޝްފްލޯ & ލެޖަރ', tab_ocr: 'ފޮޓޯ OCR & ސްލިޕް', tab_sec: 'ސެކިއުރިޓީ & PIN',
     voice_engine_title: 'IACT ވޮއިސް & ކޮމާންޑް އިންޖީން',
     tap_speak: 'ވޮއިސްއިން ބުނެލަން ފިތާލާ',
     voice_placeholder: 'މިސާލު: ތިންވަނަ ޓޭބަލަށް ގެންދިޔައީ ތިން ސަބްމެރިން، ތިން މިލްކްޝޭކް، ދުފާއެއްޗިއްސާ ފެން',
     quick_presets: 'އަވަސް ޓެސްޓް ޕްރީސެޓްތައް (1 ކްލިކް):',
-    svc_charge: '10% ސާވިސް ޗާޖް',
-    gst_8: '8% GST',
-    process_btn: 'IACT ޕްރޮސެސްކުރޭ',
-    ask_cash_btn: 'މިއަދުގެ ޑެއިލީ ކޭޝް؟',
-    new_page: 'އާ ޕޭޖެއް',
-    edit_bill: 'އެޑިޓްކުރޭ',
-    save_tpl: 'ސޭވްކުރޭ',
-    save_doc: 'ސޭވްކުރޭ',
+    svc_charge: '10% ސާވިސް ޗާޖް', gst_8: '8% GST',
+    pay_cash: '💵 ނަޤުދު (1010)', pay_bank: '🏦 ބޭންކް ޓްރާންސްފަރ (1020)', pay_credit: '📝 ކްރެޑިޓް / ދަރަނި (1200)',
+    process_btn: 'IACT ޕްރޮސެސްކުރޭ', ask_cash_btn: 'މިއަދުގެ ޑެއިލީ ކޭޝް؟', new_page: 'އާ ޕޭޖެއް',
+    edit_bill: 'އެޑިޓްކުރޭ', save_tpl: 'ސޭވްކުރޭ', save_doc: 'ސޭވްކުރޭ',
     saved_tpl_title: 'ސޭވްކުރެވިފައިވާ ޓެމްޕްލޭޓްތައް (އަލުން ނުޖަހާ ބޭނުންކުރޭ)',
     saved_tpl_hint: 'އެއްފަހަރު ސޭވްކޮށްލުމުން، ފަހުން އެޑިޓްކުރެވޭނެ އަދި އަސްލަށް ބަދަލެއް ނައިސް އާ ޕޭޖެއްގެ ގޮތުގައި 1 ކްލިކުން ހުޅުވާލެވޭނެ:',
-    create_tpl_btn: 'އާ ޓެމްޕްލޭޓް',
-    no_saved_tpl: 'އަދި އެއްވެސް ޓެމްޕްލޭޓެއް ސޭވްކޮށްފައެއް ނެތް. ބިލެއް ހަދާފައި "💾 ސޭވްކުރޭ" އަށް ފިތާލާ.',
-    saved_docs_title: '⭐ ސޭވްކުރެވިފައިވާ ޑޮކިއުމެންޓް ޕޭޖްތައް:',
-    no_saved_docs: 'އަދި ސޭވްކޮށްފައިވާ ޑޮކިއުމެންޓެއް ނެތް.',
-    use_new_page: '📄 އާ ޕޭޖް',
-    edit_btn: '✏️ އެޑިޓް',
-    tpl_name_label: 'ޓެމްޕްލޭޓް / ޕޭޖްގެ ނަން:',
-    target_label: 'ޓޭބަލް / ކަސްޓަމަރު / ތަފްޞީލު:',
-    add_item: 'އައިޓަމް އިތުރުކުރޭ',
-    cancel_btn: 'ކެންސަލް',
-    save_btn: 'ސޭވްކުރޭ',
-    save_and_open: 'ސޭވްކޮށް އާ ޕޭޖެއްގައި ހުޅުވާ',
-    editor_bill_hdr: '✏️ ލައިވް ބިލް އެޑިޓްކުރޭ',
-    editor_tpl_hdr: '💾 ޓެމްޕްލޭޓް ސޭވް / އެޑިޓްކުރޭ',
+    create_tpl_btn: 'އާ ޓެމްޕްލޭޓް', no_saved_tpl: 'އަދި އެއްވެސް ޓެމްޕްލޭޓެއް ސޭވްކޮށްފައެއް ނެތް.',
+    saved_docs_title: '⭐ ސޭވްކުރެވިފައިވާ ޑޮކިއުމެންޓް ޕޭޖްތައް:', no_saved_docs: 'އަދި ސޭވްކޮށްފައިވާ ޑޮކިއުމެންޓެއް ނެތް.',
+    use_new_page: '📄 އާ ޕޭޖް', edit_btn: '✏️ އެޑިޓް',
+    tpl_name_label: 'ޓެމްޕްލޭޓް / ޕޭޖްގެ ނަން:', target_label: 'ޓޭބަލް / ކަސްޓަމަރު / ތަފްޞީލު:',
+    add_item: 'އައިޓަމް އިތުރުކުރޭ', cancel_btn: 'ކެންސަލް', save_btn: 'ސޭވްކުރޭ', save_and_open: 'ސޭވްކޮށް އާ ޕޭޖެއްގައި ހުޅުވާ',
+    editor_bill_hdr: '✏️ ލައިވް ބިލް އެޑިޓްކުރޭ', editor_tpl_hdr: '💾 ޓެމްޕްލޭޓް ސޭވް / އެޑިޓްކުރޭ',
     bill_preview_title: 'ލައިވް ބިލް & ޑިޖިޓަލް ރަސީދު',
     col_item: 'އައިޓަމް', col_qty: 'ޢަދަދު', col_price: 'އަގު', col_total: 'ޖުމްލަ',
     subtotal: 'ސަބްޓޯޓަލް', tax_label: 'ޓެކްސް (GST/TGST)', grand_total: 'ޖުމްލަ ބިލް',
     commit_ledger: 'ލެޖަރއަށް ޕޯސްޓްކުރޭ', share_viber: 'ވައިބަރ / ވަޓްސްއެޕް', print_btn: 'ޕްރިންޓް',
-    kpi_revenue: 'ޖުމްލަ އާމްދަނީ', kpi_cash: 'ނަޤުދު (Cash 1010)', kpi_bank: 'ޓްރާންސްފަރ (Bank 1020)',
-    kpi_expense: 'ޚަރަދު (Expense 5000)', kpi_net: 'ސާފު ކޭޝްފްލޯ',
-    journal_title: 'Double-Entry Journal (No-Delete)', col_desc: 'ތަފްޞީލު',
-    export_audit: 'One-Click Audit Bundle (JSON)',
-    blind_close_title: 'Blind Shift Close & Zakat / MIRA',
+    rbac_lock_msg: '🔒 ހުއްދަ ނެތް: ވެއިޓަރު ރޯލަށް ކޭޝްފްލޯ އަދި ލެޖަރ ނުފެންނާނެ. ވެރިމީހާ (1111) ނުވަތަ މެނޭޖަރު (4444) PIN ޖަހާ.',
+    kpi_revenue: 'ޖުމްލަ އާމްދަނީ', kpi_cash: 'ނަޤުދު (1010)', kpi_bank: 'ޓްރާންސްފަރ (1020)', kpi_expense: 'ޚަރަދު (5000)', kpi_net: 'ސާފު ކޭޝްފްލޯ',
+    journal_title: 'ޑަބަލް-އެންޓްރީ ލެޖަރ (ޑިލީޓް ނުކުރެވޭ)', col_ref: 'ރެފް', col_desc: 'ތަފްޞީލު', col_dr: 'ޑެބިޓް', col_cr: 'ކްރެޑިޓް', col_action: 'ޢަމަލު',
+    no_entries: 'އަދި އެއްވެސް އެންޓްރީއެއް ނެތް', reverse_btn: '↩️ ރިވާސް', reversed_badge: 'ރިވާސްކުރެވިފައި',
+    export_audit: 'އޮޑިޓް ބަންޑަލް (JSON)',
+    blind_close_title: 'ޝިފްޓް ނިންމުން & ޒަކާތް / މީރާ',
     blind_close_hint: 'ވަތްގަނޑުގައި ހުރި ނަޤުދު ފައިސާ ގުނާފައި ޖަހާ (ލެޖަރ ޢަދަދު ފޮރުވިފައި):',
+    counted_cash_ph: 'ގުނި ނަޤުދު ފައިސާ (MVR)', z_report_btn: 'Z-ރިޕޯޓް',
+    mira_tax_lbl: 'މީރާ ޓެކްސް (2100)', svc_pool_lbl: '10% ސާވިސް ޗާޖް ޕޫލް (2150)', zakat_est_lbl: 'އަންދާޒާ ޒަކާތް (2.5% - ނިޞާބު ހަމަވާނަމަ)',
+    slip_guard_title: 'BML / MIB ޑުޕްލިކޭޓް ސްލިޕް ގާޑް', slip_guard_badge: 'ރެފަރެންސް ޗެކް',
     slip_hint: 'ޓްރާންސްފަރ ސްލިޕްގެ ރެފަރެންސް ޗެކްކުރޭ (ދެވަނަ ފަހަރަށް ޖެހުމުން ރަތް އެލާޓް ދޭނެ):',
+    verify_slip_btn: 'ސްލިޕް ޗެކްކުރޭ', demo_scan_btn: 'ޑެމޯ ސްކޭން (2 ފަހަރު)',
+    verified_slips_lbl: 'ޗެކްކުރެވިފައިވާ ސްލިޕްތައް:', none_yet: 'އަދި އެއްވެސް ސްލިޕެއް ނެތް',
+    photo_studio_title: 'ފޮޓޯ ސެނިޓައިޒާ & ޑޮކިއުމެންޓް ސްޓޫޑިއޯ', photo_studio_badge: 'EXIF ފޮހެލުން + ≤150KB',
     photo_hint: 'ފޮޓޯ ނެގުމުން ވައިރަސް/EXIF ފޮހެލައި 150KB އަށް ކުޑަކޮށް ޑޮކިއުމެންޓަށް ފަރުމާކޮށްދޭނެ:',
-    ocr_placeholder: 'އަތުލިޔުން ލިސްޓު (ކޮންމެ ލައިނެއްގައި އައިޓަމް - ޢަދަދު - އަގު):',
-    ocr_default: 'ފުށް ބަސްތާ - 2 - 420\nތެޔޮ ކޭސް - 1 - 650\nބޯޓު ނާލު (Landed Cost) - 1 - 180',
-    gen_doc_btn: 'ރަސްމީ ޑޮކިއުމެންޓަށް ފަރުމާކުރޭ',
+    doc_title_ph: 'ޑޮކިއުމެންޓްގެ ނަން', ocr_placeholder: 'އަތުލިޔުން ލިސްޓު (އައިޓަމް - ޢަދަދު - އަގު):',
+    ocr_default: 'ފުށް ބަސްތާ - 2 - 420\nތެޔޮ ކޭސް - 1 - 650\nބޯޓު ނާލު - 1 - 180',
+    gen_doc_btn: 'ރަސްމީ ޑޮކިއުމެންޓަށް ފަރުމާކުރޭ', pdf_print_btn: 'PDF / ޕްރިންޓް',
+    pin_card_title: '4-އަކުރު ސްޓާފް PIN (RBAC + އޮޓޯ ބަސް)', pin_verified_badge: '2FA ވެރިފައިޑް',
+    switch_staff_btn: 'ސްޓާފް ބަދަލުކުރޭ',
+    role_owner: 'ވެރިމީހާ (DV)', role_waiter: 'ވެއިޓަރު (BN)', role_treasurer: 'ޚަޒާންދާރު (AR)', role_manager: 'މެނޭޖަރު (EN)', role_staff: 'ރިސޯޓް ސްޓާފް (NE)',
+    period_lock_on: '🔒 ޕީރިއަޑް ލޮކް: އޮން', period_lock_off: '🔒 ޕީރިއަޑް ލޮކް: އޮފް',
+    kill_switch_on: '🚨 ކިލް-ސްވިޗް: އޮން', kill_switch_off: '🚨 ކިލް-ސްވިޗް: އޮފް',
+    reset_demo_btn: 'ޑެމޯ ރީސެޓްކުރޭ',
+    audit_trail_title: 'އޮޑިޓް ޓްރެއިލް (ބަދަލު ނުކުރެވޭ)', audit_badge: 'ޑިލީޓް ނުކުރެވޭ',
+    col_time: 'ވަގުތު', col_actor: 'މުވައްޒަފު', col_detail: 'ތަފްޞީލު',
+    conf_title: 'IACT 95% ޔަޤީންކުރުމުގެ ގޭޓް', conf_ok_btn: 'ޔަޤީން — ޕޯސްޓްކުރޭ',
+    alert_need_item: 'މަދުވެގެން އެއް އައިޓަމްގެ ނަން ލިޔުއްވާ!',
+    alert_invalid_pin: 'ރަނގަޅު 4-އަކުރު PIN އެއް ޖައްސަވާ (1111، 2222، 3333، 4444، 5555).',
     msg_no_mic: 'ℹ️ މި ބްރައުޒަރގައި ލައިވް މައިކް ސަޕޯޓެއް ނުކުރޭ — ތިރީގައިވާ ޕްރީސެޓް ނުވަތަ ޓެކްސްޓް ފޮށިން ޓެސްޓްކޮށްލާ.',
     msg_need_draft: '⚠️ ފުރަތަމަ IACT ޕްރޮސެސްކޮށް ބިލް ތައްޔާރުކުރޭ.',
     msg_rbac_cash: '🔒 RBAC: ތި ރޯލަށް ޑެއިލީ ކޭޝްފްލޯ ބެލުމުގެ ހުއްދައެއް ނެތް.',
     msg_new_page: '📄 އާ ޕޭޖެއް ހުޅުވިއްޖެ — އާ ބިލެއް ޖަހަން ތައްޔާރު!',
     msg_tpl_saved: (name) => `💾 "${name}" ސޭވްކުރެވިއްޖެ! ދެން 1 ކްލިކުން އާ ޕޭޖެއްގައި ހުޅުވާލެވޭނެ.`,
-    msg_tpl_opened: (name, inv) => `📄 "${name}" އާ ޕޭޖެއްގައި (${inv}) ހުޅުވިއްޖެ! ބޭނުންނަމަ އެޑިޓްކޮށްލާފައި ޕޯސްޓްކުރޭ.`,
+    msg_tpl_opened: (name, inv) => `📄 "${name}" އާ ޕޭޖެއްގައި (${inv}) ހުޅުވިއްޖެ!`,
     msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — ޖުމްލަ ${total}. ލެޖަރއަށް ޕޯސްޓްކުރަން 'ލެޖަރއަށް ޕޯސްޓްކުރޭ' އަށް ފިތާލާ.`,
-    msg_posted: (inv, total) => `✅ ${inv} (${total}) Double-Entry ލެޖަރއަށް ރައްކާކުރެވިއްޖެ!`,
-    msg_daily_cash: (m) => `📊 މިއަދުގެ ޑެއިލީ ކޭޝްފްލޯ — އާމްދަނީ: ${fmtCents(m.rev)} | ނަޤުދު: ${fmtCents(m.cash)} | ޓްރާންސްފަރ: ${fmtCents(m.bank)} | ޚަރަދު: ${fmtCents(m.exp)} | ބާކީ: ${fmtCents(m.net)}`
+    msg_posted: (inv, total) => `✅ ${inv} (${total}) ޑަބަލް-އެންޓްރީ ލެޖަރއަށް ރައްކާކުރެވިއްޖެ!`,
+    msg_daily_cash: (m) => `📊 މިއަދުގެ ކޭޝްފްލޯ — އާމްދަނީ: ${fmtCents(m.rev)} | ނަޤުދު: ${fmtCents(m.cash)} | ޓްރާންސްފަރ: ${fmtCents(m.bank)} | ޚަރަދު: ${fmtCents(m.exp)} | ބާކީ: ${fmtCents(m.net)}`
   },
   en: {
-    dir: 'ltr',
-    speechLang: 'en-US',
+    dir: 'ltr', speechLang: 'en-US',
     brand: 'GetRight (IACT)',
+    brand_sub: 'IACT Universal Core • 6 Domains • 5 Languages',
     install_app: 'Install App',
     install_modal_title: 'Install GetRight on Your Phone',
     install_modal_sub: 'Add GetRight to your home screen to launch full-screen like a native app:',
-    install_android: 'Tap the 3-dot menu (⋮) in the top right of Chrome, then tap "Install app" or "Add to Home screen".',
-    install_ios: 'Tap the Share button (⬆️) at the bottom of Safari, then select "Add to Home Screen".',
+    install_android: 'Tap the 3-dot menu (⋮) in Chrome, then tap "Install app" or "Add to Home screen".',
+    install_ios: 'Tap the Share button (⬆️) in Safari, then select "Add to Home Screen".',
     install_close: 'Close',
     whisper: 'Silent Mode',
-    dom_hosp: 'Cafe / Restaurant / Resort',
-    dom_micro: 'Micro / Home Trade',
-    dom_retail: 'Wholesale & Retail',
-    dom_ngo: 'NGO & Charity',
-    dom_coop: 'Cooperative',
-    dom_auction: 'Auctions',
-    tab_pos: 'Voice & Billing',
-    tab_ledger: 'Cashflow & Ledger',
-    tab_ocr: 'Photo OCR & Slips',
-    tab_sec: 'Security & PIN',
+    kill_banner: '⛔ Emergency Kill-Switch Active — Transactions are temporarily paused.',
+    dom_hosp: 'Cafe / Restaurant / Resort', dom_micro: 'Micro / Home Trade', dom_retail: 'Wholesale & Retail',
+    dom_ngo: 'NGO & Charity', dom_coop: 'Cooperative', dom_auction: 'Auctions',
+    tab_pos: 'Voice & Billing', tab_ledger: 'Cashflow & Ledger', tab_ocr: 'Photo OCR & Slips', tab_sec: 'Security & PIN',
     voice_engine_title: 'IACT Voice & Command Engine',
     tap_speak: 'Tap to Speak Command',
     voice_placeholder: 'Example: Table 3 ordered 3 submarines, 3 milkshakes, betel leaf platter, and water',
     quick_presets: '1-Click Domain Presets:',
-    svc_charge: '10% Service Charge',
-    gst_8: '8% GST',
-    process_btn: 'Run IACT Parser',
-    ask_cash_btn: 'Daily Cashflow?',
-    new_page: 'New Page',
-    edit_bill: 'Edit Bill',
-    save_tpl: 'Save Template',
-    save_doc: 'Save Page',
+    svc_charge: '10% Service Charge', gst_8: '8% GST',
+    pay_cash: '💵 Cash (1010)', pay_bank: '🏦 BML/MIB Transfer (1020)', pay_credit: '📝 Credit / Receivable (1200)',
+    process_btn: 'Run IACT Parser', ask_cash_btn: 'Daily Cashflow?', new_page: 'New Page',
+    edit_bill: 'Edit Bill', save_tpl: 'Save Template', save_doc: 'Save Page',
     saved_tpl_title: 'Saved Templates (Reuse Without Retyping)',
     saved_tpl_hint: 'Save once to reuse anytime — edit later or launch as a fresh new page without changing the saved original:',
-    create_tpl_btn: 'New Template',
-    no_saved_tpl: 'No saved templates yet. Create a bill and tap "💾 Save Template" to keep it for 1-click reuse.',
-    saved_docs_title: '⭐ Saved Document Pages:',
-    no_saved_docs: 'No saved documents yet.',
-    use_new_page: '📄 New Page',
-    edit_btn: '✏️ Edit',
-    tpl_name_label: 'Template / Page Name:',
-    target_label: 'Table / Customer / Target:',
-    add_item: 'Add Item',
-    cancel_btn: 'Cancel',
-    save_btn: 'Save',
-    save_and_open: 'Save & Open New Page',
-    editor_bill_hdr: '✏️ Edit Live Bill',
-    editor_tpl_hdr: '💾 Save / Edit Reusable Template',
+    create_tpl_btn: 'New Template', no_saved_tpl: 'No saved templates yet.',
+    saved_docs_title: '⭐ Saved Document Pages:', no_saved_docs: 'No saved documents yet.',
+    use_new_page: '📄 New Page', edit_btn: '✏️ Edit',
+    tpl_name_label: 'Template / Page Name:', target_label: 'Table / Customer / Target:',
+    add_item: 'Add Item', cancel_btn: 'Cancel', save_btn: 'Save', save_and_open: 'Save & Open New Page',
+    editor_bill_hdr: '✏️ Edit Live Bill', editor_tpl_hdr: '💾 Save / Edit Template',
     bill_preview_title: 'Live Bill & Digital Receipt',
     col_item: 'Item', col_qty: 'Qty', col_price: 'Price', col_total: 'Total',
     subtotal: 'Subtotal', tax_label: 'Tax (GST/TGST)', grand_total: 'Grand Total',
     commit_ledger: 'Post to Ledger', share_viber: 'Viber / WhatsApp', print_btn: 'Print',
-    kpi_revenue: 'Total Revenue', kpi_cash: 'Cash (1010)', kpi_bank: 'Bank Transfer (1020)',
-    kpi_expense: 'Expenses (5000)', kpi_net: 'Net Cashflow',
-    journal_title: 'Double-Entry Journal (No-Delete)', col_desc: 'Description',
+    rbac_lock_msg: '🔒 RBAC Restricted: Waiter role cannot view Cashflow or Ledger. Switch PIN to Owner (1111) or Manager (4444).',
+    kpi_revenue: 'Total Revenue', kpi_cash: 'Cash (1010)', kpi_bank: 'Bank Transfer (1020)', kpi_expense: 'Expenses (5000)', kpi_net: 'Net Cashflow',
+    journal_title: 'Double-Entry Journal (No-Delete)', col_ref: 'Ref', col_desc: 'Description', col_dr: 'DR', col_cr: 'CR', col_action: 'Action',
+    no_entries: 'No journal entries yet', reverse_btn: '↩️ Reverse', reversed_badge: 'Reversed',
     export_audit: 'One-Click Audit Bundle (JSON)',
     blind_close_title: 'Blind Shift Close & Zakat / MIRA',
     blind_close_hint: 'Enter counted drawer cash without seeing ledger balance:',
+    counted_cash_ph: 'Counted Cash (MVR)', z_report_btn: 'Z-Report',
+    mira_tax_lbl: 'MIRA Output Tax Payable (2100)', svc_pool_lbl: '10% Service Charge Pool (2150)', zakat_est_lbl: 'Estimated Zakat Base (2.5% if Nisab met)',
+    slip_guard_title: 'BML / MIB Duplicate Slip Guard', slip_guard_badge: 'UNIQUE Ref Check',
     slip_hint: 'Verify BML/MIB transfer reference (duplicates trigger red fraud alert):',
+    verify_slip_btn: 'Verify Slip', demo_scan_btn: 'Demo Scan (Tap 2x)',
+    verified_slips_lbl: 'Verified Slip Registry:', none_yet: 'None yet',
+    photo_studio_title: 'Photo Sanitizer & Document Studio', photo_studio_badge: 'EXIF Strip + ≤150KB',
     photo_hint: 'Client-side EXIF strip + ≤150KB compression + Formal Letterhead:',
-    ocr_placeholder: 'Handwritten list (one item per line: Item - Qty - Unit Price):',
-    ocr_default: 'Flour Sack - 2 - 420\nCooking Oil Case - 1 - 650\nBoat Freight (Landed Cost) - 1 - 180',
-    gen_doc_btn: 'Format Formal Document',
-    msg_no_mic: 'ℹ️ Live mic is not supported in this browser — try a 1-Click preset or type your command below.',
+    doc_title_ph: 'Document Title', ocr_placeholder: 'Handwritten list (Item - Qty - Unit Price):',
+    ocr_default: 'Flour Sack - 2 - 420\nCooking Oil Case - 1 - 650\nBoat Freight - 1 - 180',
+    gen_doc_btn: 'Format Formal Document', pdf_print_btn: 'PDF / Print',
+    pin_card_title: '4-Digit Fast Staff PIN (RBAC + Auto Language)', pin_verified_badge: '2FA Verified',
+    switch_staff_btn: 'Switch Staff',
+    role_owner: 'Owner (DV)', role_waiter: 'Waiter (BN)', role_treasurer: 'Treasurer (AR)', role_manager: 'Manager (EN)', role_staff: 'Resort Staff (NE)',
+    period_lock_on: '🔒 Period Lock: ON', period_lock_off: '🔒 Period Lock: OFF',
+    kill_switch_on: '🚨 Kill-Switch: ON', kill_switch_off: '🚨 Kill-Switch: OFF',
+    reset_demo_btn: 'Reset Local Demo',
+    audit_trail_title: 'Immutable Audit Trail (Append-Only)', audit_badge: 'NO UPDATE/DELETE',
+    col_time: 'Time', col_actor: 'Actor', col_detail: 'Detail',
+    conf_title: 'IACT 95% Confidence Gate', conf_ok_btn: 'Human Confirmed — Post',
+    alert_need_item: 'Please enter at least one item.',
+    alert_invalid_pin: 'Invalid 4-Digit Staff PIN. Try 1111, 2222, 3333, 4444, or 5555.',
+    msg_no_mic: 'ℹ️ Live mic is not supported in this browser — try a preset or type below.',
     msg_need_draft: '⚠️ Run the IACT Parser first to prepare a bill before posting.',
-    msg_rbac_cash: '🔒 RBAC: Your current staff role does not have permission to view daily cashflow.',
+    msg_rbac_cash: '🔒 RBAC: Your current staff role cannot view daily cashflow.',
     msg_new_page: '📄 Fresh blank page opened — ready for a new bill!',
-    msg_tpl_saved: (name) => `💾 Saved "${name}"! Tap "New Page" anytime to reuse without retyping.`,
-    msg_tpl_opened: (name, inv) => `📄 Opened "${name}" as a fresh page (${inv}). Edit if needed or post to ledger.`,
+    msg_tpl_saved: (name) => `💾 Saved "${name}"! Tap "New Page" anytime to reuse.`,
+    msg_tpl_opened: (name, inv) => `📄 Opened "${name}" as a fresh page (${inv}).`,
     msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — Total ${total}. Tap "Post to Ledger" to record.`,
     msg_posted: (inv, total) => `✅ ${inv} (${total}) posted to Double-Entry Ledger!`,
     msg_daily_cash: (m) => `📊 Daily Cashflow — Revenue: ${fmtCents(m.rev)} | Cash: ${fmtCents(m.cash)} | Bank: ${fmtCents(m.bank)} | Expense: ${fmtCents(m.exp)} | Net: ${fmtCents(m.net)}`
   },
   ar: {
-    dir: 'rtl',
-    speechLang: 'ar-SA',
+    dir: 'rtl', speechLang: 'ar-SA',
     brand: 'غيت رايت (GetRight)',
+    brand_sub: 'نواة IACT الشاملة • 6 قطاعات • 5 لغات',
     install_app: 'تثبيت التطبيق',
     install_modal_title: 'تثبيت تطبيق GetRight على هاتفك',
     install_modal_sub: 'أضف التطبيق إلى الشاشة الرئيسية لاستخدامه مباشرة بملء الشاشة:',
@@ -987,215 +979,215 @@ const I18N = {
     install_ios: 'اضغط على زر المشاركة (⬆️) أسفل متصفح سفاري ثم اختر "إضافة إلى الصفحة الرئيسية".',
     install_close: 'إغلاق',
     whisper: 'الوضع الصامت',
-    dom_hosp: 'المطاعم والمنتجعات',
-    dom_micro: 'الأعمال المنزلية',
-    dom_retail: 'الجملة والتجزئة',
-    dom_ngo: 'الجمعيات الخيرية',
-    dom_coop: 'التعاونيات',
-    dom_auction: 'المزادات',
-    tab_pos: 'الصوت والفواتير',
-    tab_ledger: 'التدفق النقدي والدفتر',
-    tab_ocr: 'المسح الضوئي والإيصالات',
-    tab_sec: 'الأمان والرمز',
+    kill_banner: '⛔ مفتاح الإيقاف الطارئ مفعّل — تم إيقاف المعاملات مؤقتاً.',
+    dom_hosp: 'المطاعم والمنتجعات', dom_micro: 'الأعمال المنزلية', dom_retail: 'الجملة والتجزئة',
+    dom_ngo: 'الجمعيات الخيرية', dom_coop: 'التعاونيات', dom_auction: 'المزادات',
+    tab_pos: 'الصوت والفواتير', tab_ledger: 'التدفق النقدي والدفتر', tab_ocr: 'المسح الضوئي والإيصالات', tab_sec: 'الأمان والرمز',
     voice_engine_title: 'محرك IACT الصوتي',
     tap_speak: 'اضغط للتحدث',
     voice_placeholder: 'مثال: الطاولة 3 طلبت 3 ساندويتش صبمارين، 3 ميلك شيك، وماء',
     quick_presets: 'أوامر تجريبية سريعة:',
-    svc_charge: 'رسوم الخدمة 10%',
-    gst_8: 'ضريبة 8% GST',
-    process_btn: 'معالجة IACT',
-    ask_cash_btn: 'التدفق النقدي اليوم؟',
-    new_page: 'صفحة جديدة',
-    edit_bill: 'تعديل',
-    save_tpl: 'حفظ قالب',
-    save_doc: 'حفظ الصفحة',
+    svc_charge: 'رسوم الخدمة 10%', gst_8: 'ضريبة 8% GST',
+    pay_cash: '💵 نقد (1010)', pay_bank: '🏦 تحويل بنكي (1020)', pay_credit: '📝 آجل / ذمم (1200)',
+    process_btn: 'معالجة IACT', ask_cash_btn: 'التدفق النقدي اليوم؟', new_page: 'صفحة جديدة',
+    edit_bill: 'تعديل', save_tpl: 'حفظ قالب', save_doc: 'حفظ الصفحة',
     saved_tpl_title: 'القوالب المحفوظة (لإعادة الاستخدام السريع)',
     saved_tpl_hint: 'احفظ مرة واحدة لتوفير الوقت — يمكنك التعديل لاحقاً أو فتحه كصفحة جديدة بنقرة واحدة:',
-    create_tpl_btn: 'قالب جديد',
-    no_saved_tpl: 'لا توجد قوالب محفوظة بعد. أنشئ فاتورة واضغط "💾 حفظ قالب".',
-    saved_docs_title: '⭐ صفحات المستندات المحفوظة:',
-    no_saved_docs: 'لا توجد مستندات محفوظة بعد.',
-    use_new_page: '📄 صفحة جديدة',
-    edit_btn: '✏️ تعديل',
-    tpl_name_label: 'اسم القالب / الصفحة:',
-    target_label: 'الطاولة / العميل / البيان:',
-    add_item: 'إضافة صنف',
-    cancel_btn: 'إلغاء',
-    save_btn: 'حفظ',
-    save_and_open: 'حفظ وفتح صفحة جديدة',
-    editor_bill_hdr: '✏️ تعديل الفاتورة المباشرة',
-    editor_tpl_hdr: '💾 حفظ / تعديل القالب',
+    create_tpl_btn: 'قالب جديد', no_saved_tpl: 'لا توجد قوالب محفوظة بعد.',
+    saved_docs_title: '⭐ صفحات المستندات المحفوظة:', no_saved_docs: 'لا توجد مستندات محفوظة بعد.',
+    use_new_page: '📄 صفحة جديدة', edit_btn: '✏️ تعديل',
+    tpl_name_label: 'اسم القالب / الصفحة:', target_label: 'الطاولة / العميل / البيان:',
+    add_item: 'إضافة صنف', cancel_btn: 'إلغاء', save_btn: 'حفظ', save_and_open: 'حفظ وفتح صفحة جديدة',
+    editor_bill_hdr: '✏️ تعديل الفاتورة المباشرة', editor_tpl_hdr: '💾 حفظ / تعديل القالب',
     bill_preview_title: 'الفاتورة المباشرة والإيصال',
     col_item: 'الصنف', col_qty: 'الكمية', col_price: 'السعر', col_total: 'الإجمالي',
     subtotal: 'المجموع الفرعي', tax_label: 'الضريبة', grand_total: 'الإجمالي النهائي',
     commit_ledger: 'ترحيل للدفتر', share_viber: 'واتساب / فايبر', print_btn: 'طباعة',
-    kpi_revenue: 'إجمالي الإيرادات', kpi_cash: 'النقد (1010)', kpi_bank: 'التحويل البنكي (1020)',
-    kpi_expense: 'المصروفات (5000)', kpi_net: 'صافي التدفق النقدي',
-    journal_title: 'القيود المزدوجة (غير قابلة للحذف)', col_desc: 'البيان',
+    rbac_lock_msg: '🔒 صلاحيات محدودة: لا يمكن لدور النادل عرض التدفق النقدي أو الدفتر.',
+    kpi_revenue: 'إجمالي الإيرادات', kpi_cash: 'النقد (1010)', kpi_bank: 'التحويل البنكي (1020)', kpi_expense: 'المصروفات (5000)', kpi_net: 'صافي التدفق النقدي',
+    journal_title: 'دفتر القيود المزدوجة (غير قابل للحذف)', col_ref: 'المرجع', col_desc: 'البيان', col_dr: 'مدين', col_cr: 'دائن', col_action: 'إجراء',
+    no_entries: 'لا توجد قيود بعد', reverse_btn: '↩️ عكس القيد', reversed_badge: 'معكوس',
     export_audit: 'تصدير حزمة التدقيق (JSON)',
-    blind_close_title: 'إغلاق الوردية والزكاة',
-    blind_close_hint: 'أدخل المبلغ المعدود في الصندوق:',
-    slip_hint: 'فحص إيصال التحويل البنكي لمنع التكرار:',
-    photo_hint: 'تنظيف الصورة وضغطها وتصميم مستند رسمي:',
-    ocr_placeholder: 'قائمة يدوية (الصنف - الكمية - السعر في كل سطر):',
+    blind_close_title: 'إغلاق الوردية والزكاة / الضريبة',
+    blind_close_hint: 'أدخل المبلغ المعدود في الصندوق (رصيد الدفتر مخفي):',
+    counted_cash_ph: 'النقد المعدود (MVR)', z_report_btn: 'تقرير Z',
+    mira_tax_lbl: 'ضريبة المخرجات المستحقة (2100)', svc_pool_lbl: 'رصيد رسوم الخدمة 10% (2150)', zakat_est_lbl: 'الزكاة التقديرية (2.5%)',
+    slip_guard_title: 'حماية إيصالات التحويل المكررة', slip_guard_badge: 'فحص المرجع',
+    slip_hint: 'فحص رقم مرجع التحويل البنكي لمنع تكرار الإيصالات:',
+    verify_slip_btn: 'فحص الإيصال', demo_scan_btn: 'فحص تجريبي (مرتين)',
+    verified_slips_lbl: 'الإيصالات المعتمدة:', none_yet: 'لا يوجد بعد',
+    photo_studio_title: 'تنظيف الصور واستوديو المستندات', photo_studio_badge: 'إزالة EXIF + ≤150KB',
+    photo_hint: 'تنظيف الصورة من البيانات المخفية وضغطها وتصميم مستند رسمي:',
+    doc_title_ph: 'عنوان المستند', ocr_placeholder: 'قائمة يدوية (الصنف - الكمية - السعر):',
     ocr_default: 'كيس دقيق - 2 - 420\nكرتون زيت طبخ - 1 - 650\nشحن بحري - 1 - 180',
-    gen_doc_btn: 'تصميم مستند رسمي',
-    msg_no_mic: 'ℹ️ الميكروفون المباشر غير مدعوم في هذا المتصفح — استخدم الأوامر السريعة أو اكتب الأمر.',
+    gen_doc_btn: 'تصميم مستند رسمي', pdf_print_btn: 'PDF / طباعة',
+    pin_card_title: 'رمز الموظف السريع (4 أرقام + لغة تلقائية)', pin_verified_badge: '2FA موثق',
+    switch_staff_btn: 'تبديل الموظف',
+    role_owner: 'المالك (DV)', role_waiter: 'نادل (BN)', role_treasurer: 'أمين الصندوق (AR)', role_manager: 'المدير (EN)', role_staff: 'موظف منتجع (NE)',
+    period_lock_on: '🔒 قفل الفترة: مفعّل', period_lock_off: '🔒 قفل الفترة: متوقف',
+    kill_switch_on: '🚨 إيقاف طارئ: مفعّل', kill_switch_off: '🚨 إيقاف طارئ: متوقف',
+    reset_demo_btn: 'إعادة ضبط التجربة',
+    audit_trail_title: 'سجل التدقيق غير القابل للتعديل', audit_badge: 'لا يمكن الحذف',
+    col_time: 'الوقت', col_actor: 'الموظف', col_detail: 'التفاصيل',
+    conf_title: 'بوابة التأكيد IACT (95%)', conf_ok_btn: 'تأكيد — ترحيل',
+    alert_need_item: 'يرجى إدخال صنف واحد على الأقل.',
+    alert_invalid_pin: 'رمز PIN غير صحيح. جرّب 1111، 2222، 3333، 4444، أو 5555.',
+    msg_no_mic: 'ℹ️ الميكروفون المباشر غير مدعوم — استخدم الأوامر السريعة أو اكتب الأمر.',
     msg_need_draft: '⚠️ قم بمعالجة الطلب أولاً لإعداد الفاتورة قبل الترحيل.',
     msg_rbac_cash: '🔒 الصلاحيات: لا يملك هذا الدور إذن عرض التدفق النقدي.',
     msg_new_page: '📄 تم فتح صفحة فارغة جديدة!',
     msg_tpl_saved: (name) => `💾 تم حفظ "${name}" بنجاح!`,
     msg_tpl_opened: (name, inv) => `📄 تم فتح "${name}" كصفحة جديدة (${inv}).`,
-    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — الإجمالي ${total}. اضغط "ترحيل للدفتر" للحفظ.`,
-    msg_posted: (inv, total) => `✅ تم ترحيل الفاتورة ${inv} (${total}) إلى دفتر القيد المزدوج!`,
-    msg_daily_cash: (m) => `📊 التدفق النقدي اليوم — الإيرادات: ${fmtCents(m.rev)} | النقد: ${fmtCents(m.cash)} | التحويل: ${fmtCents(m.bank)} | المصروفات: ${fmtCents(m.exp)} | الصافي: ${fmtCents(m.net)}`
+    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — الإجمالي ${total}.`,
+    msg_posted: (inv, total) => `✅ تم ترحيل الفاتورة ${inv} (${total}) إلى الدفتر!`,
+    msg_daily_cash: (m) => `📊 التدفق النقدي — الإيرادات: ${fmtCents(m.rev)} | النقد: ${fmtCents(m.cash)} | التحويل: ${fmtCents(m.bank)} | المصروفات: ${fmtCents(m.exp)} | الصافي: ${fmtCents(m.net)}`
   },
   bn: {
-    dir: 'ltr',
-    speechLang: 'bn-BD',
+    dir: 'ltr', speechLang: 'bn-BD',
     brand: 'গেটরাইট (GetRight)',
+    brand_sub: 'IACT ইউনিভার্সাল কোর • ৬ ডোমেইন • ৫ ভাষা',
     install_app: 'অ্যাপ ইনস্টল',
     install_modal_title: 'ফোনে GetRight অ্যাপ ইনস্টল করুন',
     install_modal_sub: 'অ্যাপের মতো সরাসরি ব্যবহার করতে হোম স্ক্রিনে যুক্ত করুন:',
-    install_android: 'Chrome-এর উপরে ডানদিকে ৩-ডট মেনুতে (⋮) ট্যাপ করে "Install app" বা "Add to Home screen" নির্বাচন করুন।',
+    install_android: 'Chrome-এর ৩-ডট মেনুতে (⋮) ট্যাপ করে "Install app" বা "Add to Home screen" নির্বাচন করুন।',
     install_ios: 'Safari-র নিচে Share (⬆️) বাটনে ট্যাপ করে "Add to Home Screen" নির্বাচন করুন।',
     install_close: 'বন্ধ করুন',
     whisper: 'সাইলেন্ট মোড',
-    dom_hosp: 'ক্যাফে / রেস্তোরাঁ / রিসোর্ট',
-    dom_micro: 'ক্ষুদ্র ব্যবসা',
-    dom_retail: 'পাইকারি ও খুচরা',
-    dom_ngo: 'এনজিও ও দাতব্য',
-    dom_coop: 'সমবায়',
-    dom_auction: 'নিলাম',
-    tab_pos: 'ভয়েস ও বিলিং',
-    tab_ledger: 'ক্যাশফ্লো ও লেজার',
-    tab_ocr: 'ফটো OCR ও স্লিপ',
-    tab_sec: 'সিকিউরিটি ও পিন',
+    kill_banner: '⛔ ইমার্জেন্সি কিল-সুইচ চালু — লেনদেন সাময়িকভাবে বন্ধ।',
+    dom_hosp: 'ক্যাফে / রেস্তোরাঁ / রিসোর্ট', dom_micro: 'ক্ষুদ্র ব্যবসা', dom_retail: 'পাইকারি ও খুচরা',
+    dom_ngo: 'এনজিও ও দাতব্য', dom_coop: 'সমবায়', dom_auction: 'নিলাম',
+    tab_pos: 'ভয়েস ও বিলিং', tab_ledger: 'ক্যাশফ্লো ও লেজার', tab_ocr: 'ফটো OCR ও স্লিপ', tab_sec: 'সিকিউরিটি ও পিন',
     voice_engine_title: 'IACT ভয়েস কমান্ড ইঞ্জিন',
     tap_speak: 'কথা বলতে ট্যাপ করুন',
-    voice_placeholder: 'উদাহরণ: টেবিল ৩-এ ৩টি সাবমেরিন, ৩টি মিল্কশেক, পান-সুপারি এবং পানি দেওয়া হয়েছে',
+    voice_placeholder: 'উদাহরণ: টেবিল ৩-এ ৩টি সাবমেরিন, ৩টি মিল্কশেক এবং পানি',
     quick_presets: 'দ্রুত টেস্ট প্রিসেট:',
-    svc_charge: '১০% সার্ভিস চার্জ',
-    gst_8: '৮% জিএসটি',
-    process_btn: 'IACT প্রসেস করুন',
-    ask_cash_btn: 'আজকের ক্যাশফ্লো?',
-    new_page: 'নতুন পেজ',
-    edit_bill: 'এডিট',
-    save_tpl: 'সেভ করুন',
-    save_doc: 'সেভ করুন',
-    saved_tpl_title: 'সেভ করা টেমপ্লেট (বারবার না লিখে ব্যবহার করুন)',
+    svc_charge: '১০% সার্ভিস চার্জ', gst_8: '৮% জিএসটি',
+    pay_cash: '💵 ক্যাশ (1010)', pay_bank: '🏦 ব্যাংক ট্রান্সফার (1020)', pay_credit: '📝 বাকি / ক্রেডিট (1200)',
+    process_btn: 'IACT প্রসেস করুন', ask_cash_btn: 'আজকের ক্যাশফ্লো?', new_page: 'নতুন পেজ',
+    edit_bill: 'এডিট', save_tpl: 'সেভ করুন', save_doc: 'সেভ করুন',
+    saved_tpl_title: 'সেভ করা টেমপ্লেট (পুনরায় ব্যবহার)',
     saved_tpl_hint: 'একবার সেভ করে রাখুন — পরে এডিট করতে বা ১ ক্লিকে নতুন পেজ হিসেবে খুলতে পারবেন:',
-    create_tpl_btn: 'নতুন টেমপ্লেট',
-    no_saved_tpl: 'এখনো কোনো টেমপ্লেট সেভ করা নেই।',
-    saved_docs_title: '⭐ সেভ করা ডকুমেন্ট পেজ:',
-    no_saved_docs: 'কোনো সেভ করা ডকুমেন্ট নেই।',
-    use_new_page: '📄 নতুন পেজ',
-    edit_btn: '✏️ এডিট',
-    tpl_name_label: 'টেমপ্লেট / পেজের নাম:',
-    target_label: 'টেবিল / কাস্টমার:',
-    add_item: 'আইটেম যোগ করুন',
-    cancel_btn: 'বাতিল',
-    save_btn: 'সেভ করুন',
-    save_and_open: 'সেভ করে নতুন পেজ খুলুন',
-    editor_bill_hdr: '✏️ লাইভ বিল এডিট করুন',
-    editor_tpl_hdr: '💾 টেমপ্লেট সেভ / এডিট করুন',
+    create_tpl_btn: 'নতুন টেমপ্লেট', no_saved_tpl: 'এখনো কোনো টেমপ্লেট সেভ করা নেই।',
+    saved_docs_title: '⭐ সেভ করা ডকুমেন্ট পেজ:', no_saved_docs: 'কোনো সেভ করা ডকুমেন্ট নেই।',
+    use_new_page: '📄 নতুন পেজ', edit_btn: '✏️ এডিট',
+    tpl_name_label: 'টেমপ্লেট / পেজের নাম:', target_label: 'টেবিল / কাস্টমার:',
+    add_item: 'আইটেম যোগ করুন', cancel_btn: 'বাতিল', save_btn: 'সেভ করুন', save_and_open: 'সেভ করে নতুন পেজ খুলুন',
+    editor_bill_hdr: '✏️ লাইভ বিল এডিট করুন', editor_tpl_hdr: '💾 টেমপ্লেট সেভ / এডিট করুন',
     bill_preview_title: 'লাইভ বিল ও রসিদ',
     col_item: 'আইটেম', col_qty: 'পরিমাণ', col_price: 'দাম', col_total: 'মোট',
     subtotal: 'সাবটোটাল', tax_label: 'ট্যাক্স', grand_total: 'সর্বমোট বিল',
     commit_ledger: 'লেজারে পোস্ট করুন', share_viber: 'হোয়াটসঅ্যাপ / ভাইবার', print_btn: 'প্রিন্ট',
-    kpi_revenue: 'মোট আয়', kpi_cash: 'ক্যাশ (1010)', kpi_bank: 'ব্যাংক ট্রান্সফার (1020)',
-    kpi_expense: 'খরচ (5000)', kpi_net: 'নিট ক্যাশফ্লো',
-    journal_title: 'ডাবল-এন্ট্রি লেজার', col_desc: 'বিবরণ',
+    rbac_lock_msg: '🔒 অনুমতি নেই: ওয়েটার রোলে ক্যাশফ্লো বা লেজার দেখা যাবে না।',
+    kpi_revenue: 'মোট আয়', kpi_cash: 'ক্যাশ (1010)', kpi_bank: 'ব্যাংক ট্রান্সফার (1020)', kpi_expense: 'খরচ (5000)', kpi_net: 'নিট ক্যাশফ্লো',
+    journal_title: 'ডাবল-এন্ট্রি লেজার (ডিলিটযোগ্য নয়)', col_ref: 'রেফ', col_desc: 'বিবরণ', col_dr: 'ডেবিট', col_cr: 'ক্রেডিট', col_action: 'অ্যাকশন',
+    no_entries: 'কোনো এন্ট্রি নেই', reverse_btn: '↩️ রিভার্স', reversed_badge: 'রিভার্সড',
     export_audit: 'অডিট বান্ডেল (JSON)',
-    blind_close_title: 'ব্লাইন্ড শিফট ক্লোজ ও যাকাত',
+    blind_close_title: 'শিফট ক্লোজ ও যাকাত / MIRA',
     blind_close_hint: 'ক্যাশবক্সে গণনা করা টাকা লিখুন:',
+    counted_cash_ph: 'গণনা করা নগদ (MVR)', z_report_btn: 'Z-রিপোর্ট',
+    mira_tax_lbl: 'MIRA ট্যাক্স প্রদেয় (2100)', svc_pool_lbl: '১০% সার্ভিস চার্জ পুল (2150)', zakat_est_lbl: 'আনুমানিক যাকাত (২.৫%)',
+    slip_guard_title: 'BML / MIB ডুপ্লিকেট স্লিপ গার্ড', slip_guard_badge: 'রেফারেন্স যাচাই',
     slip_hint: 'ডুপ্লিকেট ব্যাংক স্লিপ যাচাই করুন:',
+    verify_slip_btn: 'স্লিপ যাচাই করুন', demo_scan_btn: 'ডেমো স্ক্যান (২ বার)',
+    verified_slips_lbl: 'যাচাইকৃত স্লিপ তালিকা:', none_yet: 'এখনো কিছু নেই',
+    photo_studio_title: 'ফটো স্যানিটাইজার ও ডকুমেন্ট স্টুডিও', photo_studio_badge: 'EXIF রিমুভ + ≤150KB',
     photo_hint: 'ছবি স্যানিটাইজ এবং অফিসিয়াল ডকুমেন্ট তৈরি:',
-    ocr_placeholder: 'হাতে লেখা তালিকা (প্রতি লাইনে আইটেম - পরিমাণ - দাম):',
-    ocr_default: 'ময়দার বস্তা - 2 - 420\nভোজ্য তেল কেস - 1 - 650\nবোট ভাড়া (Landed Cost) - 1 - 180',
-    gen_doc_btn: 'ডকুমেন্ট তৈরি করুন',
-    msg_no_mic: 'ℹ️ এই ব্রাউজারে লাইভ মাইক সাপোর্ট নেই — নিচের প্রিসেট বা টেক্সট বক্স ব্যবহার করুন।',
-    msg_need_draft: '⚠️ লেজারে পোস্ট করার আগে IACT প্রসেস করে বিল তৈরি করুন।',
-    msg_rbac_cash: '🔒 RBAC: এই রোলের দৈনিক ক্যাশফ্লো দেখার অনুমতি নেই।',
+    doc_title_ph: 'ডকুমেন্টের নাম', ocr_placeholder: 'হাতে লেখা তালিকা (আইটেম - পরিমাণ - দাম):',
+    ocr_default: 'ময়দার বস্তা - 2 - 420\nভোজ্য তেল কেস - 1 - 650\nবোট ভাড়া - 1 - 180',
+    gen_doc_btn: 'ডকুমেন্ট তৈরি করুন', pdf_print_btn: 'PDF / প্রিন্ট',
+    pin_card_title: '৪-ডিজিট স্টাফ পিন (RBAC + অটো ভাষা)', pin_verified_badge: '2FA ভেরিফাইড',
+    switch_staff_btn: 'স্টাফ পরিবর্তন',
+    role_owner: 'মালিক (DV)', role_waiter: 'ওয়েটার (BN)', role_treasurer: 'কোষাধ্যক্ষ (AR)', role_manager: 'ম্যানেজার (EN)', role_staff: 'রিসোর্ট স্টাফ (NE)',
+    period_lock_on: '🔒 পিরিয়ড লক: চালু', period_lock_off: '🔒 পিরিয়ড লক: বন্ধ',
+    kill_switch_on: '🚨 কিল-সুইচ: চালু', kill_switch_off: '🚨 কিল-সুইচ: বন্ধ',
+    reset_demo_btn: 'ডেমো রিসেট করুন',
+    audit_trail_title: 'অডিট ট্রেইল (পরিবর্তনযোগ্য নয়)', audit_badge: 'ডিলিট করা যাবে না',
+    col_time: 'সময়', col_actor: 'ব্যবহারকারী', col_detail: 'বিবরণ',
+    conf_title: 'IACT ৯৫% নিশ্চিতকরণ গেট', conf_ok_btn: 'নিশ্চিত — পোস্ট করুন',
+    alert_need_item: 'অনুগ্রহ করে অন্তত একটি আইটেম লিখুন।',
+    alert_invalid_pin: 'সঠিক ৪-ডিজিট পিন দিন (1111, 2222, 3333, 4444, 5555)।',
+    msg_no_mic: 'ℹ️ এই ব্রাউজারে লাইভ মাইক সাপোর্ট নেই।',
+    msg_need_draft: '⚠️ লেজারে পোস্ট করার আগে বিল তৈরি করুন।',
+    msg_rbac_cash: '🔒 RBAC: এই রোলের ক্যাশফ্লো দেখার অনুমতি নেই।',
     msg_new_page: '📄 নতুন খালি পেজ খোলা হয়েছে!',
     msg_tpl_saved: (name) => `💾 "${name}" সেভ করা হয়েছে!`,
     msg_tpl_opened: (name, inv) => `📄 "${name}" নতুন পেজ (${inv}) হিসেবে খোলা হয়েছে।`,
-    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — মোট ${total}। সংরক্ষণ করতে "লেজারে পোস্ট করুন" ট্যাপ করুন।`,
-    msg_posted: (inv, total) => `✅ ${inv} (${total}) ডাবল-এন্ট্রি লেজারে সংরক্ষিত হয়েছে!`,
+    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — মোট ${total}।`,
+    msg_posted: (inv, total) => `✅ ${inv} (${total}) লেজারে সংরক্ষিত হয়েছে!`,
     msg_daily_cash: (m) => `📊 আজকের ক্যাশফ্লো — আয়: ${fmtCents(m.rev)} | ক্যাশ: ${fmtCents(m.cash)} | ব্যাংক: ${fmtCents(m.bank)} | খরচ: ${fmtCents(m.exp)} | নিট: ${fmtCents(m.net)}`
   },
   ne: {
-    dir: 'ltr',
-    speechLang: 'ne-NP',
+    dir: 'ltr', speechLang: 'ne-NP',
     brand: 'गेटराइट (GetRight)',
+    brand_sub: 'IACT युनिभर्सल कोर • ६ क्षेत्र • ५ भाषा',
     install_app: 'एप इन्स्टल',
     install_modal_title: 'फोनमा GetRight एप इन्स्टल गर्नुहोस्',
     install_modal_sub: 'एप जस्तै सिधै खोल्न होम स्क्रिनमा थप्नुहोस्:',
-    install_android: 'Chrome को माथि दायाँतिरको ३-डट (⋮) मा थिची "Install app" वा "Add to Home screen" छान्नुहोस्।',
+    install_android: 'Chrome को ३-डट (⋮) मा थिची "Install app" वा "Add to Home screen" छान्नुहोस्।',
     install_ios: 'Safari को तल Share (⬆️) बटनमा थिची "Add to Home Screen" छान्नुहोस्।',
     install_close: 'बन्द गर्नुहोस्',
     whisper: 'मौन मोड',
-    dom_hosp: 'क्याफे / रेस्टुरेन्ट / रिसोर्ट',
-    dom_micro: 'साना व्यवसाय',
-    dom_retail: 'थोक तथा खुद्रा',
-    dom_ngo: 'गैरसरकारी संस्था',
-    dom_coop: 'सहकारी',
-    dom_auction: 'लिलामी',
-    tab_pos: 'भ्वाइस र बिलिङ',
-    tab_ledger: 'क्यासफ्लो र लेजर',
-    tab_ocr: 'फोटो OCR र स्लिप',
-    tab_sec: 'सुरक्षा र PIN',
+    kill_banner: '⛔ आपतकालीन किल-स्विच सक्रिय — कारोबार अस्थायी रूपमा रोकिएको छ।',
+    dom_hosp: 'क्याफे / रेस्टुरेन्ट / रिसोर्ट', dom_micro: 'साना व्यवसाय', dom_retail: 'थोक तथा खुद्रा',
+    dom_ngo: 'गैरसरकारी संस्था', dom_coop: 'सहकारी', dom_auction: 'लिलामी',
+    tab_pos: 'भ्वाइस र बिलिङ', tab_ledger: 'क्यासफ्लो र लेजर', tab_ocr: 'फोटो OCR र स्लिप', tab_sec: 'सुरक्षा र PIN',
     voice_engine_title: 'IACT भ्वाइस इन्जिन',
     tap_speak: 'बोल्नको लागि थिच्नुहोस्',
-    voice_placeholder: 'उदाहरण: टेबल ३ मा ३ सबमरिन, ३ मिल्कसेक, सुपारी र पानी लगियो',
+    voice_placeholder: 'उदाहरण: टेबल ३ मा ३ सबमरिन, ३ मिल्कसेक र पानी लगियो',
     quick_presets: 'द्रुत परीक्षण आदेशहरू:',
-    svc_charge: '१०% सेवा शुल्क',
-    gst_8: '८% GST',
-    process_btn: 'IACT प्रशोधन',
-    ask_cash_btn: 'आजको क्यासफ्लो?',
-    new_page: 'नयाँ पेज',
-    edit_bill: 'एडिट',
-    save_tpl: 'सेभ गर्नुहोस्',
-    save_doc: 'सेभ गर्नुहोस्',
+    svc_charge: '१०% सेवा शुल्क', gst_8: '८% GST',
+    pay_cash: '💵 नगद (1010)', pay_bank: '🏦 बैंक ट्रान्सफर (1020)', pay_credit: '📝 उधारो (1200)',
+    process_btn: 'IACT प्रशोधन', ask_cash_btn: 'आजको क्यासफ्लो?', new_page: 'नयाँ पेज',
+    edit_bill: 'एडिट', save_tpl: 'सेभ गर्नुहोस्', save_doc: 'सेभ गर्नुहोस्',
     saved_tpl_title: 'सेभ गरिएका टेम्प्लेटहरू (पुनः प्रयोग)',
     saved_tpl_hint: 'एकपटक सेभ गरेपछि समय बचत हुन्छ — पछि एडिट गर्न वा नयाँ पेजमा खोल्न मिल्छ:',
-    create_tpl_btn: 'नयाँ टेम्प्लेट',
-    no_saved_tpl: 'अहिलेसम्म कुनै टेम्प्लेट सेभ गरिएको छैन।',
-    saved_docs_title: '⭐ सेभ गरिएका कागजात पेजहरू:',
-    no_saved_docs: 'कुनै सेभ गरिएको कागजात छैन।',
-    use_new_page: '📄 नयाँ पेज',
-    edit_btn: '✏️ एडिट',
-    tpl_name_label: 'टेम्प्लेट / पेजको नाम:',
-    target_label: 'टेबल / ग्राहक:',
-    add_item: 'सामान थप्नुहोस्',
-    cancel_btn: 'रद्द',
-    save_btn: 'सेभ गर्नुहोस्',
-    save_and_open: 'सेभ गरी नयाँ पेज खोल्नुहोस्',
-    editor_bill_hdr: '✏️ लाइभ बिल एडिट गर्नुहोस्',
-    editor_tpl_hdr: '💾 टेम्प्लेट सेभ / एडिट गर्नुहोस्',
+    create_tpl_btn: 'नयाँ टेम्प्लेट', no_saved_tpl: 'कुनै टेम्प्लेट सेभ गरिएको छैन।',
+    saved_docs_title: '⭐ सेभ गरिएका कागजात पेजहरू:', no_saved_docs: 'कुनै सेभ गरिएको कागजात छैन।',
+    use_new_page: '📄 नयाँ पेज', edit_btn: '✏️ एडिट',
+    tpl_name_label: 'टेम्प्लेट / पेजको नाम:', target_label: 'टेबल / ग्राहक:',
+    add_item: 'सामान थप्नुहोस्', cancel_btn: 'रद्द', save_btn: 'सेभ गर्नुहोस्', save_and_open: 'सेभ गरी नयाँ पेज खोल्नुहोस्',
+    editor_bill_hdr: '✏️ लाइभ बिल एडिट गर्नुहोस्', editor_tpl_hdr: '💾 टेम्प्लेट सेभ / एडिट गर्नुहोस्',
     bill_preview_title: 'लाइभ बिल र रसिद',
     col_item: 'सामान', col_qty: 'मात्रा', col_price: 'मूल्य', col_total: 'जम्मा',
     subtotal: 'उप-जम्मा', tax_label: 'कर', grand_total: 'कुल बिल',
     commit_ledger: 'लेजरमा पोस्ट गर्नुहोस्', share_viber: 'भाइबर / ह्वाट्सएप', print_btn: 'प्रिन्ट',
-    kpi_revenue: 'कुल आम्दानी', kpi_cash: 'नगद (1010)', kpi_bank: 'बैंक ट्रान्सफर (1020)',
-    kpi_expense: 'खर्च (5000)', kpi_net: 'खुद क्यासफ्लो',
-    journal_title: 'डबल-इन्ट्री लेजर', col_desc: 'विवरण',
+    rbac_lock_msg: '🔒 अनुमति छैन: वेटर भूमिकाले क्यासफ्लो वा लेजर हेर्न मिल्दैन।',
+    kpi_revenue: 'कुल आम्दानी', kpi_cash: 'नगद (1010)', kpi_bank: 'बैंक ट्रान्सफर (1020)', kpi_expense: 'खर्च (5000)', kpi_net: 'खुद क्यासफ्लो',
+    journal_title: 'डबल-इन्ट्री लेजर (मेट्न नमिल्ने)', col_ref: 'रेफ', col_desc: 'विवरण', col_dr: 'डेबिट', col_cr: 'क्रेडिट', col_action: 'कार्य',
+    no_entries: 'कुनै प्रविष्टि छैन', reverse_btn: '↩️ रिभर्स', reversed_badge: 'रिभर्स गरियो',
     export_audit: 'अडिट बन्डल (JSON)',
-    blind_close_title: 'ब्लाइन्ड शिफ्ट क्लोज र जकात',
+    blind_close_title: 'शिफ्ट क्लोज र जकात / MIRA',
     blind_close_hint: 'काउन्टरमा गनेको नगद रकम लेख्नुहोस्:',
+    counted_cash_ph: 'गनेको नगद (MVR)', z_report_btn: 'Z-रिपोर्ट',
+    mira_tax_lbl: 'MIRA कर तिर्नुपर्ने (2100)', svc_pool_lbl: '१०% सेवा शुल्क पुल (2150)', zakat_est_lbl: 'अनुमानित जकात (२.५%)',
+    slip_guard_title: 'BML / MIB डुप्लिकेट स्लिप गार्ड', slip_guard_badge: 'रेफ जाँच',
     slip_hint: 'डुप्लिकेट बैंक स्लिप जाँच गर्नुहोस्:',
+    verify_slip_btn: 'स्लिप जाँच गर्नुहोस्', demo_scan_btn: 'डेमो स्क्यान (२ पटक)',
+    verified_slips_lbl: 'प्रमाणित स्लिप सूची:', none_yet: 'अहिलेसम्म केही छैन',
+    photo_studio_title: 'फोटो सफा र कागजात स्टुडियो', photo_studio_badge: 'EXIF हटाउने + ≤150KB',
     photo_hint: 'फोटो सफा गरी औपचारिक कागजात बनाउनुहोस्:',
-    ocr_placeholder: 'हस्तलिखित सूची (प्रत्येक लाइनमा सामान - मात्रा - मूल्य):',
-    ocr_default: 'मैदा बोरा - 2 - 420\nतेल केस - 1 - 650\nडुङ्गा ढुवानी (Landed Cost) - 1 - 180',
-    gen_doc_btn: 'कागजात तयार पार्नुहोस्',
-    msg_no_mic: 'ℹ️ यो ब्राउजरमा लाइभ माइक चल्दैन — तलको प्रিসেट वा टेक्स्ट बक्स प्रयोग गर्नुहोस्।',
-    msg_need_draft: '⚠️ लेजरमा पोस्ट गर्नुअघि पहिले IACT प्रशोधन गरी बिल तयार पार्नुहोस्।',
-    msg_rbac_cash: '🔒 RBAC: यो भूमिकामा दैनिक क्यासफ्लो हेर्ने अनुमति छैन।',
+    doc_title_ph: 'कागजातको शीर्षक', ocr_placeholder: 'हस्तलिखित सूची (सामान - मात्रा - मूल्य):',
+    ocr_default: 'मैदा बोरा - 2 - 420\nतेल केस - 1 - 650\nडुङ्गा ढुवानी - 1 - 180',
+    gen_doc_btn: 'कागजात तयार पार्नुहोस्', pdf_print_btn: 'PDF / प्रिन्ट',
+    pin_card_title: '४-अङ्क स्टाफ PIN (RBAC + अटो भाषा)', pin_verified_badge: '2FA प्रमाणित',
+    switch_staff_btn: 'स्टाफ परिवर्तन',
+    role_owner: 'मालिक (DV)', role_waiter: 'वेटर (BN)', role_treasurer: 'कोषाध्यक्ष (AR)', role_manager: 'प्रबन्धक (EN)', role_staff: 'रिसोर्ट स्टाफ (NE)',
+    period_lock_on: '🔒 पिरियड लक: चालु', period_lock_off: '🔒 पिरियड लक: बन्द',
+    kill_switch_on: '🚨 किल-स्विच: चालु', kill_switch_off: '🚨 किल-स्विच: बन्द',
+    reset_demo_btn: 'डेमो रिसेट गर्नुहोस्',
+    audit_trail_title: 'अडिट ट्रेल (परिवर्तन नहुने)', audit_badge: 'मेट्न मिल्दैन',
+    col_time: 'समय', col_actor: 'कर्मचारी', col_detail: 'विवरण',
+    conf_title: 'IACT ९५% प्रमाणीकरण गेट', conf_ok_btn: 'निश्चित — पोस्ट गर्नुहोस्',
+    alert_need_item: 'कृपया कम्तिमा एउटा सामान लेख्नुहोस्।',
+    alert_invalid_pin: 'सही ४-अङ्कको PIN हाल्नुहोस् (1111 - 5555)।',
+    msg_no_mic: 'ℹ️ यो ब्राउजरमा लाइभ माइक चल्दैन।',
+    msg_need_draft: '⚠️ लेजरमा पोस्ट गर्नुअघि बिल तयार पार्नुहोस्।',
+    msg_rbac_cash: '🔒 RBAC: यो भूमिकामा क्यासफ्लो हेर्ने अनुमति छैन।',
     msg_new_page: '📄 नयाँ खाली पेज खुल्यो!',
     msg_tpl_saved: (name) => `💾 "${name}" सेभ भयो!`,
     msg_tpl_opened: (name, inv) => `📄 "${name}" नयाँ पेज (${inv}) मा खुल्यो।`,
-    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — कुल ${total}। सेभ गर्न "लेजरमा पोस्ट गर्नुहोस्" थिच्नुहोस्।`,
-    msg_posted: (inv, total) => `✅ ${inv} (${total}) डबल-इन्ट्री लेजरमा पोस्ट भयो!`,
+    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — कुल ${total}।`,
+    msg_posted: (inv, total) => `✅ ${inv} (${total}) लेजरमा पोस्ट भयो!`,
     msg_daily_cash: (m) => `📊 आजको क्यासफ्लो — आम्दानी: ${fmtCents(m.rev)} | नगद: ${fmtCents(m.cash)} | बैंक: ${fmtCents(m.bank)} | खर्च: ${fmtCents(m.exp)} | खुद: ${fmtCents(m.net)}`
   }
 };
@@ -1341,17 +1333,12 @@ let state = loadState();
 let currentDraft = null;
 let recognition = null;
 let deferredInstallPrompt = null;
-let editorMode = 'draft'; // 'draft' | 'new_template' | 'edit_template'
+let editorMode = 'draft';
 let editingTemplateId = null;
 let editingDocId = null;
 
 function escapeHtml(str) {
-  return String(str || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
+  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
 }
 
 function checkInstalledMode() {
@@ -1360,16 +1347,8 @@ function checkInstalledMode() {
   if (btn && isStandalone) btn.style.display = 'none';
 }
 
-window.addEventListener('beforeinstallprompt', (e) => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-});
-
-window.addEventListener('appinstalled', () => {
-  deferredInstallPrompt = null;
-  const btn = document.getElementById('installAppBtn');
-  if (btn) btn.style.display = 'none';
-});
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; const btn = document.getElementById('installAppBtn'); if (btn) btn.style.display = 'none'; });
 
 async function triggerInstallApp() {
   if (deferredInstallPrompt) {
@@ -1385,26 +1364,13 @@ async function triggerInstallApp() {
   document.getElementById('installGuideModal').classList.add('open');
 }
 
-function closeInstallGuide() {
-  document.getElementById('installGuideModal').classList.remove('open');
-}
+function closeInstallGuide() { document.getElementById('installGuideModal').classList.remove('open'); }
 
 function defaultState() {
   return {
-    lang: 'dv',
-    domain: 'hospitality_resort',
-    whisper: false,
-    periodLocked: false,
-    killSwitch: false,
-    activePin: '1111',
-    invoiceCounter: 1,
-    journals: [],
-    slips: [],
-    savedTemplates: [],
-    savedDocs: [],
-    auditLogs: [
-      { time: new Date().toLocaleTimeString(), actor: 'SYSTEM', action: 'BOOT', detail: 'IACT Universal Core initialized (Zero-Error Ledger)' }
-    ]
+    lang: 'dv', domain: 'hospitality_resort', whisper: false, periodLocked: false, killSwitch: false,
+    activePin: '1111', invoiceCounter: 1, journals: [], slips: [], savedTemplates: [], savedDocs: [],
+    auditLogs: [{ time: new Date().toLocaleTimeString(), actor: 'SYSTEM', action: 'BOOT', detail: 'IACT Core Ready' }]
   };
 }
 
@@ -1413,19 +1379,14 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     const parsed = raw ? JSON.parse(raw) : {};
     return {
-      ...defaultState(),
-      ...parsed,
+      ...defaultState(), ...parsed,
       savedTemplates: Array.isArray(parsed.savedTemplates) ? parsed.savedTemplates : [],
       savedDocs: Array.isArray(parsed.savedDocs) ? parsed.savedDocs : []
     };
-  } catch {
-    return defaultState();
-  }
+  } catch { return defaultState(); }
 }
 
-function saveState() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-}
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
 
 function normalizeDigits(str) {
   return String(str || '')
@@ -1439,12 +1400,7 @@ const fmtCents = (c) => (c / 100).toFixed(2) + ' MVR';
 
 function addAudit(action, detail) {
   const staff = STAFF_PINS[state.activePin];
-  state.auditLogs.unshift({
-    time: new Date().toLocaleTimeString(),
-    actor: `${staff.name} (${staff.role})`,
-    action,
-    detail
-  });
+  state.auditLogs.unshift({ time: new Date().toLocaleTimeString(), actor: `${staff.name} (${staff.role})`, action, detail });
   saveState();
   renderAudit();
 }
@@ -1452,15 +1408,25 @@ function addAudit(action, detail) {
 function isAnyPresetText(val) {
   const trimmed = (val || '').trim();
   if (!trimmed) return false;
-  return Object.values(DOMAIN_PRESETS).some(domMap =>
-    Object.values(domMap).some(list => list.some(p => p.text === trimmed))
-  );
+  return Object.values(DOMAIN_PRESETS).some(domMap => Object.values(domMap).some(list => list.some(p => p.text === trimmed)));
 }
 
 function isAnyDefaultOcr(val) {
   const trimmed = (val || '').trim();
   if (!trimmed) return true;
   return Object.values(I18N).some(d => d.ocr_default.trim() === trimmed);
+}
+
+function updateSecurityToggleButtons() {
+  const d = I18N[state.lang];
+  const pBtn = document.getElementById('periodLockBtn');
+  pBtn.textContent = state.periodLocked ? d.period_lock_on : d.period_lock_off;
+  pBtn.classList.toggle('active', state.periodLocked);
+
+  const kBtn = document.getElementById('killSwitchBtn');
+  kBtn.textContent = state.killSwitch ? d.kill_switch_on : d.kill_switch_off;
+  kBtn.classList.toggle('danger-active', state.killSwitch);
+  document.getElementById('killSwitchBanner').classList.toggle('show', state.killSwitch);
 }
 
 function applyLang(lang) {
@@ -1477,6 +1443,13 @@ function applyLang(lang) {
     if (dict[key] && typeof dict[key] === 'string') el.textContent = dict[key];
   });
 
+  // Dynamic placeholders & select options
+  document.getElementById('optPayCash').textContent = dict.pay_cash;
+  document.getElementById('optPayBank').textContent = dict.pay_bank;
+  document.getElementById('optPayCredit').textContent = dict.pay_credit;
+  document.getElementById('blindCashInput').placeholder = dict.counted_cash_ph;
+  document.getElementById('docTitleInput').placeholder = dict.doc_title_ph;
+
   const voiceBox = document.getElementById('voiceText');
   voiceBox.placeholder = dict.voice_placeholder;
   if (isAnyPresetText(voiceBox.value)) voiceBox.value = '';
@@ -1485,9 +1458,12 @@ function applyLang(lang) {
   ocrBox.placeholder = dict.ocr_placeholder;
   if (isAnyDefaultOcr(ocrBox.value)) ocrBox.value = dict.ocr_default;
 
+  updateSecurityToggleButtons();
   renderPresets();
   renderSavedTemplates();
   renderSavedDocs();
+  renderSlips();
+  renderLedger();
   saveState();
 }
 
@@ -1495,9 +1471,7 @@ document.getElementById('langSelect').addEventListener('change', (e) => applyLan
 
 function setDomain(domain) {
   state.domain = domain;
-  document.querySelectorAll('.domain-chip').forEach(c => {
-    c.classList.toggle('active', c.dataset.domain === domain);
-  });
+  document.querySelectorAll('.domain-chip').forEach(c => c.classList.toggle('active', c.dataset.domain === domain));
   document.getElementById('domainModeBadge').textContent = domain.replace('_', ' ').toUpperCase();
   document.getElementById('chkServiceCharge').checked = (domain === 'hospitality_resort');
   renderPresets();
@@ -1513,10 +1487,7 @@ function renderPresets() {
     const b = document.createElement('button');
     b.className = 'preset-btn';
     b.textContent = p.label;
-    b.onclick = () => {
-      document.getElementById('voiceText').value = p.text;
-      processIACTCommand();
-    };
+    b.onclick = () => { document.getElementById('voiceText').value = p.text; processIACTCommand(); };
     container.appendChild(b);
   });
 }
@@ -1545,30 +1516,17 @@ function updateKpiMasking() {
 function toggleVoiceCapture() {
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
   const btn = document.getElementById('micBtn');
-  if (!SpeechRec) {
-    showReply(I18N[state.lang].msg_no_mic);
-    return;
-  }
-  if (recognition) {
-    recognition.stop();
-    recognition = null;
-    btn.classList.remove('listening');
-    return;
-  }
+  if (!SpeechRec) { showReply(I18N[state.lang].msg_no_mic); return; }
+  if (recognition) { recognition.stop(); recognition = null; btn.classList.remove('listening'); return; }
   recognition = new SpeechRec();
   recognition.lang = I18N[state.lang].speechLang || 'en-US';
   recognition.interimResults = false;
   btn.classList.add('listening');
   recognition.onresult = (e) => {
     document.getElementById('voiceText').value = e.results[0][0].transcript;
-    btn.classList.remove('listening');
-    recognition = null;
-    processIACTCommand();
+    btn.classList.remove('listening'); recognition = null; processIACTCommand();
   };
-  recognition.onerror = () => {
-    btn.classList.remove('listening');
-    recognition = null;
-  };
+  recognition.onerror = () => { btn.classList.remove('listening'); recognition = null; };
   recognition.start();
 }
 
@@ -1586,7 +1544,6 @@ function showReply(msg) {
   }
 }
 
-// Start a completely fresh blank page without touching saved templates
 function startNewBlankPage() {
   currentDraft = null;
   document.getElementById('voiceText').value = '';
@@ -1612,39 +1569,26 @@ function recalcDraftObject(draft) {
   return draft;
 }
 
-function recalcCurrentDraft() {
-  if (!currentDraft) return;
-  recalcDraftObject(currentDraft);
-  renderDraftBill();
-}
+function recalcCurrentDraft() { if (!currentDraft) return; recalcDraftObject(currentDraft); renderDraftBill(); }
 
 function processIACTCommand() {
-  if (state.killSwitch) {
-    showReply('⛔ Kill-Switch Active: Transactions paused.');
-    return;
-  }
+  if (state.killSwitch) { showReply(I18N[state.lang].kill_banner); return; }
   const rawText = (document.getElementById('voiceText').value || '').trim();
   if (!rawText) return;
-
   const text = normalizeDigits(rawText);
 
   if (/ޑެއިލީ|ކިހާވަރެއް|cashflow|daily cash|التدفق|اليومي|ক্যাশফ্লো|আজকের|क्यासफ्लो|आजको/i.test(text)) {
-    askDailyCash();
-    return;
+    askDailyCash(); return;
   }
 
-  let items = [];
-  let target = 'Walk-in / General';
-  let type = 'sale';
-  let confidence = 0.98;
+  let items = [], target = 'Walk-in / General', type = 'sale', confidence = 0.98;
   let payMethod = document.getElementById('paymentMethodSelect').value;
 
   if (/ޚަރަދު|ގަތިން|expense|bought|مصروف|شراء|খরচ|কেনা|खर्च|किनियो/i.test(text)) {
     type = 'expense';
     const numMatch = text.match(/(\d+(\.\d+)?)/);
-    const amt = numMatch ? Number(numMatch[1]) : 500;
     target = 'Expense Entry';
-    items = [{ name: rawText.slice(0, 42), qty: 1, priceCents: toCents(amt) }];
+    items = [{ name: rawText.slice(0, 42), qty: 1, priceCents: toCents(numMatch ? numMatch[1] : 500) }];
   }
   else if (state.domain === 'auction' || /ލޮޓް|lot\s*\d|مزاد|لوت|নিলাম|লট|लिलामी|लट/i.test(text)) {
     type = 'auction';
@@ -1653,41 +1597,40 @@ function processIACTCommand() {
     target = 'Auction Lot #4 • Bidder #12';
     const comm = Math.round(toCents(hammer) * 0.10);
     items = [
-      { name: 'Hammer Price (Seller Payout 90%)', qty: 1, priceCents: toCents(hammer) - comm },
-      { name: 'Auctioneer Commission (10%)', qty: 1, priceCents: comm }
+      { name: 'Hammer Price (90%)', qty: 1, priceCents: toCents(hammer) - comm },
+      { name: 'Commission (10%)', qty: 1, priceCents: comm }
     ];
   }
   else if (state.domain === 'ngo_charity' || /ޞަދަޤާތް|ފަންޑ|donation|fund|تبرع|صندوق|দান|ফান্ড|दान|कोष/i.test(text)) {
     type = 'donation';
     const numMatch = text.match(/(\d{2,})/);
-    const amt = numMatch ? Number(numMatch[1]) : 2500;
-    target = 'Restricted Fund: Ramadan Aid';
-    items = [{ name: 'Donor Contribution (Public QR Verified)', qty: 1, priceCents: toCents(amt) }];
+    target = 'Ramadan Aid Fund';
+    items = [{ name: 'Donor Contribution', qty: 1, priceCents: toCents(numMatch ? numMatch[1] : 2500) }];
   }
   else if (state.domain === 'cooperative' || /share|ޙިއްޞާ|أسهم|শেয়ার|शेयर/i.test(text)) {
     type = 'coop';
     target = 'Cooperative Share Capital';
-    items = [{ name: 'Member Shares (10 Units)', qty: 10, priceCents: toCents(500) }];
+    items = [{ name: 'Member Shares (10)', qty: 10, priceCents: toCents(500) }];
   }
   else if (/ސަބްމެރިން|މިލްކްޝޭކް|ޓޭބަލ|submarine|milkshake|table\s*3|صبمارين|ميلك شيك|طاولة|সাবমেরিন|মিল্কশেক|টেবিল|सबमरिन|मिल्कसेक|टेबल/i.test(text)) {
     target = 'Table 3';
     items = [
       { name: 'Submarine', qty: 3, priceCents: toCents(65) },
       { name: 'Milkshake', qty: 3, priceCents: toCents(55) },
-      { name: 'Dhufaa / Betel Platter', qty: 1, priceCents: toCents(15) },
+      { name: 'Dhufaa / Betel', qty: 1, priceCents: toCents(15) },
       { name: 'Water', qty: 1, priceCents: toCents(10) }
     ];
   }
   else if (/villa|lobster|ވިލާ|ލޮބްސްޓަރ|فيلا|لوبستر|ভিলা|লবস্টার|भिला|लब्स्टर/i.test(text)) {
-    target = 'Villa 104 (Room Folio)';
+    target = 'Villa 104';
     items = [
-      { name: 'Maldivian Lobster Dinner', qty: 2, priceCents: toCents(850) },
-      { name: 'Fresh Tropical Juice', qty: 2, priceCents: toCents(110) }
+      { name: 'Lobster Dinner', qty: 2, priceCents: toCents(850) },
+      { name: 'Fresh Juice', qty: 2, priceCents: toCents(110) }
     ];
     confidence = 0.92;
   }
   else if (/ކްރެޑިޓ|credit|آجل|বাকি|उधारो/i.test(text) || (/ކޭސް|water case|كرتون ماء|কেস পানি|केस पानी/i.test(text) && state.domain === 'retail_wholesale')) {
-    target = 'Ahmed Shop (Wholesale)';
+    target = 'Ahmed Shop';
     if (/ކްރެޑިޓ|credit|آجل|বাকি|उधारो/i.test(text)) {
       payMethod = 'credit';
       document.getElementById('paymentMethodSelect').value = 'credit';
@@ -1697,16 +1640,13 @@ function processIACTCommand() {
   else {
     const nums = text.match(/(\d+(\.\d+)?)/g);
     const amt = nums ? Number(nums[nums.length - 1]) : 150;
-    target = state.domain === 'micro_trade' ? 'Home Trade Sale' : 'Counter Sale';
+    target = state.domain === 'micro_trade' ? 'Home Trade' : 'Counter Sale';
     items = [{ name: rawText.slice(0, 38), qty: 1, priceCents: toCents(amt) }];
     if (!nums) confidence = 0.88;
   }
 
   const invNo = `GR-2026-${String(state.invoiceCounter).padStart(4, '0')}`;
-  currentDraft = recalcDraftObject({
-    invNo, target, type, payMethod, items, confidence
-  });
-
+  currentDraft = recalcDraftObject({ invNo, target, type, payMethod, items, confidence });
   renderDraftBill();
   showReply(I18N[state.lang].msg_processed(Math.round(confidence * 100), target, fmtCents(currentDraft.totalCents)));
 }
@@ -1716,7 +1656,6 @@ function renderDraftBill() {
   document.getElementById('invoiceSeqBadge').textContent = currentDraft.invNo;
   document.getElementById('billTargetLabel').textContent = currentDraft.target;
   document.getElementById('billMetaLabel').textContent = `GetRight IACT • ${state.domain} • ${currentDraft.payMethod.toUpperCase()}`;
-
   document.getElementById('billItemsBody').innerHTML = currentDraft.items.map(it => `
     <tr>
       <td>${escapeHtml(it.name)}</td>
@@ -1725,18 +1664,13 @@ function renderDraftBill() {
       <td class="num">${fmtCents(Math.round(it.qty * it.priceCents))}</td>
     </tr>
   `).join('');
-
   document.getElementById('billSubtotal').textContent = fmtCents(currentDraft.subtotalCents);
   document.getElementById('billSvc').textContent = fmtCents(currentDraft.svcCents);
   document.getElementById('billTax').textContent = fmtCents(currentDraft.taxCents);
   document.getElementById('billTotal').textContent = fmtCents(currentDraft.totalCents);
-
   drawPseudoQR(currentDraft.invNo + '|' + currentDraft.totalCents);
 }
 
-// ============================================================
-// Reusable Saved Templates & Live Bill Editor
-// ============================================================
 function openEditor(mode, templateId = null) {
   editorMode = mode;
   editingTemplateId = templateId;
@@ -1749,15 +1683,12 @@ function openEditor(mode, templateId = null) {
   container.innerHTML = '';
 
   let items = [];
-
   if (mode === 'draft') {
     document.getElementById('editorModalTitle').textContent = dict.editor_bill_hdr;
     titleGroup.style.display = 'none';
     saveOpenBtn.style.display = 'none';
-    targetInput.value = currentDraft ? currentDraft.target : 'Counter Sale';
-    items = currentDraft && currentDraft.items.length
-      ? currentDraft.items
-      : [{ name: '', qty: 1, priceCents: 0 }];
+    targetInput.value = currentDraft ? currentDraft.target : '';
+    items = currentDraft && currentDraft.items.length ? currentDraft.items : [{ name: '', qty: 1, priceCents: 0 }];
   } else if (mode === 'edit_template') {
     const tpl = state.savedTemplates.find(t => t.id === templateId);
     if (!tpl) return;
@@ -1768,37 +1699,33 @@ function openEditor(mode, templateId = null) {
     targetInput.value = tpl.target;
     items = tpl.items.length ? tpl.items : [{ name: '', qty: 1, priceCents: 0 }];
   } else {
-    // new_template
     document.getElementById('editorModalTitle').textContent = dict.editor_tpl_hdr;
     titleGroup.style.display = 'block';
     saveOpenBtn.style.display = 'inline-flex';
     titleInput.value = currentDraft ? currentDraft.target : '';
-    targetInput.value = currentDraft ? currentDraft.target : 'Regular Order';
-    items = currentDraft && currentDraft.items.length
-      ? currentDraft.items
-      : [{ name: '', qty: 1, priceCents: 0 }];
+    targetInput.value = currentDraft ? currentDraft.target : '';
+    items = currentDraft && currentDraft.items.length ? currentDraft.items : [{ name: '', qty: 1, priceCents: 0 }];
   }
 
-  items.forEach(it => addEditorItemRow(it.name, it.qty, (it.priceCents / 100).toFixed(2)));
+  items.forEach(it => addEditorItemRow(it.name, it.qty, it.priceCents ? (it.priceCents / 100).toFixed(2) : ''));
   document.getElementById('editorModal').classList.add('open');
 }
 
 function addEditorItemRow(name = '', qty = 1, price = '') {
+  const dict = I18N[state.lang];
   const container = document.getElementById('editorItemsContainer');
   const row = document.createElement('div');
   row.className = 'edit-row';
   row.innerHTML = `
-    <input type="text" class="ed-name" placeholder="Item" value="${escapeHtml(name)}" />
-    <input type="number" class="ed-qty num" step="1" min="1" placeholder="Qty" value="${qty}" />
-    <input type="number" class="ed-price num" step="0.01" min="0" placeholder="MVR" value="${price}" />
+    <input type="text" class="ed-name" placeholder="${escapeHtml(dict.col_item)}" value="${escapeHtml(name)}" />
+    <input type="number" class="ed-qty num" step="1" min="1" placeholder="${escapeHtml(dict.col_qty)}" value="${qty}" />
+    <input type="number" class="ed-price num" step="0.01" min="0" placeholder="${escapeHtml(dict.col_price)}" value="${price}" />
     <button type="button" class="btn btn-danger btn-sm" style="padding:6px 0;" onclick="this.parentElement.remove()">✕</button>
   `;
   container.appendChild(row);
 }
 
-function closeEditor() {
-  document.getElementById('editorModal').classList.remove('open');
-}
+function closeEditor() { document.getElementById('editorModal').classList.remove('open'); }
 
 function saveEditorChanges(alsoOpenAsNewPage = false) {
   const rows = Array.from(document.querySelectorAll('#editorItemsContainer .edit-row'));
@@ -1810,10 +1737,7 @@ function saveEditorChanges(alsoOpenAsNewPage = false) {
     if (name) items.push({ name, qty, priceCents });
   });
 
-  if (!items.length) {
-    alert('Please enter at least one item.');
-    return;
-  }
+  if (!items.length) { alert(I18N[state.lang].alert_need_item); return; }
 
   const target = document.getElementById('editorTargetInput').value.trim() || 'Counter Sale';
   const title = document.getElementById('editorTitleInput').value.trim() || target;
@@ -1821,64 +1745,47 @@ function saveEditorChanges(alsoOpenAsNewPage = false) {
   if (editorMode === 'draft') {
     const invNo = currentDraft ? currentDraft.invNo : `GR-2026-${String(state.invoiceCounter).padStart(4, '0')}`;
     currentDraft = recalcDraftObject({
-      invNo,
-      target,
-      type: currentDraft ? currentDraft.type : 'sale',
-      payMethod: document.getElementById('paymentMethodSelect').value,
-      items,
-      confidence: 1.0
+      invNo, target, type: currentDraft ? currentDraft.type : 'sale',
+      payMethod: document.getElementById('paymentMethodSelect').value, items, confidence: 1.0
     });
     renderDraftBill();
-    addAudit('EDIT_BILL', `Updated ${invNo} (${fmtCents(currentDraft.totalCents)})`);
+    addAudit('EDIT_BILL', `${invNo} (${fmtCents(currentDraft.totalCents)})`);
     closeEditor();
     return;
   }
 
   const tplData = {
     id: editingTemplateId || ('tpl_' + Date.now()),
-    title,
-    target,
-    domain: state.domain,
+    title, target, domain: state.domain,
     type: currentDraft ? currentDraft.type : 'sale',
     payMethod: document.getElementById('paymentMethodSelect').value,
-    items,
-    updatedAt: new Date().toLocaleDateString()
+    items, updatedAt: new Date().toLocaleDateString()
   };
 
   if (editorMode === 'edit_template') {
     const idx = state.savedTemplates.findIndex(t => t.id === editingTemplateId);
     if (idx !== -1) state.savedTemplates[idx] = tplData;
-    addAudit('EDIT_TEMPLATE', `Edited template "${title}"`);
+    addAudit('EDIT_TEMPLATE', title);
   } else {
     state.savedTemplates.unshift(tplData);
-    addAudit('SAVE_TEMPLATE', `Saved reusable template "${title}"`);
+    addAudit('SAVE_TEMPLATE', title);
   }
 
   saveState();
   renderSavedTemplates();
   closeEditor();
-
-  if (alsoOpenAsNewPage) {
-    openTemplateAsNewPage(tplData.id);
-  } else {
-    showReply(I18N[state.lang].msg_tpl_saved(title));
-  }
+  if (alsoOpenAsNewPage) openTemplateAsNewPage(tplData.id);
+  else showReply(I18N[state.lang].msg_tpl_saved(title));
 }
 
 function openTemplateAsNewPage(id) {
   const tpl = state.savedTemplates.find(t => t.id === id);
   if (!tpl) return;
   const invNo = `GR-2026-${String(state.invoiceCounter).padStart(4, '0')}`;
-  // Clone items so editing the new page never mutates the saved template
-  const clonedItems = tpl.items.map(it => ({ ...it }));
   document.getElementById('paymentMethodSelect').value = tpl.payMethod || 'cash';
   currentDraft = recalcDraftObject({
-    invNo,
-    target: tpl.target,
-    type: tpl.type || 'sale',
-    payMethod: tpl.payMethod || 'cash',
-    items: clonedItems,
-    confidence: 1.0
+    invNo, target: tpl.target, type: tpl.type || 'sale', payMethod: tpl.payMethod || 'cash',
+    items: tpl.items.map(it => ({ ...it })), confidence: 1.0
   });
   renderDraftBill();
   showReply(I18N[state.lang].msg_tpl_opened(tpl.title, invNo));
@@ -1887,25 +1794,20 @@ function openTemplateAsNewPage(id) {
 
 function deleteSavedTemplate(id) {
   state.savedTemplates = state.savedTemplates.filter(t => t.id !== id);
-  saveState();
-  renderSavedTemplates();
-  addAudit('DELETE_TEMPLATE', `Deleted template ${id}`);
+  saveState(); renderSavedTemplates(); addAudit('DELETE_TEMPLATE', id);
 }
 
 function renderSavedTemplates() {
   const list = document.getElementById('savedTemplatesList');
   const dict = I18N[state.lang];
-  if (!state.savedTemplates.length) {
-    list.innerHTML = `<div class="small">${dict.no_saved_tpl}</div>`;
-    return;
-  }
+  if (!state.savedTemplates.length) { list.innerHTML = `<div class="small">${dict.no_saved_tpl}</div>`; return; }
   list.innerHTML = state.savedTemplates.map(t => {
     const sum = t.items.reduce((s, it) => s + Math.round(it.qty * it.priceCents), 0);
     return `
       <div class="saved-item">
         <div class="saved-item-info">
           <div class="saved-item-title">${escapeHtml(t.title)}</div>
-          <div class="saved-item-meta">${escapeHtml(t.target)} • ${t.items.length} items • <span class="num">${fmtCents(sum)}</span></div>
+          <div class="saved-item-meta">${escapeHtml(t.target)} • ${t.items.length} • <span class="num">${fmtCents(sum)}</span></div>
         </div>
         <div class="saved-item-actions">
           <button class="btn btn-primary btn-sm" onclick="openTemplateAsNewPage('${t.id}')">${dict.use_new_page}</button>
@@ -1917,27 +1819,18 @@ function renderSavedTemplates() {
   }).join('');
 }
 
-// ============================================================
-// Saved Document Pages (Tab 3: Document Studio)
-// ============================================================
 function saveCurrentDoc() {
   const content = document.getElementById('ocrRawList').value.trim();
   if (!content) return;
-  const titleInput = document.getElementById('docTitleInput');
-  const title = titleInput.value.trim() || `Doc Page #${state.savedDocs.length + 1}`;
+  const title = document.getElementById('docTitleInput').value.trim() || `Doc #${state.savedDocs.length + 1}`;
   if (editingDocId) {
     const idx = state.savedDocs.findIndex(d => d.id === editingDocId);
-    if (idx !== -1) {
-      state.savedDocs[idx] = { ...state.savedDocs[idx], title, content, updatedAt: new Date().toLocaleDateString() };
-    }
+    if (idx !== -1) state.savedDocs[idx] = { ...state.savedDocs[idx], title, content, updatedAt: new Date().toLocaleDateString() };
     editingDocId = null;
   } else {
     state.savedDocs.unshift({ id: 'doc_' + Date.now(), title, content, updatedAt: new Date().toLocaleDateString() });
   }
-  saveState();
-  renderSavedDocs();
-  generateFormalDoc();
-  addAudit('SAVE_DOC', `Saved document page "${title}"`);
+  saveState(); renderSavedDocs(); generateFormalDoc(); addAudit('SAVE_DOC', title);
 }
 
 function newBlankDocPage() {
@@ -1959,18 +1852,14 @@ function openSavedDoc(id, asNewPage) {
 function deleteSavedDoc(id) {
   state.savedDocs = state.savedDocs.filter(d => d.id !== id);
   if (editingDocId === id) editingDocId = null;
-  saveState();
-  renderSavedDocs();
+  saveState(); renderSavedDocs();
 }
 
 function renderSavedDocs() {
   const list = document.getElementById('savedDocsList');
   if (!list) return;
   const dict = I18N[state.lang];
-  if (!state.savedDocs.length) {
-    list.innerHTML = `<div class="small">${dict.no_saved_docs}</div>`;
-    return;
-  }
+  if (!state.savedDocs.length) { list.innerHTML = `<div class="small">${dict.no_saved_docs}</div>`; return; }
   list.innerHTML = state.savedDocs.map(d => `
     <div class="saved-item">
       <div class="saved-item-info">
@@ -1989,43 +1878,34 @@ function renderSavedDocs() {
 function drawPseudoQR(seedStr) {
   const c = document.getElementById('qrCanvas');
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#FFFFFF';
-  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height);
   ctx.fillStyle = '#0B3D2E';
   let h = 2166136261;
-  for (let i = 0; i < seedStr.length; i++) {
-    h ^= seedStr.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
+  for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
   const size = 11, cell = 5, offset = 6;
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       const isCorner = (x < 3 && y < 3) || (x > size - 4 && y < 3) || (x < 3 && y > size - 4);
-      const bit = ((h >>> ((x * 7 + y * 13) % 24)) & 1) === 1;
-      if (isCorner || bit) ctx.fillRect(offset + x * cell, offset + y * cell, cell - 1, cell - 1);
+      if (isCorner || (((h >>> ((x * 7 + y * 13) % 24)) & 1) === 1)) ctx.fillRect(offset + x * cell, offset + y * cell, cell - 1, cell - 1);
     }
   }
 }
 
 function commitCurrentDraft(bypassConfidence = false) {
   if (!currentDraft) { showReply(I18N[state.lang].msg_need_draft); return; }
-  if (state.killSwitch) { showReply('⛔ Kill-Switch Active — Commit Blocked.'); return; }
-  if (state.periodLocked) { showReply('🔒 Accounting Period is Locked — Cannot post new entries.'); return; }
+  if (state.killSwitch) { showReply(I18N[state.lang].kill_banner); return; }
+  if (state.periodLocked) { showReply(I18N[state.lang].period_lock_on); return; }
   if (!bypassConfidence && (currentDraft.confidence < 0.95 || currentDraft.totalCents >= 150000)) {
     document.getElementById('confidenceModalText').textContent =
-      `Invoice ${currentDraft.invNo} (${fmtCents(currentDraft.totalCents)}) requires human confirmation (Confidence: ${Math.round(currentDraft.confidence * 100)}%).`;
+      `${currentDraft.invNo} — ${fmtCents(currentDraft.totalCents)} (${Math.round(currentDraft.confidence * 100)}%)`;
     document.getElementById('confidenceModal').classList.add('open');
     return;
   }
 
   const payAcct = currentDraft.payMethod === 'cash' ? '1010' : currentDraft.payMethod === 'bank_transfer' ? '1020' : '1200';
   let lines = [];
-
   if (currentDraft.type === 'expense') {
-    lines = [
-      { acct: '5000', dr: currentDraft.totalCents, cr: 0 },
-      { acct: payAcct, dr: 0, cr: currentDraft.totalCents }
-    ];
+    lines = [{ acct: '5000', dr: currentDraft.totalCents, cr: 0 }, { acct: payAcct, dr: 0, cr: currentDraft.totalCents }];
   } else {
     lines.push({ acct: payAcct, dr: currentDraft.totalCents, cr: 0 });
     lines.push({ acct: currentDraft.type === 'donation' ? '3100' : '4000', dr: 0, cr: currentDraft.subtotalCents });
@@ -2035,19 +1915,15 @@ function commitCurrentDraft(bypassConfidence = false) {
 
   const totalDr = lines.reduce((s, l) => s + l.dr, 0);
   const totalCr = lines.reduce((s, l) => s + l.cr, 0);
-  if (totalDr !== totalCr) { alert('CRITICAL LEDGER IMBALANCE BLOCKED!'); return; }
+  if (totalDr !== totalCr) { alert('LEDGER IMBALANCE BLOCKED!'); return; }
 
   state.journals.unshift({
-    ref: currentDraft.invNo,
-    date: new Date().toLocaleTimeString(),
-    desc: `${currentDraft.target} (${currentDraft.type})`,
-    totalCents: totalDr,
-    lines,
-    reversed: false
+    ref: currentDraft.invNo, date: new Date().toLocaleTimeString(),
+    desc: `${currentDraft.target} (${currentDraft.type})`, totalCents: totalDr, lines, reversed: false
   });
   state.invoiceCounter += 1;
 
-  addAudit('POST_LEDGER', `${currentDraft.invNo} | ${fmtCents(totalDr)} | DR=CR OK`);
+  addAudit('POST_LEDGER', `${currentDraft.invNo} | ${fmtCents(totalDr)}`);
   showReply(I18N[state.lang].msg_posted(currentDraft.invNo, fmtCents(totalDr)));
   currentDraft = null;
   document.getElementById('invoiceSeqBadge').textContent = `GR-2026-${String(state.invoiceCounter).padStart(4, '0')}`;
@@ -2077,18 +1953,15 @@ function askDailyCash() {
   const staff = STAFF_PINS[state.activePin];
   if (!staff.canViewLedger) { showReply(I18N[state.lang].msg_rbac_cash); return; }
   const msg = I18N[state.lang].msg_daily_cash(computeLedgerMetrics());
-  showReply(state.whisper ? '🔇 [Whisper Mode] ' + msg : msg);
+  showReply(state.whisper ? '🔇 ' + msg : msg);
 }
 
 function renderLedger() {
   const staff = STAFF_PINS[state.activePin];
+  const dict = I18N[state.lang];
   const lockBox = document.getElementById('rbacLedgerLock');
   const content = document.getElementById('ledgerContent');
-  if (!staff.canViewLedger) {
-    lockBox.classList.add('show');
-    content.style.display = 'none';
-    return;
-  }
+  if (!staff.canViewLedger) { lockBox.classList.add('show'); content.style.display = 'none'; return; }
   lockBox.classList.remove('show');
   content.style.display = 'block';
 
@@ -2105,7 +1978,7 @@ function renderLedger() {
 
   const tbody = document.getElementById('journalTableBody');
   if (!state.journals.length) {
-    tbody.innerHTML = '<tr><td colspan="5" class="small" style="text-align:center;">No journal entries yet</td></tr>';
+    tbody.innerHTML = `<tr><td colspan="5" class="small" style="text-align:center;">${dict.no_entries}</td></tr>`;
     return;
   }
   tbody.innerHTML = state.journals.map((j, idx) => `
@@ -2115,8 +1988,8 @@ function renderLedger() {
       <td class="num">${fmtCents(j.totalCents)}</td>
       <td class="num">${fmtCents(j.totalCents)}</td>
       <td>
-        ${j.reversed ? '<span class="badge">Reversed</span>' :
-          `<button class="pill-btn" onclick="reverseJournal(${idx})">↩️ Reverse</button>`}
+        ${j.reversed ? `<span class="badge">${dict.reversed_badge}</span>` :
+          `<button class="pill-btn" onclick="reverseJournal(${idx})">${dict.reverse_btn}</button>`}
       </td>
     </tr>
   `).join('');
@@ -2124,28 +1997,21 @@ function renderLedger() {
 
 function reverseJournal(idx) {
   const staff = STAFF_PINS[state.activePin];
-  if (!staff.canReverse) { alert('RBAC: Your PIN role cannot reverse ledger entries.'); return; }
-  if (state.periodLocked) { alert('Period Locked: Reversals blocked.'); return; }
+  if (!staff.canReverse || state.periodLocked) return;
   const orig = state.journals[idx];
   if (orig.reversed) return;
   orig.reversed = true;
-  const revLines = orig.lines.map(l => ({ acct: l.acct, dr: l.cr, cr: l.dr }));
   const cnRef = `CN-${orig.ref}`;
   state.journals.unshift({
-    ref: cnRef,
-    date: new Date().toLocaleTimeString(),
-    desc: `REVERSAL of ${orig.ref}`,
-    totalCents: orig.totalCents,
-    lines: revLines,
-    reversed: true
+    ref: cnRef, date: new Date().toLocaleTimeString(), desc: `REVERSAL ${orig.ref}`,
+    totalCents: orig.totalCents, lines: orig.lines.map(l => ({ acct: l.acct, dr: l.cr, cr: l.dr })), reversed: true
   });
-  addAudit('REVERSE_ENTRY', `Created Credit Note ${cnRef} for ${orig.ref}`);
-  saveState();
-  renderLedger();
+  addAudit('REVERSE_ENTRY', cnRef);
+  saveState(); renderLedger();
 }
 
 function runBlindShiftClose() {
-  const val = Number(document.getElementById('blindCashInput').value);
+  const val = Number(normalizeDigits(document.getElementById('blindCashInput').value));
   if (isNaN(val)) return;
   const countedCents = toCents(val);
   const expectedCents = computeLedgerMetrics().cash;
@@ -2153,31 +2019,30 @@ function runBlindShiftClose() {
   const box = document.getElementById('blindCloseResult');
   box.className = 'alert show ' + (diff === 0 ? 'success' : 'error');
   box.textContent = diff === 0
-    ? `✅ Z-Report Balanced! Drawer matches Cash Ledger (${fmtCents(expectedCents)}).`
-    : `⚠️ Variance Detected! Counted: ${fmtCents(countedCents)} | Ledger: ${fmtCents(expectedCents)} | Diff: ${fmtCents(diff)}`;
-  addAudit('BLIND_CLOSE', `Counted ${fmtCents(countedCents)} vs Expected ${fmtCents(expectedCents)}`);
+    ? `✅ Balanced: ${fmtCents(expectedCents)}`
+    : `⚠️ Diff: ${fmtCents(diff)} (${fmtCents(countedCents)} / ${fmtCents(expectedCents)})`;
+  addAudit('BLIND_CLOSE', `${fmtCents(countedCents)} vs ${fmtCents(expectedCents)}`);
 }
 
 function verifyBankSlip() {
   const ref = (document.getElementById('slipRefInput').value || '').trim().toUpperCase();
-  const amt = Number(document.getElementById('slipAmtInput').value || 0);
+  const amt = Number(normalizeDigits(document.getElementById('slipAmtInput').value || 0));
   const box = document.getElementById('slipAlertBox');
   if (!ref) return;
 
   const existing = state.slips.find(s => s.ref === ref);
   if (existing) {
     box.className = 'alert show error';
-    box.textContent = `🚨 DUPLICATE SLIP BLOCKED! Reference ${ref} was ALREADY used at ${existing.time} (${fmtCents(existing.amtCents)}). Possible scam!`;
-    addAudit('FRAUD_ALERT', `Blocked duplicate bank slip ${ref}`);
+    box.textContent = `🚨 DUPLICATE: ${ref} (${existing.time} — ${fmtCents(existing.amtCents)})`;
+    addAudit('FRAUD_ALERT', ref);
     return;
   }
 
   state.slips.unshift({ ref, amtCents: toCents(amt), time: new Date().toLocaleTimeString() });
   box.className = 'alert show success';
-  box.textContent = `✅ Slip Verified & Locked: ${ref} (${fmtCents(toCents(amt))}). Added to UNIQUE registry.`;
-  addAudit('VERIFY_SLIP', `${ref} (${fmtCents(toCents(amt))})`);
-  saveState();
-  renderSlips();
+  box.textContent = `✅ OK: ${ref} (${fmtCents(toCents(amt))})`;
+  addAudit('VERIFY_SLIP', ref);
+  saveState(); renderSlips();
 }
 
 function demoDuplicateSlip() {
@@ -2189,15 +2054,14 @@ function demoDuplicateSlip() {
 function renderSlips() {
   document.getElementById('slipRegistryList').textContent = state.slips.length
     ? state.slips.map(s => `${s.ref} (${fmtCents(s.amtCents)})`).join(' • ')
-    : 'None yet';
+    : I18N[state.lang].none_yet;
 }
 
 function sanitizeUploadedPhoto(event) {
   const file = event.target.files[0];
   if (!file) return;
   const origKB = (file.size / 1024).toFixed(1);
-  const img = new Image();
-  const reader = new FileReader();
+  const img = new Image(), reader = new FileReader();
   reader.onload = (e) => {
     img.onload = () => {
       const canvas = document.createElement('canvas');
@@ -2209,12 +2073,11 @@ function sanitizeUploadedPhoto(event) {
       }
       canvas.width = w; canvas.height = h;
       canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      const cleanDataUrl = canvas.toDataURL('image/jpeg', 0.65);
-      const cleanKB = ((cleanDataUrl.length * 0.75) / 1024).toFixed(1);
+      const cleanKB = ((canvas.toDataURL('image/jpeg', 0.65).length * 0.75) / 1024).toFixed(1);
       const box = document.getElementById('sanitizeAlertBox');
       box.className = 'alert show success';
-      box.textContent = `🛡️ Sanitized! Original: ${origKB} KB → Clean Re-Encoded JPEG: ${cleanKB} KB (EXIF/GPS & embedded payloads stripped).`;
-      addAudit('IMAGE_SANITIZE', `${origKB}KB -> ${cleanKB}KB clean JPEG`);
+      box.textContent = `🛡️ ${origKB} KB → ${cleanKB} KB (EXIF Stripped)`;
+      addAudit('IMAGE_SANITIZE', `${origKB}KB -> ${cleanKB}KB`);
     };
     img.src = e.target.result;
   };
@@ -2223,10 +2086,10 @@ function sanitizeUploadedPhoto(event) {
 
 function generateFormalDoc() {
   const raw = document.getElementById('ocrRawList').value.trim();
-  const docTitle = document.getElementById('docTitleInput').value.trim() || 'GetRight Official Document';
+  const dict = I18N[state.lang];
+  const docTitle = document.getElementById('docTitleInput').value.trim() || dict.brand;
   const lines = raw.split('\n').filter(Boolean);
-  let rowsHtml = '';
-  let sumCents = 0;
+  let rowsHtml = '', sumCents = 0;
   lines.forEach((ln, i) => {
     const parts = ln.split('-').map(p => p.trim());
     const name = parts[0] || ln;
@@ -2242,85 +2105,70 @@ function generateFormalDoc() {
     <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #D4AF37; padding-bottom:8px; margin-bottom:10px;">
       <div>
         <h3>${escapeHtml(docTitle)}</h3>
-        <div style="font-size:11px; color:#4B5563;">Powered by IACT Universal Core • ${new Date().toLocaleDateString()}</div>
+        <div style="font-size:11px; color:#4B5563;">${escapeHtml(dict.brand)} • ${new Date().toLocaleDateString()}</div>
       </div>
       <div style="font-weight:800; color:#F57C00;">VERIFIED</div>
     </div>
     <table>
-      <thead><tr><th>#</th><th>Description</th><th>Qty</th><th>Unit</th><th>Total</th></tr></thead>
+      <thead><tr><th>#</th><th>${escapeHtml(dict.col_item)}</th><th>${escapeHtml(dict.col_qty)}</th><th>${escapeHtml(dict.col_price)}</th><th>${escapeHtml(dict.col_total)}</th></tr></thead>
       <tbody>${rowsHtml}</tbody>
     </table>
     <div style="text-align:end; font-weight:800; margin-top:10px; font-size:15px; color:#0B3D2E;">
-      Grand Total: <span class="num">${fmtCents(sumCents)}</span>
+      ${escapeHtml(dict.grand_total)}: <span class="num">${fmtCents(sumCents)}</span>
     </div>
   `;
-  addAudit('DOC_FORMAT', `Formatted "${docTitle}" (${lines.length} items, ${fmtCents(sumCents)})`);
 }
 
 function shareWhatsAppViber() {
   const m = computeLedgerMetrics();
   const text = currentDraft
-    ? `GetRight Receipt ${currentDraft.invNo}\n${currentDraft.target}\nTotal: ${fmtCents(currentDraft.totalCents)}\n— Powered by GetRight (IACT)`
-    : `GetRight Daily Summary\nRevenue: ${fmtCents(m.rev)} | Net Cash: ${fmtCents(m.net)}\n— Powered by GetRight (IACT)`;
-  if (navigator.share) {
-    navigator.share({ title: 'GetRight Receipt', text }).catch(() => {});
-  } else {
-    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
-  }
+    ? `GetRight ${currentDraft.invNo}\n${currentDraft.target}\nTotal: ${fmtCents(currentDraft.totalCents)}`
+    : `GetRight\nRevenue: ${fmtCents(m.rev)} | Net: ${fmtCents(m.net)}`;
+  if (navigator.share) navigator.share({ title: 'GetRight', text }).catch(() => {});
+  else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
 }
 
 function exportAuditJSON() {
   const bundle = {
     exported_at: new Date().toISOString(),
-    platform: 'GetRight — IACT Universal Core',
     metrics: computeLedgerMetrics(),
     journals: state.journals,
     saved_templates: state.savedTemplates,
     saved_docs: state.savedDocs,
     verified_slips: state.slips,
-    immutable_audit_logs: state.auditLogs
+    audit_logs: state.auditLogs
   };
-  const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `getright-audit-bundle-${Date.now()}.json`;
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' }));
+  a.download = `getright-audit-${Date.now()}.json`;
   a.click();
-  addAudit('EXPORT_AUDIT', 'Downloaded One-Click Audit Bundle JSON');
+  addAudit('EXPORT_AUDIT', 'JSON');
 }
 
-function quickPin(pin) {
-  document.getElementById('staffPinInput').value = pin;
-  switchStaffByPin();
-}
+function quickPin(pin) { document.getElementById('staffPinInput').value = pin; switchStaffByPin(); }
 
 function switchStaffByPin() {
   const pin = document.getElementById('staffPinInput').value.trim();
   const staff = STAFF_PINS[pin];
-  if (!staff) { alert('Invalid 4-Digit Staff PIN. Try 1111, 2222, 3333, 4444, or 5555.'); return; }
+  if (!staff) { alert(I18N[state.lang].alert_invalid_pin); return; }
   state.activePin = pin;
   document.getElementById('activeStaffBadge').textContent = `${staff.name} (${pin})`;
   applyLang(staff.lang);
-  addAudit('STAFF_PIN_SWITCH', `Switched to ${staff.name} (${staff.role}, lang=${staff.lang})`);
-  renderLedger();
+  addAudit('STAFF_PIN_SWITCH', `${staff.name} (${staff.lang})`);
   saveState();
 }
 
 function togglePeriodLock() {
   state.periodLocked = !state.periodLocked;
-  const btn = document.getElementById('periodLockBtn');
-  btn.textContent = `🔒 Accounting Period Lock: ${state.periodLocked ? 'ON' : 'OFF'}`;
-  btn.classList.toggle('active', state.periodLocked);
-  addAudit('PERIOD_LOCK', state.periodLocked ? 'LOCKED' : 'UNLOCKED');
+  updateSecurityToggleButtons();
+  addAudit('PERIOD_LOCK', state.periodLocked ? 'ON' : 'OFF');
   saveState();
 }
 
 function toggleKillSwitch() {
   state.killSwitch = !state.killSwitch;
-  const btn = document.getElementById('killSwitchBtn');
-  btn.textContent = `🚨 Emergency Kill-Switch: ${state.killSwitch ? 'ON' : 'OFF'}`;
-  btn.classList.toggle('danger-active', state.killSwitch);
-  document.getElementById('killSwitchBanner').classList.toggle('show', state.killSwitch);
-  addAudit('KILL_SWITCH', state.killSwitch ? 'ACTIVATED' : 'CLEARED');
+  updateSecurityToggleButtons();
+  addAudit('KILL_SWITCH', state.killSwitch ? 'ON' : 'OFF');
   saveState();
 }
 
@@ -2335,11 +2183,7 @@ function renderAudit() {
   `).join('');
 }
 
-function resetDemoData() {
-  localStorage.removeItem(STORAGE_KEY);
-  state = defaultState();
-  init();
-}
+function resetDemoData() { localStorage.removeItem(STORAGE_KEY); state = defaultState(); init(); }
 
 function init() {
   checkInstalledMode();
@@ -2348,17 +2192,8 @@ function init() {
   const staff = STAFF_PINS[state.activePin];
   document.getElementById('activeStaffBadge').textContent = `${staff.name} (${state.activePin})`;
   document.getElementById('whisperBtn').classList.toggle('active', state.whisper);
-  document.getElementById('periodLockBtn').textContent = `🔒 Accounting Period Lock: ${state.periodLocked ? 'ON' : 'OFF'}`;
-  document.getElementById('periodLockBtn').classList.toggle('active', state.periodLocked);
-  document.getElementById('killSwitchBtn').textContent = `🚨 Emergency Kill-Switch: ${state.killSwitch ? 'ON' : 'OFF'}`;
-  document.getElementById('killSwitchBtn').classList.toggle('danger-active', state.killSwitch);
-  document.getElementById('killSwitchBanner').classList.toggle('show', state.killSwitch);
   document.getElementById('invoiceSeqBadge').textContent = `GR-2026-${String(state.invoiceCounter).padStart(4, '0')}`;
-  renderSlips();
-  renderLedger();
   renderAudit();
-  renderSavedTemplates();
-  renderSavedDocs();
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
