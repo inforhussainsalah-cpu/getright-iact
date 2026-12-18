@@ -410,7 +410,7 @@
         <div class="brand-title" id="appBrandTitle">ގެޓްރައިޓް (GetRight)</div>
         <div class="brand-sub">
           <span class="status-dot" id="netDot"></span>
-          <span id="appBrandSub" data-i18n="brand_sub">IACT ޔުނިވާސަލް ކޯ • 6 ދާއިރާ • 5 ބަސް</span>
+          <span id="appBrandSub" data-i18n="brand_sub"></span>
         </div>
       </div>
     </div>
@@ -425,39 +425,37 @@
       </select>
 
       <button class="pill-btn install-cta" id="installAppBtn" onclick="triggerInstallApp()">
-        📲 <span data-i18n="install_app">އެޕް އިންސްޓޯލް</span>
+        📲 <span data-i18n="install_app"></span>
       </button>
 
       <button class="pill-btn" id="whisperBtn" onclick="toggleWhisper()">
-        🔇 <span data-i18n="whisper">ސައިލެންޓް</span>
+        🔇 <span data-i18n="whisper"></span>
       </button>
 
       <button class="pill-btn" id="pinStatusBtn" onclick="switchTab('security')">
-        🔐 <span id="activeStaffBadge">Owner (1111)</span>
+        🔐 <span id="activeStaffBadge"></span>
       </button>
     </div>
   </div>
 </header>
 
 <main>
-  <div class="alert error" id="killSwitchBanner" data-i18n="kill_banner">
-    ⛔ އެމަޖެންސީ ކިލް-ސްވިޗް އޮންކޮށްފައި — މުޢާމަލާތްތައް ވަގުތީގޮތުން މެދުކަނޑާލެވިފައި.
-  </div>
+  <div class="alert error" id="killSwitchBanner" data-i18n="kill_banner"></div>
 
   <div class="domain-strip" id="domainStrip">
-    <button class="domain-chip active" data-domain="hospitality_resort" onclick="setDomain('hospitality_resort')">🍽️ <span data-i18n="dom_hosp">ކެފޭ / ރެސްޓޯރަންޓް / ރިސޯޓް</span></button>
-    <button class="domain-chip" data-domain="micro_trade" onclick="setDomain('micro_trade')">🏠 <span data-i18n="dom_micro">އުނގުވިޔަފާރި</span></button>
-    <button class="domain-chip" data-domain="retail_wholesale" onclick="setDomain('retail_wholesale')">🏪 <span data-i18n="dom_retail">ހޯލްސޭލް &amp; ރީޓޭލް</span></button>
-    <button class="domain-chip" data-domain="ngo_charity" onclick="setDomain('ngo_charity')">🤝 <span data-i18n="dom_ngo">ޖަމްޢިއްޔާ &amp; ޗެރިޓީ</span></button>
-    <button class="domain-chip" data-domain="cooperative" onclick="setDomain('cooperative')">🏛️ <span data-i18n="dom_coop">ކޯޕަރޭޓިވް</span></button>
-    <button class="domain-chip" data-domain="auction" onclick="setDomain('auction')">🔨 <span data-i18n="dom_auction">ނީލަން</span></button>
+    <button class="domain-chip active" data-domain="hospitality_resort" onclick="setDomain('hospitality_resort')">🍽️ <span data-i18n="dom_hosp"></span></button>
+    <button class="domain-chip" data-domain="micro_trade" onclick="setDomain('micro_trade')">🏠 <span data-i18n="dom_micro"></span></button>
+    <button class="domain-chip" data-domain="retail_wholesale" onclick="setDomain('retail_wholesale')">🏪 <span data-i18n="dom_retail"></span></button>
+    <button class="domain-chip" data-domain="ngo_charity" onclick="setDomain('ngo_charity')">🤝 <span data-i18n="dom_ngo"></span></button>
+    <button class="domain-chip" data-domain="cooperative" onclick="setDomain('cooperative')">🏛️ <span data-i18n="dom_coop"></span></button>
+    <button class="domain-chip" data-domain="auction" onclick="setDomain('auction')">🔨 <span data-i18n="dom_auction"></span></button>
   </div>
 
   <nav class="tabs no-print">
-    <button class="tab-btn active" data-tab="pos" onclick="switchTab('pos')">🎙️ <span data-i18n="tab_pos">ވޮއިސް &amp; ބިލިންގ</span></button>
-    <button class="tab-btn" data-tab="ledger" onclick="switchTab('ledger')">📊 <span data-i18n="tab_ledger">ކޭޝްފްލޯ &amp; ލެޖަރ</span></button>
-    <button class="tab-btn" data-tab="ocr" onclick="switchTab('ocr')">📷 <span data-i18n="tab_ocr">ފޮޓޯ OCR &amp; ސްލިޕް</span></button>
-    <button class="tab-btn" data-tab="security" onclick="switchTab('security')">🛡️ <span data-i18n="tab_sec">ސެކިއުރިޓީ &amp; PIN</span></button>
+    <button class="tab-btn active" data-tab="pos" onclick="switchTab('pos')">🎙️ <span data-i18n="tab_pos"></span></button>
+    <button class="tab-btn" data-tab="ledger" onclick="switchTab('ledger')">📊 <span data-i18n="tab_ledger"></span></button>
+    <button class="tab-btn" data-tab="ocr" onclick="switchTab('ocr')">📷 <span data-i18n="tab_ocr"></span></button>
+    <button class="tab-btn" data-tab="security" onclick="switchTab('security')">🛡️ <span data-i18n="tab_sec"></span></button>
   </nav>
 
   <!-- TAB 1: VOICE & POS -->
@@ -465,33 +463,33 @@
     <div class="grid-2">
       <div class="card">
         <div class="card-header">
-          <div class="card-title" data-i18n="voice_engine_title">IACT ވޮއިސް &amp; ކޮމާންޑް އިންޖީން</div>
+          <div class="card-title" data-i18n="voice_engine_title"></div>
           <span class="badge ok" id="domainModeBadge">HOSPITALITY</span>
         </div>
 
         <button class="btn btn-mic" id="micBtn" onclick="toggleVoiceCapture()">
-          🎙️ <span id="micLabel" data-i18n="tap_speak">ވޮއިސްއިން ބުނެލަން ފިތާލާ</span>
+          🎙️ <span id="micLabel" data-i18n="tap_speak"></span>
         </button>
 
         <textarea id="voiceText" rows="3" class="w-full" placeholder=""></textarea>
 
-        <div class="small mt-2" data-i18n="quick_presets">އަވަސް ޓެސްޓް ޕްރީސެޓްތައް (1 ކްލިކް):</div>
+        <div class="small mt-2" data-i18n="quick_presets"></div>
         <div class="preset-list" id="presetContainer"></div>
 
         <div class="row-flex mt-3">
-          <label class="small"><input type="checkbox" id="chkServiceCharge" checked onchange="recalcCurrentDraft()" /> <span data-i18n="svc_charge">10% ސާވިސް ޗާޖް</span></label>
-          <label class="small"><input type="checkbox" id="chkGst" onchange="recalcCurrentDraft()" /> <span data-i18n="gst_8">8% GST</span></label>
+          <label class="small"><input type="checkbox" id="chkServiceCharge" checked onchange="recalcCurrentDraft()" /> <span data-i18n="svc_charge"></span></label>
+          <label class="small"><input type="checkbox" id="chkGst" onchange="recalcCurrentDraft()" /> <span data-i18n="gst_8"></span></label>
           <select id="paymentMethodSelect" onchange="recalcCurrentDraft()">
-            <option value="cash" id="optPayCash">💵 ނަޤުދު (1010)</option>
-            <option value="bank_transfer" id="optPayBank">🏦 ބޭންކް ޓްރާންސްފަރ (1020)</option>
-            <option value="credit" id="optPayCredit">📝 ކްރެޑިޓް / ދަރަނި (1200)</option>
+            <option value="cash" id="optPayCash"></option>
+            <option value="bank_transfer" id="optPayBank"></option>
+            <option value="credit" id="optPayCredit"></option>
           </select>
         </div>
 
         <div class="row-flex mt-3">
-          <button class="btn btn-primary" onclick="processIACTCommand()">⚡ <span data-i18n="process_btn">IACT ޕްރޮސެސްކުރޭ</span></button>
-          <button class="btn btn-outline" onclick="askDailyCash()">💬 <span data-i18n="ask_cash_btn">މިއަދުގެ ޑެއިލީ ކޭޝް؟</span></button>
-          <button class="btn btn-outline" onclick="startNewBlankPage()">📄 <span data-i18n="new_page">އާ ޕޭޖެއް</span></button>
+          <button class="btn btn-primary" onclick="processIACTCommand()">⚡ <span data-i18n="process_btn"></span></button>
+          <button class="btn btn-outline" onclick="askDailyCash()">💬 <span data-i18n="ask_cash_btn"></span></button>
+          <button class="btn btn-outline" onclick="startNewBlankPage()">📄 <span data-i18n="new_page"></span></button>
         </div>
 
         <div class="alert info" id="iactReplyBox"></div>
@@ -499,7 +497,7 @@
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title" data-i18n="bill_preview_title">ލައިވް ބިލް &amp; ޑިޖިޓަލް ރަސީދު</div>
+          <div class="card-title" data-i18n="bill_preview_title"></div>
           <span class="badge num" id="invoiceSeqBadge">GR-2026-0001</span>
         </div>
 
@@ -515,10 +513,10 @@
           <table>
             <thead>
               <tr>
-                <th data-i18n="col_item">އައިޓަމް</th>
-                <th data-i18n="col_qty">ޢަދަދު</th>
-                <th data-i18n="col_price">އަގު</th>
-                <th data-i18n="col_total">ޖުމްލަ</th>
+                <th data-i18n="col_item"></th>
+                <th data-i18n="col_qty"></th>
+                <th data-i18n="col_price"></th>
+                <th data-i18n="col_total"></th>
               </tr>
             </thead>
             <tbody id="billItemsBody">
@@ -527,27 +525,27 @@
           </table>
 
           <div class="mt-3">
-            <div class="totals-row"><span data-i18n="subtotal">ސަބްޓޯޓަލް</span><span class="num" id="billSubtotal">0.00 MVR</span></div>
-            <div class="totals-row"><span data-i18n="svc_charge">10% ސާވިސް ޗާޖް</span><span class="num" id="billSvc">0.00 MVR</span></div>
-            <div class="totals-row"><span data-i18n="tax_label">ޓެކްސް (GST/TGST)</span><span class="num" id="billTax">0.00 MVR</span></div>
-            <div class="totals-row grand"><span data-i18n="grand_total">ޖުމްލަ ބިލް</span><span class="num" id="billTotal">0.00 MVR</span></div>
+            <div class="totals-row"><span data-i18n="subtotal"></span><span class="num" id="billSubtotal">0.00 MVR</span></div>
+            <div class="totals-row"><span data-i18n="svc_charge"></span><span class="num" id="billSvc">0.00 MVR</span></div>
+            <div class="totals-row"><span data-i18n="tax_label"></span><span class="num" id="billTax">0.00 MVR</span></div>
+            <div class="totals-row grand"><span data-i18n="grand_total"></span><span class="num" id="billTotal">0.00 MVR</span></div>
           </div>
         </div>
 
         <div class="row-flex mt-3 no-print">
-          <button class="btn btn-gold" id="postBillBtn" onclick="commitCurrentDraft()">✅ <span data-i18n="commit_ledger">ލެޖަރއަށް ޕޯސްޓްކުރޭ</span></button>
-          <button class="btn btn-outline" onclick="openEditor('draft')">✏️ <span data-i18n="edit_bill">އެޑިޓްކުރޭ</span></button>
-          <button class="btn btn-outline" onclick="openEditor('new_template')">💾 <span data-i18n="save_tpl">ސޭވްކުރޭ</span></button>
-          <button class="btn btn-outline" onclick="shareWhatsAppViber()">📲 <span data-i18n="share_viber">ވައިބަރ / ވަޓްސްއެޕް</span></button>
-          <button class="btn btn-outline" onclick="window.print()">🖨️ <span data-i18n="print_btn">ޕްރިންޓް</span></button>
+          <button class="btn btn-gold" id="postBillBtn" onclick="commitCurrentDraft()">✅ <span data-i18n="commit_ledger"></span></button>
+          <button class="btn btn-outline" onclick="openEditor('draft')">✏️ <span data-i18n="edit_bill"></span></button>
+          <button class="btn btn-outline" onclick="openEditor('new_template')">💾 <span data-i18n="save_tpl"></span></button>
+          <button class="btn btn-outline" onclick="shareWhatsAppViber()">📲 <span data-i18n="share_viber"></span></button>
+          <button class="btn btn-outline" onclick="window.print()">🖨️ <span data-i18n="print_btn"></span></button>
         </div>
       </div>
     </div>
 
     <div class="card no-print">
       <div class="card-header">
-        <div class="card-title">⭐ <span data-i18n="saved_tpl_title">ސޭވްކުރެވިފައިވާ ޓެމްޕްލޭޓްތައް</span></div>
-        <button class="btn btn-gold btn-sm" onclick="openEditor('new_template')">➕ <span data-i18n="create_tpl_btn">އާ ޓެމްޕްލޭޓް</span></button>
+        <div class="card-title">⭐ <span data-i18n="saved_tpl_title"></span></div>
+        <button class="btn btn-gold btn-sm" onclick="openEditor('new_template')">➕ <span data-i18n="create_tpl_btn"></span></button>
       </div>
       <div class="small" data-i18n="saved_tpl_hint"></div>
       <div class="saved-list" id="savedTemplatesList"></div>
@@ -556,30 +554,28 @@
 
   <!-- TAB 2: CASHFLOW & DOUBLE-ENTRY LEDGER -->
   <section class="tab-panel" id="panel-ledger">
-    <div id="rbacLedgerLock" class="alert error" data-i18n="rbac_lock_msg">
-      🔒 ހުއްދަ ނެތް: ވެއިޓަރު ރޯލަށް ކޭޝްފްލޯ އަދި ލެޖަރ ނުފެންނާނެ.
-    </div>
+    <div id="rbacLedgerLock" class="alert error" data-i18n="rbac_lock_msg"></div>
 
     <div id="ledgerContent">
       <div class="kpi-grid">
         <div class="kpi">
-          <div class="kpi-label" data-i18n="kpi_revenue">ޖުމްލަ އާމްދަނީ</div>
+          <div class="kpi-label" data-i18n="kpi_revenue"></div>
           <div class="kpi-value num" id="kpiRevenue">0.00 MVR</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label" data-i18n="kpi_cash">ނަޤުދު (1010)</div>
+          <div class="kpi-label" data-i18n="kpi_cash"></div>
           <div class="kpi-value num" id="kpiCash">0.00 MVR</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label" data-i18n="kpi_bank">ޓްރާންސްފަރ (1020)</div>
+          <div class="kpi-label" data-i18n="kpi_bank"></div>
           <div class="kpi-value num" id="kpiBank">0.00 MVR</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label" data-i18n="kpi_expense">ޚަރަދު (5000)</div>
+          <div class="kpi-label" data-i18n="kpi_expense"></div>
           <div class="kpi-value num" id="kpiExpense">0.00 MVR</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label" data-i18n="kpi_net">ސާފު ކޭޝްފްލޯ</div>
+          <div class="kpi-label" data-i18n="kpi_net"></div>
           <div class="kpi-value num" id="kpiNet" style="color:var(--gold);">0.00 MVR</div>
         </div>
       </div>
@@ -587,46 +583,46 @@
       <div class="grid-2">
         <div class="card">
           <div class="card-header">
-            <div class="card-title" data-i18n="journal_title">ޑަބަލް-އެންޓްރީ ލެޖަރ (ޑިލީޓް ނުކުރެވޭ)</div>
+            <div class="card-title" data-i18n="journal_title"></div>
             <span class="badge ok" id="ledgerBalanceBadge">DR = CR ✓</span>
           </div>
           <div style="overflow-x:auto;">
             <table>
               <thead>
                 <tr>
-                  <th data-i18n="col_ref">ރެފް</th>
-                  <th data-i18n="col_desc">ތަފްޞީލު</th>
-                  <th data-i18n="col_dr">ޑެބިޓް (DR)</th>
-                  <th data-i18n="col_cr">ކްރެޑިޓް (CR)</th>
-                  <th data-i18n="col_action">ޢަމަލު</th>
+                  <th data-i18n="col_ref"></th>
+                  <th data-i18n="col_desc"></th>
+                  <th data-i18n="col_dr"></th>
+                  <th data-i18n="col_cr"></th>
+                  <th data-i18n="col_action"></th>
                 </tr>
               </thead>
               <tbody id="journalTableBody"></tbody>
             </table>
           </div>
           <div class="row-flex mt-3">
-            <button class="btn btn-outline" onclick="exportAuditJSON()">📦 <span data-i18n="export_audit">އޮޑިޓް ބަންޑަލް (JSON)</span></button>
+            <button class="btn btn-outline" onclick="exportAuditJSON()">📦 <span data-i18n="export_audit"></span></button>
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title" data-i18n="blind_close_title">ޝިފްޓް ނިންމުން &amp; ޒަކާތް / މީރާ</div>
+            <div class="card-title" data-i18n="blind_close_title"></div>
             <span class="badge">IFRS + MIRA</span>
           </div>
 
           <div class="small" data-i18n="blind_close_hint"></div>
           <div class="row-flex mt-2">
             <input type="number" step="0.01" id="blindCashInput" placeholder="" style="flex:1;" />
-            <button class="btn btn-primary" onclick="runBlindShiftClose()">🔍 <span data-i18n="z_report_btn">Z-ރިޕޯޓް</span></button>
+            <button class="btn btn-primary" onclick="runBlindShiftClose()">🔍 <span data-i18n="z_report_btn"></span></button>
           </div>
           <div class="alert" id="blindCloseResult"></div>
 
           <hr style="border-color:var(--border); margin:14px 0;" />
 
-          <div class="totals-row"><span data-i18n="mira_tax_lbl">މީރާ ޓެކްސް (2100)</span><span class="num" id="miraTaxVal">0.00 MVR</span></div>
-          <div class="totals-row"><span data-i18n="svc_pool_lbl">10% ސާވިސް ޗާޖް ޕޫލް (2150)</span><span class="num" id="svcPoolVal">0.00 MVR</span></div>
-          <div class="totals-row"><span data-i18n="zakat_est_lbl">އަންދާޒާ ޒަކާތް (2.5%)</span><span class="num" id="zakatEstVal" style="color:var(--gold);">0.00 MVR</span></div>
+          <div class="totals-row"><span data-i18n="mira_tax_lbl"></span><span class="num" id="miraTaxVal">0.00 MVR</span></div>
+          <div class="totals-row"><span data-i18n="svc_pool_lbl"></span><span class="num" id="svcPoolVal">0.00 MVR</span></div>
+          <div class="totals-row"><span data-i18n="zakat_est_lbl"></span><span class="num" id="zakatEstVal" style="color:var(--gold);">0.00 MVR</span></div>
         </div>
       </div>
     </div>
@@ -637,8 +633,8 @@
     <div class="grid-2">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">🛡️ <span data-i18n="slip_guard_title">BML / MIB ޑުޕްލިކޭޓް ސްލިޕް ގާޑް</span></div>
-          <span class="badge ok" data-i18n="slip_guard_badge">ރެފަރެންސް ޗެކް</span>
+          <div class="card-title">🛡️ <span data-i18n="slip_guard_title"></span></div>
+          <span class="badge ok" data-i18n="slip_guard_badge"></span>
         </div>
 
         <div class="small" data-i18n="slip_hint"></div>
@@ -649,22 +645,22 @@
         </div>
 
         <div class="row-flex mt-2">
-          <button class="btn btn-primary" onclick="verifyBankSlip()">✅ <span data-i18n="verify_slip_btn">ސްލިޕް ޗެކްކުރޭ</span></button>
-          <button class="btn btn-gold" onclick="demoDuplicateSlip()">⚡ <span data-i18n="demo_scan_btn">ޑެމޯ ސްކޭން (2 ފަހަރު)</span></button>
+          <button class="btn btn-primary" onclick="verifyBankSlip()">✅ <span data-i18n="verify_slip_btn"></span></button>
+          <button class="btn btn-gold" onclick="demoDuplicateSlip()">⚡ <span data-i18n="demo_scan_btn"></span></button>
         </div>
 
         <div class="alert" id="slipAlertBox"></div>
 
         <div class="mt-3">
-          <div class="small" data-i18n="verified_slips_lbl">ޗެކްކުރެވިފައިވާ ސްލިޕްތައް:</div>
+          <div class="small" data-i18n="verified_slips_lbl"></div>
           <div id="slipRegistryList" class="small mt-2 num"></div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📷 <span data-i18n="photo_studio_title">ފޮޓޯ ސެނިޓައިޒާ &amp; ޑޮކިއުމެންޓް ސްޓޫޑިއޯ</span></div>
-          <span class="badge" data-i18n="photo_studio_badge">EXIF ފޮހެލުން + ≤150KB</span>
+          <div class="card-title">📷 <span data-i18n="photo_studio_title"></span></div>
+          <span class="badge" data-i18n="photo_studio_badge"></span>
         </div>
 
         <div class="small" data-i18n="photo_hint"></div>
@@ -681,41 +677,69 @@
         <textarea id="ocrRawList" rows="4" class="w-full mt-2" placeholder=""></textarea>
 
         <div class="row-flex mt-2">
-          <button class="btn btn-primary" onclick="generateFormalDoc()">📄 <span data-i18n="gen_doc_btn">ރަސްމީ ޑޮކިއުމެންޓަށް ފަރުމާކުރޭ</span></button>
-          <button class="btn btn-gold" onclick="saveCurrentDoc()">💾 <span data-i18n="save_doc">ސޭވްކުރޭ</span></button>
-          <button class="btn btn-outline" onclick="newBlankDocPage()">📄 <span data-i18n="new_page">އާ ޕޭޖެއް</span></button>
-          <button class="btn btn-outline" onclick="window.print()">🖨️ <span data-i18n="pdf_print_btn">PDF / ޕްރިންޓް</span></button>
+          <button class="btn btn-primary" onclick="generateFormalDoc()">📄 <span data-i18n="gen_doc_btn"></span></button>
+          <button class="btn btn-gold" onclick="saveCurrentDoc()">💾 <span data-i18n="save_doc"></span></button>
+          <button class="btn btn-outline" onclick="newBlankDocPage()">📄 <span data-i18n="new_page"></span></button>
+          <button class="btn btn-outline" onclick="window.print()">🖨️ <span data-i18n="pdf_print_btn"></span></button>
         </div>
 
         <div class="doc-preview" id="formalDocPreview" style="display:none;"></div>
 
         <hr style="border-color:var(--border); margin:14px 0;" />
-        <div class="small" data-i18n="saved_docs_title">⭐ ސޭވްކުރެވިފައިވާ ޑޮކިއުމެންޓް ޕޭޖްތައް:</div>
+        <div class="small" data-i18n="saved_docs_title"></div>
         <div class="saved-list" id="savedDocsList"></div>
       </div>
     </div>
   </section>
 
-  <!-- TAB 4: SECURITY, RBAC PIN & AUDIT -->
+  <!-- TAB 4: SECURITY, RBAC PIN & OWNER STAFF MANAGER -->
   <section class="tab-panel" id="panel-security">
     <div class="grid-2">
       <div class="card">
         <div class="card-header">
-          <div class="card-title">🔐 <span data-i18n="pin_card_title">4-އަކުރު ސްޓާފް PIN (RBAC + އޮޓޯ ބަސް)</span></div>
-          <span class="badge ok" data-i18n="pin_verified_badge">2FA ވެރިފައިޑް</span>
+          <div class="card-title">🔐 <span data-i18n="pin_card_title"></span></div>
+          <span class="badge ok" data-i18n="pin_verified_badge"></span>
         </div>
 
         <div class="row-flex">
-          <input type="password" maxlength="4" id="staffPinInput" placeholder="PIN (1111 - 5555)" style="flex:1;" />
-          <button class="btn btn-gold" onclick="switchStaffByPin()">🔓 <span data-i18n="switch_staff_btn">ސްޓާފް ބަދަލުކުރޭ</span></button>
+          <input type="password" maxlength="6" id="staffPinInput" placeholder="" style="flex:1;" />
+          <button class="btn btn-gold" onclick="switchStaffByPin()">🔓 <span data-i18n="switch_staff_btn"></span></button>
         </div>
 
-        <div class="preset-list mt-2">
-          <button class="preset-btn" onclick="quickPin('1111')">1111 • <span data-i18n="role_owner">ވެރިމީހާ (DV)</span></button>
-          <button class="preset-btn" onclick="quickPin('2222')">2222 • <span data-i18n="role_waiter">ވެއިޓަރު (BN)</span></button>
-          <button class="preset-btn" onclick="quickPin('3333')">3333 • <span data-i18n="role_treasurer">ޚަޒާންދާރު (AR)</span></button>
-          <button class="preset-btn" onclick="quickPin('4444')">4444 • <span data-i18n="role_manager">މެނޭޖަރު (EN)</span></button>
-          <button class="preset-btn" onclick="quickPin('5555')">5555 • <span data-i18n="role_staff">ރިސޯޓް ސްޓާފް (NE)</span></button>
+        <!-- Owner-only Staff & Role Manager (No public PIN buttons) -->
+        <div id="ownerStaffManager" style="display:none; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
+          <div class="card-title" style="margin-bottom:8px;">👑 <span data-i18n="owner_mgr_title"></span></div>
+
+          <div class="small" data-i18n="owner_change_pin_lbl"></div>
+          <div class="row-flex mt-2">
+            <input type="password" maxlength="6" id="newOwnerPinInput" placeholder="" style="flex:1;" />
+            <button class="btn btn-primary btn-sm" onclick="updateOwnerPin()">🔑 <span data-i18n="update_owner_pin_btn"></span></button>
+          </div>
+
+          <div class="small mt-3" data-i18n="add_staff_lbl"></div>
+          <div class="row-flex mt-2">
+            <input type="text" id="newStaffNameInput" placeholder="" style="flex:1; min-width:120px;" />
+            <input type="text" id="newStaffRoleInput" placeholder="" style="flex:1; min-width:120px;" />
+          </div>
+          <div class="row-flex mt-2">
+            <input type="password" maxlength="6" id="newStaffPinInput" placeholder="" style="width:120px;" />
+            <select id="newStaffLangSelect" style="flex:1;">
+              <option value="bn">বাংলা (BN)</option>
+              <option value="en">English (EN)</option>
+              <option value="dv">ދިވެހި (DV)</option>
+              <option value="ar">العربية (AR)</option>
+              <option value="ne">नेपाली (NE)</option>
+            </select>
+            <select id="newStaffAccessSelect">
+              <option value="pos_only" id="optAccPos"></option>
+              <option value="full" id="optAccFull"></option>
+            </select>
+          </div>
+          <div class="row-flex mt-2">
+            <button class="btn btn-gold btn-sm" onclick="addOrUpdateStaff()">➕ <span data-i18n="save_staff_btn"></span></button>
+          </div>
+
+          <div class="saved-list mt-3" id="staffDirectoryList"></div>
         </div>
 
         <hr style="border-color:var(--border); margin:14px 0;" />
@@ -723,23 +747,23 @@
         <div class="row-flex">
           <button class="pill-btn" id="periodLockBtn" onclick="togglePeriodLock()"></button>
           <button class="pill-btn" id="killSwitchBtn" onclick="toggleKillSwitch()"></button>
-          <button class="pill-btn" onclick="resetDemoData()">♻️ <span data-i18n="reset_demo_btn">ޑެމޯ ރީސެޓްކުރޭ</span></button>
+          <button class="pill-btn" onclick="resetDemoData()">♻️ <span data-i18n="reset_demo_btn"></span></button>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📜 <span data-i18n="audit_trail_title">އޮޑިޓް ޓްރެއިލް (ބަދަލު ނުކުރެވޭ)</span></div>
-          <span class="badge" data-i18n="audit_badge">ޑިލީޓް ނުކުރެވޭ</span>
+          <div class="card-title">📜 <span data-i18n="audit_trail_title"></span></div>
+          <span class="badge" data-i18n="audit_badge"></span>
         </div>
         <div style="max-height:280px; overflow-y:auto;">
           <table>
             <thead>
               <tr>
-                <th data-i18n="col_time">ވަގުތު</th>
-                <th data-i18n="col_actor">މުވައްޒަފު</th>
-                <th data-i18n="col_action">ޢަމަލު</th>
-                <th data-i18n="col_detail">ތަފްޞީލު</th>
+                <th data-i18n="col_time"></th>
+                <th data-i18n="col_actor"></th>
+                <th data-i18n="col_action"></th>
+                <th data-i18n="col_detail"></th>
               </tr>
             </thead>
             <tbody id="auditLogBody"></tbody>
@@ -753,11 +777,11 @@
 <!-- 95% Confidence Gate Modal -->
 <div class="modal-backdrop" id="confidenceModal">
   <div class="modal">
-    <div class="card-title">⚠️ <span data-i18n="conf_title">IACT 95% ޔަޤީންކުރުމުގެ ގޭޓް</span></div>
+    <div class="card-title">⚠️ <span data-i18n="conf_title"></span></div>
     <p class="small mt-2" id="confidenceModalText"></p>
     <div class="row-flex mt-3" style="justify-content:flex-end;">
-      <button class="btn btn-outline" onclick="closeConfidenceModal()" data-i18n="cancel_btn">ކެންސަލް</button>
-      <button class="btn btn-gold" onclick="confirmHighValuePost()">✅ <span data-i18n="conf_ok_btn">ޔަޤީން — ޕޯސްޓްކުރޭ</span></button>
+      <button class="btn btn-outline" onclick="closeConfidenceModal()" data-i18n="cancel_btn"></button>
+      <button class="btn btn-gold" onclick="confirmHighValuePost()">✅ <span data-i18n="conf_ok_btn"></span></button>
     </div>
   </div>
 </div>
@@ -816,7 +840,8 @@
 
 <script>
 // ============================================================
-// GetRight — Powered by IACT Universal Core (100% 5-Language UI)
+// GetRight — Powered by IACT Universal Core
+// Owner-Controlled Roles, Headcount, Languages & Secret PINs
 // ============================================================
 
 const I18N = {
@@ -855,7 +880,7 @@ const I18N = {
     col_item: 'އައިޓަމް', col_qty: 'ޢަދަދު', col_price: 'އަގު', col_total: 'ޖުމްލަ',
     subtotal: 'ސަބްޓޯޓަލް', tax_label: 'ޓެކްސް (GST/TGST)', grand_total: 'ޖުމްލަ ބިލް',
     commit_ledger: 'ލެޖަރއަށް ޕޯސްޓްކުރޭ', share_viber: 'ވައިބަރ / ވަޓްސްއެޕް', print_btn: 'ޕްރިންޓް',
-    rbac_lock_msg: '🔒 ހުއްދަ ނެތް: ވެއިޓަރު ރޯލަށް ކޭޝްފްލޯ އަދި ލެޖަރ ނުފެންނާނެ. ވެރިމީހާ (1111) ނުވަތަ މެނޭޖަރު (4444) PIN ޖަހާ.',
+    rbac_lock_msg: '🔒 ހުއްދަ ނެތް: މި މަޤާމަށް ކޭޝްފްލޯ އަދި ލެޖަރ ނުފެންނާނެ. ވެރިމީހާގެ PIN ޖަހާ.',
     kpi_revenue: 'ޖުމްލަ އާމްދަނީ', kpi_cash: 'ނަޤުދު (1010)', kpi_bank: 'ޓްރާންސްފަރ (1020)', kpi_expense: 'ޚަރަދު (5000)', kpi_net: 'ސާފު ކޭޝްފްލޯ',
     journal_title: 'ޑަބަލް-އެންޓްރީ ލެޖަރ (ޑިލީޓް ނުކުރެވޭ)', col_ref: 'ރެފް', col_desc: 'ތަފްޞީލު', col_dr: 'ޑެބިޓް', col_cr: 'ކްރެޑިޓް', col_action: 'ޢަމަލު',
     no_entries: 'އަދި އެއްވެސް އެންޓްރީއެއް ނެތް', reverse_btn: '↩️ ރިވާސް', reversed_badge: 'ރިވާސްކުރެވިފައި',
@@ -873,9 +898,18 @@ const I18N = {
     doc_title_ph: 'ޑޮކިއުމެންޓްގެ ނަން', ocr_placeholder: 'އަތުލިޔުން ލިސްޓު (އައިޓަމް - ޢަދަދު - އަގު):',
     ocr_default: 'ފުށް ބަސްތާ - 2 - 420\nތެޔޮ ކޭސް - 1 - 650\nބޯޓު ނާލު - 1 - 180',
     gen_doc_btn: 'ރަސްމީ ޑޮކިއުމެންޓަށް ފަރުމާކުރޭ', pdf_print_btn: 'PDF / ޕްރިންޓް',
-    pin_card_title: '4-އަކުރު ސްޓާފް PIN (RBAC + އޮޓޯ ބަސް)', pin_verified_badge: '2FA ވެރިފައިޑް',
-    switch_staff_btn: 'ސްޓާފް ބަދަލުކުރޭ',
-    role_owner: 'ވެރިމީހާ (DV)', role_waiter: 'ވެއިޓަރު (BN)', role_treasurer: 'ޚަޒާންދާރު (AR)', role_manager: 'މެނޭޖަރު (EN)', role_staff: 'ރިސޯޓް ސްޓާފް (NE)',
+    pin_card_title: 'ސިއްރު ސްޓާފް PIN (RBAC + އޮޓޯ ބަސް)', pin_verified_badge: '2FA ވެރިފައިޑް',
+    pin_input_ph: 'ސިއްރު PIN ޖައްސަވާ', switch_staff_btn: 'ވަދޭ / ބަދަލުކުރޭ',
+    owner_mgr_title: 'ވެރިމީހާގެ ސްޓާފް، މަޤާމު އަދި ބަސް މެނޭޖްމަންޓް',
+    owner_change_pin_lbl: 'ވެރިމީހާގެ އާ ސިއްރު PIN (4–6 އަކުރު):',
+    new_owner_pin_ph: 'ވެރިމީހާގެ އާ PIN', update_owner_pin_btn: 'PIN ބަދަލުކުރޭ',
+    add_staff_lbl: 'މުވައްޒަފަކު އިތުރުކުރޭ ނުވަތަ އަޕްޑޭޓްކުރޭ (ކޮންމެ މަޤާމަކަށް، ކޮންމެ ޢަދަދަކަށް):',
+    staff_name_ph: 'ނަން (މިސާލު: ވެއިޓަރު 1 / ޙަސަން)',
+    staff_role_ph: 'މަޤާމު (މިސާލު: Waiter / Cashier / Manager)',
+    staff_pin_ph: 'ސިއްރު PIN',
+    acc_pos_only: 'ބިލިންގ އެކަނި (ލެޖަރ ފޮރުވިފައި)',
+    acc_full: 'ފުލް އެކްސެސް (ލެޖަރ + ރިވާސް)',
+    save_staff_btn: 'މުވައްޒަފު ރައްކާކުރޭ',
     period_lock_on: '🔒 ޕީރިއަޑް ލޮކް: އޮން', period_lock_off: '🔒 ޕީރިއަޑް ލޮކް: އޮފް',
     kill_switch_on: '🚨 ކިލް-ސްވިޗް: އޮން', kill_switch_off: '🚨 ކިލް-ސްވިޗް: އޮފް',
     reset_demo_btn: 'ޑެމޯ ރީސެޓްކުރޭ',
@@ -883,7 +917,11 @@ const I18N = {
     col_time: 'ވަގުތު', col_actor: 'މުވައްޒަފު', col_detail: 'ތަފްޞީލު',
     conf_title: 'IACT 95% ޔަޤީންކުރުމުގެ ގޭޓް', conf_ok_btn: 'ޔަޤީން — ޕޯސްޓްކުރޭ',
     alert_need_item: 'މަދުވެގެން އެއް އައިޓަމްގެ ނަން ލިޔުއްވާ!',
-    alert_invalid_pin: 'ރަނގަޅު 4-އަކުރު PIN އެއް ޖައްސަވާ (1111، 2222، 3333، 4444، 5555).',
+    alert_invalid_pin: 'ރަނގަޅު ސިއްރު PIN އެއް ޖައްސަވާ.',
+    alert_pin_len: 'PIN ހުންނަންވާނީ 4 އަކުރާއި 6 އަކުރާ ދެމެދުގެ ޢަދަދަކަށެވެ.',
+    alert_staff_fields: 'މުވައްޒަފުގެ ނަމާއި، މަޤާމާއި، PIN ޖައްސަވާ.',
+    msg_owner_pin_updated: '🔑 ވެރިމީހާގެ ސިއްރު PIN ބަދަލުކުރެވިއްޖެ!',
+    msg_staff_saved: (name, role, lang) => `✅ ${name} (${role} • ${lang.toUpperCase()}) ރައްކާކުރެވިއްޖެ!`,
     msg_no_mic: 'ℹ️ މި ބްރައުޒަރގައި ލައިވް މައިކް ސަޕޯޓެއް ނުކުރޭ — ތިރީގައިވާ ޕްރީސެޓް ނުވަތަ ޓެކްސްޓް ފޮށިން ޓެސްޓްކޮށްލާ.',
     msg_need_draft: '⚠️ ފުރަތަމަ IACT ޕްރޮސެސްކޮށް ބިލް ތައްޔާރުކުރޭ.',
     msg_rbac_cash: '🔒 RBAC: ތި ރޯލަށް ޑެއިލީ ކޭޝްފްލޯ ބެލުމުގެ ހުއްދައެއް ނެތް.',
@@ -929,7 +967,7 @@ const I18N = {
     col_item: 'Item', col_qty: 'Qty', col_price: 'Price', col_total: 'Total',
     subtotal: 'Subtotal', tax_label: 'Tax (GST/TGST)', grand_total: 'Grand Total',
     commit_ledger: 'Post to Ledger', share_viber: 'Viber / WhatsApp', print_btn: 'Print',
-    rbac_lock_msg: '🔒 RBAC Restricted: Waiter role cannot view Cashflow or Ledger. Switch PIN to Owner (1111) or Manager (4444).',
+    rbac_lock_msg: '🔒 RBAC Restricted: This role cannot view Cashflow or Ledger. Enter Owner PIN to access.',
     kpi_revenue: 'Total Revenue', kpi_cash: 'Cash (1010)', kpi_bank: 'Bank Transfer (1020)', kpi_expense: 'Expenses (5000)', kpi_net: 'Net Cashflow',
     journal_title: 'Double-Entry Journal (No-Delete)', col_ref: 'Ref', col_desc: 'Description', col_dr: 'DR', col_cr: 'CR', col_action: 'Action',
     no_entries: 'No journal entries yet', reverse_btn: '↩️ Reverse', reversed_badge: 'Reversed',
@@ -947,9 +985,18 @@ const I18N = {
     doc_title_ph: 'Document Title', ocr_placeholder: 'Handwritten list (Item - Qty - Unit Price):',
     ocr_default: 'Flour Sack - 2 - 420\nCooking Oil Case - 1 - 650\nBoat Freight - 1 - 180',
     gen_doc_btn: 'Format Formal Document', pdf_print_btn: 'PDF / Print',
-    pin_card_title: '4-Digit Fast Staff PIN (RBAC + Auto Language)', pin_verified_badge: '2FA Verified',
-    switch_staff_btn: 'Switch Staff',
-    role_owner: 'Owner (DV)', role_waiter: 'Waiter (BN)', role_treasurer: 'Treasurer (AR)', role_manager: 'Manager (EN)', role_staff: 'Resort Staff (NE)',
+    pin_card_title: 'Private Staff PIN (RBAC + Auto Language)', pin_verified_badge: '2FA Verified',
+    pin_input_ph: 'Enter secret PIN', switch_staff_btn: 'Sign In / Switch',
+    owner_mgr_title: 'Owner Staff, Role & Language Manager',
+    owner_change_pin_lbl: 'Change Owner Secret PIN (4–6 chars):',
+    new_owner_pin_ph: 'New Owner PIN', update_owner_pin_btn: 'Update Owner PIN',
+    add_staff_lbl: 'Add or Update Staff (Any Role, Any Headcount, Any Language):',
+    staff_name_ph: 'Name (e.g. Waiter 1 / Karim)',
+    staff_role_ph: 'Role (e.g. Waiter / Treasurer / Manager)',
+    staff_pin_ph: 'Secret PIN',
+    acc_pos_only: 'Billing Only (Ledger Hidden)',
+    acc_full: 'Full Access (Ledger + Reverse)',
+    save_staff_btn: 'Save Staff',
     period_lock_on: '🔒 Period Lock: ON', period_lock_off: '🔒 Period Lock: OFF',
     kill_switch_on: '🚨 Kill-Switch: ON', kill_switch_off: '🚨 Kill-Switch: OFF',
     reset_demo_btn: 'Reset Local Demo',
@@ -957,14 +1004,18 @@ const I18N = {
     col_time: 'Time', col_actor: 'Actor', col_detail: 'Detail',
     conf_title: 'IACT 95% Confidence Gate', conf_ok_btn: 'Human Confirmed — Post',
     alert_need_item: 'Please enter at least one item.',
-    alert_invalid_pin: 'Invalid 4-Digit Staff PIN. Try 1111, 2222, 3333, 4444, or 5555.',
+    alert_invalid_pin: 'Invalid secret PIN.',
+    alert_pin_len: 'PIN must be 4 to 6 characters.',
+    alert_staff_fields: 'Please enter staff name, role, and PIN.',
+    msg_owner_pin_updated: '🔑 Owner secret PIN updated!',
+    msg_staff_saved: (name, role, lang) => `✅ Saved ${name} (${role} • ${lang.toUpperCase()})!`,
     msg_no_mic: 'ℹ️ Live mic is not supported in this browser — try a preset or type below.',
     msg_need_draft: '⚠️ Run the IACT Parser first to prepare a bill before posting.',
     msg_rbac_cash: '🔒 RBAC: Your current staff role cannot view daily cashflow.',
     msg_new_page: '📄 Fresh blank page opened — ready for a new bill!',
     msg_tpl_saved: (name) => `💾 Saved "${name}"! Tap "New Page" anytime to reuse.`,
     msg_tpl_opened: (name, inv) => `📄 Opened "${name}" as a fresh page (${inv}).`,
-    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — Total ${total}. Tap "Post to Ledger" to record.`,
+    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — Total ${total}.`,
     msg_posted: (inv, total) => `✅ ${inv} (${total}) posted to Double-Entry Ledger!`,
     msg_daily_cash: (m) => `📊 Daily Cashflow — Revenue: ${fmtCents(m.rev)} | Cash: ${fmtCents(m.cash)} | Bank: ${fmtCents(m.bank)} | Expense: ${fmtCents(m.exp)} | Net: ${fmtCents(m.net)}`
   },
@@ -1003,7 +1054,7 @@ const I18N = {
     col_item: 'الصنف', col_qty: 'الكمية', col_price: 'السعر', col_total: 'الإجمالي',
     subtotal: 'المجموع الفرعي', tax_label: 'الضريبة', grand_total: 'الإجمالي النهائي',
     commit_ledger: 'ترحيل للدفتر', share_viber: 'واتساب / فايبر', print_btn: 'طباعة',
-    rbac_lock_msg: '🔒 صلاحيات محدودة: لا يمكن لدور النادل عرض التدفق النقدي أو الدفتر.',
+    rbac_lock_msg: '🔒 صلاحيات محدودة: لا يمكن لهذا الدور عرض التدفق النقدي أو الدفتر.',
     kpi_revenue: 'إجمالي الإيرادات', kpi_cash: 'النقد (1010)', kpi_bank: 'التحويل البنكي (1020)', kpi_expense: 'المصروفات (5000)', kpi_net: 'صافي التدفق النقدي',
     journal_title: 'دفتر القيود المزدوجة (غير قابل للحذف)', col_ref: 'المرجع', col_desc: 'البيان', col_dr: 'مدين', col_cr: 'دائن', col_action: 'إجراء',
     no_entries: 'لا توجد قيود بعد', reverse_btn: '↩️ عكس القيد', reversed_badge: 'معكوس',
@@ -1021,9 +1072,18 @@ const I18N = {
     doc_title_ph: 'عنوان المستند', ocr_placeholder: 'قائمة يدوية (الصنف - الكمية - السعر):',
     ocr_default: 'كيس دقيق - 2 - 420\nكرتون زيت طبخ - 1 - 650\nشحن بحري - 1 - 180',
     gen_doc_btn: 'تصميم مستند رسمي', pdf_print_btn: 'PDF / طباعة',
-    pin_card_title: 'رمز الموظف السريع (4 أرقام + لغة تلقائية)', pin_verified_badge: '2FA موثق',
-    switch_staff_btn: 'تبديل الموظف',
-    role_owner: 'المالك (DV)', role_waiter: 'نادل (BN)', role_treasurer: 'أمين الصندوق (AR)', role_manager: 'المدير (EN)', role_staff: 'موظف منتجع (NE)',
+    pin_card_title: 'رمز الموظف السري (صلاحيات + لغة تلقائية)', pin_verified_badge: '2FA موثق',
+    pin_input_ph: 'أدخل الرمز السري', switch_staff_btn: 'دخول / تبديل',
+    owner_mgr_title: 'إدارة الموظفين والأدوار واللغات للمالك',
+    owner_change_pin_lbl: 'تغيير الرمز السري للمالك (4–6 خانات):',
+    new_owner_pin_ph: 'رمز المالك الجديد', update_owner_pin_btn: 'تحديث رمز المالك',
+    add_staff_lbl: 'إضافة أو تحديث موظف (أي دور وأي عدد وأي لغة):',
+    staff_name_ph: 'الاسم (مثال: نادل 1 / كريم)',
+    staff_role_ph: 'الدور (مثال: نادل / محاسب / مدير)',
+    staff_pin_ph: 'الرمز السري',
+    acc_pos_only: 'الفواتير فقط (الدفتر مخفي)',
+    acc_full: 'صلاحية كاملة (الدفتر + العكس)',
+    save_staff_btn: 'حفظ الموظف',
     period_lock_on: '🔒 قفل الفترة: مفعّل', period_lock_off: '🔒 قفل الفترة: متوقف',
     kill_switch_on: '🚨 إيقاف طارئ: مفعّل', kill_switch_off: '🚨 إيقاف طارئ: متوقف',
     reset_demo_btn: 'إعادة ضبط التجربة',
@@ -1031,7 +1091,11 @@ const I18N = {
     col_time: 'الوقت', col_actor: 'الموظف', col_detail: 'التفاصيل',
     conf_title: 'بوابة التأكيد IACT (95%)', conf_ok_btn: 'تأكيد — ترحيل',
     alert_need_item: 'يرجى إدخال صنف واحد على الأقل.',
-    alert_invalid_pin: 'رمز PIN غير صحيح. جرّب 1111، 2222، 3333، 4444، أو 5555.',
+    alert_invalid_pin: 'رمز سري غير صحيح.',
+    alert_pin_len: 'يجب أن يتكون الرمز من 4 إلى 6 خانات.',
+    alert_staff_fields: 'يرجى إدخال الاسم والدور والرمز السري.',
+    msg_owner_pin_updated: '🔑 تم تحديث الرمز السري للمالك!',
+    msg_staff_saved: (name, role, lang) => `✅ تم حفظ ${name} (${role} • ${lang.toUpperCase()})!`,
     msg_no_mic: 'ℹ️ الميكروفون المباشر غير مدعوم — استخدم الأوامر السريعة أو اكتب الأمر.',
     msg_need_draft: '⚠️ قم بمعالجة الطلب أولاً لإعداد الفاتورة قبل الترحيل.',
     msg_rbac_cash: '🔒 الصلاحيات: لا يملك هذا الدور إذن عرض التدفق النقدي.',
@@ -1077,7 +1141,7 @@ const I18N = {
     col_item: 'আইটেম', col_qty: 'পরিমাণ', col_price: 'দাম', col_total: 'মোট',
     subtotal: 'সাবটোটাল', tax_label: 'ট্যাক্স', grand_total: 'সর্বমোট বিল',
     commit_ledger: 'লেজারে পোস্ট করুন', share_viber: 'হোয়াটসঅ্যাপ / ভাইবার', print_btn: 'প্রিন্ট',
-    rbac_lock_msg: '🔒 অনুমতি নেই: ওয়েটার রোলে ক্যাশফ্লো বা লেজার দেখা যাবে না।',
+    rbac_lock_msg: '🔒 অনুমতি নেই: এই রোলে ক্যাশফ্লো বা লেজার দেখা যাবে না।',
     kpi_revenue: 'মোট আয়', kpi_cash: 'ক্যাশ (1010)', kpi_bank: 'ব্যাংক ট্রান্সফার (1020)', kpi_expense: 'খরচ (5000)', kpi_net: 'নিট ক্যাশফ্লো',
     journal_title: 'ডাবল-এন্ট্রি লেজার (ডিলিটযোগ্য নয়)', col_ref: 'রেফ', col_desc: 'বিবরণ', col_dr: 'ডেবিট', col_cr: 'ক্রেডিট', col_action: 'অ্যাকশন',
     no_entries: 'কোনো এন্ট্রি নেই', reverse_btn: '↩️ রিভার্স', reversed_badge: 'রিভার্সড',
@@ -1095,9 +1159,18 @@ const I18N = {
     doc_title_ph: 'ডকুমেন্টের নাম', ocr_placeholder: 'হাতে লেখা তালিকা (আইটেম - পরিমাণ - দাম):',
     ocr_default: 'ময়দার বস্তা - 2 - 420\nভোজ্য তেল কেস - 1 - 650\nবোট ভাড়া - 1 - 180',
     gen_doc_btn: 'ডকুমেন্ট তৈরি করুন', pdf_print_btn: 'PDF / প্রিন্ট',
-    pin_card_title: '৪-ডিজিট স্টাফ পিন (RBAC + অটো ভাষা)', pin_verified_badge: '2FA ভেরিফাইড',
-    switch_staff_btn: 'স্টাফ পরিবর্তন',
-    role_owner: 'মালিক (DV)', role_waiter: 'ওয়েটার (BN)', role_treasurer: 'কোষাধ্যক্ষ (AR)', role_manager: 'ম্যানেজার (EN)', role_staff: 'রিসোর্ট স্টাফ (NE)',
+    pin_card_title: 'গোপন স্টাফ পিন (RBAC + অটো ভাষা)', pin_verified_badge: '2FA ভেরিফাইড',
+    pin_input_ph: 'গোপন পিন দিন', switch_staff_btn: 'লগইন / পরিবর্তন',
+    owner_mgr_title: 'মালিকের স্টাফ, পদবি ও ভাষা ব্যবস্থাপনা',
+    owner_change_pin_lbl: 'মালিকের নতুন গোপন পিন (৪–৬ অক্ষর):',
+    new_owner_pin_ph: 'নতুন মালিক পিন', update_owner_pin_btn: 'মালিক পিন আপডেট',
+    add_staff_lbl: 'স্টাফ যোগ বা আপডেট করুন (যেকোনো পদবি, সংখ্যা ও ভাষা):',
+    staff_name_ph: 'নাম (যেমন: ওয়েটার ১ / করিম)',
+    staff_role_ph: 'পদবি (যেমন: Waiter / Treasurer)',
+    staff_pin_ph: 'গোপন পিন',
+    acc_pos_only: 'শুধু বিলিং (লেজার লুকানো)',
+    acc_full: 'সম্পূর্ণ অ্যাক্সেস (লেজার + রিভার্স)',
+    save_staff_btn: 'স্টাফ সেভ করুন',
     period_lock_on: '🔒 পিরিয়ড লক: চালু', period_lock_off: '🔒 পিরিয়ড লক: বন্ধ',
     kill_switch_on: '🚨 কিল-সুইচ: চালু', kill_switch_off: '🚨 কিল-সুইচ: বন্ধ',
     reset_demo_btn: 'ডেমো রিসেট করুন',
@@ -1105,7 +1178,11 @@ const I18N = {
     col_time: 'সময়', col_actor: 'ব্যবহারকারী', col_detail: 'বিবরণ',
     conf_title: 'IACT ৯৫% নিশ্চিতকরণ গেট', conf_ok_btn: 'নিশ্চিত — পোস্ট করুন',
     alert_need_item: 'অনুগ্রহ করে অন্তত একটি আইটেম লিখুন।',
-    alert_invalid_pin: 'সঠিক ৪-ডিজিট পিন দিন (1111, 2222, 3333, 4444, 5555)।',
+    alert_invalid_pin: 'সঠিক গোপন পিন দিন।',
+    alert_pin_len: 'পিন ৪ থেকে ৬ অক্ষরের হতে হবে।',
+    alert_staff_fields: 'নাম, পদবি এবং পিন লিখুন।',
+    msg_owner_pin_updated: '🔑 মালিকের গোপন পিন আপডেট হয়েছে!',
+    msg_staff_saved: (name, role, lang) => `✅ ${name} (${role} • ${lang.toUpperCase()}) সেভ হয়েছে!`,
     msg_no_mic: 'ℹ️ এই ব্রাউজারে লাইভ মাইক সাপোর্ট নেই।',
     msg_need_draft: '⚠️ লেজারে পোস্ট করার আগে বিল তৈরি করুন।',
     msg_rbac_cash: '🔒 RBAC: এই রোলের ক্যাশফ্লো দেখার অনুমতি নেই।',
@@ -1151,7 +1228,7 @@ const I18N = {
     col_item: 'सामान', col_qty: 'मात्रा', col_price: 'मूल्य', col_total: 'जम्मा',
     subtotal: 'उप-जम्मा', tax_label: 'कर', grand_total: 'कुल बिल',
     commit_ledger: 'लेजरमा पोस्ट गर्नुहोस्', share_viber: 'भाइबर / ह्वाट्सएप', print_btn: 'प्रिन्ट',
-    rbac_lock_msg: '🔒 अनुमति छैन: वेटर भूमिकाले क्यासफ्लो वा लेजर हेर्न मिल्दैन।',
+    rbac_lock_msg: '🔒 अनुमति छैन: यो भूमिकाले क्यासफ्लो वा लेजर हेर्न मिल्दैन।',
     kpi_revenue: 'कुल आम्दानी', kpi_cash: 'नगद (1010)', kpi_bank: 'बैंक ट्रान्सफर (1020)', kpi_expense: 'खर्च (5000)', kpi_net: 'खुद क्यासफ्लो',
     journal_title: 'डबल-इन्ट्री लेजर (मेट्न नमिल्ने)', col_ref: 'रेफ', col_desc: 'विवरण', col_dr: 'डेबिट', col_cr: 'क्रेडिट', col_action: 'कार्य',
     no_entries: 'कुनै प्रविष्टि छैन', reverse_btn: '↩️ रिभर्स', reversed_badge: 'रिभर्स गरियो',
@@ -1159,7 +1236,7 @@ const I18N = {
     blind_close_title: 'शिफ्ट क्लोज र जकात / MIRA',
     blind_close_hint: 'काउन्टरमा गनेको नगद रकम लेख्नुहोस्:',
     counted_cash_ph: 'गनेको नगद (MVR)', z_report_btn: 'Z-रिपोर्ट',
-    mira_tax_lbl: 'MIRA कर तिर्नुपर्ने (2100)', svc_pool_lbl: '१०% सेवा शुल्क पुल (2150)', zakat_est_lbl: 'अनुमानित जकात (२.५%)',
+    mira_tax_lbl: 'MIRA कर तिर्नुपर्ने (2100)', svc_pool_lbl: '१०% सेवा शुल्क पुल (2150)', zakat_est_lbl: 'अनुमानित जकात (२.৫%)',
     slip_guard_title: 'BML / MIB डुप्लिकेट स्लिप गार्ड', slip_guard_badge: 'रेफ जाँच',
     slip_hint: 'डुप्लिकेट बैंक स्लिप जाँच गर्नुहोस्:',
     verify_slip_btn: 'स्लिप जाँच गर्नुहोस्', demo_scan_btn: 'डेमो स्क्यान (२ पटक)',
@@ -1169,36 +1246,253 @@ const I18N = {
     doc_title_ph: 'कागजातको शीर्षक', ocr_placeholder: 'हस्तलिखित सूची (सामान - मात्रा - मूल्य):',
     ocr_default: 'मैदा बोरा - 2 - 420\nतेल केस - 1 - 650\nडुङ्गा ढुवानी - 1 - 180',
     gen_doc_btn: 'कागजात तयार पार्नुहोस्', pdf_print_btn: 'PDF / प्रिन्ट',
-    pin_card_title: '४-अङ्क स्टाफ PIN (RBAC + अटो भाषा)', pin_verified_badge: '2FA प्रमाणित',
-    switch_staff_btn: 'स्टाफ परिवर्तन',
-    role_owner: 'मालिक (DV)', role_waiter: 'वेटर (BN)', role_treasurer: 'कोषाध्यक्ष (AR)', role_manager: 'प्रबन्धक (EN)', role_staff: 'रिसोर्ट स्टाफ (NE)',
-    period_lock_on: '🔒 पिरियड लक: चालु', period_lock_off: '🔒 पिरियड लक: बन्द',
+    pin_card_title: 'गोप्य स्टाफ PIN (RBAC + अटो भाषा)', pin_verified_badge: '2FA प्रमाणित',
+    pin_input_ph: 'गोप्य PIN हाल्नुहोस्', switch_staff_btn: 'लगइन / परिवर्तन',
+    owner_mgr_title: 'मालिकको स्टाफ, भूमिका र भाषा व्यवस्थापन',
+    owner_change_pin_lbl: 'मालिकको नयाँ गोप्य PIN (४–६ अङ्क):',
+    new_owner_pin_ph: 'नयाँ मालिक PIN', update_owner_pin_btn: 'मालिक PIN अपडेट',
+    add_staff_lbl: 'स्टाफ थप्नुहोस् वा अपडेट गर्नुहोस् (जुनसुकै भूमिका, संख्या र भाषा):',
+    staff_name_ph: 'नाम (उदा. वेटर १ / हरिस)',
+    staff_role_ph: 'भूमिका (उदा. Waiter / Treasurer)',
+    staff_pin_ph: 'गोप्य PIN',
+    acc_pos_only: 'बिलिङ मात्र (लेजर लुकाइएको)',
+    acc_full: 'पूर्ण पहुँच (लेजर + रिभर्स)',
+    save_staff_btn: 'स्टाफ सेभ गर्नुहोस्',
+    period_lock_on: '🔒 पिरियড लक: चालु', period_lock_off: '🔒 पिरियড लक: बन्द',
     kill_switch_on: '🚨 किल-स्विच: चालु', kill_switch_off: '🚨 किल-स्विच: बन्द',
     reset_demo_btn: 'डेमो रिसेट गर्नुहोस्',
     audit_trail_title: 'अडिट ट्रेल (परिवर्तन नहुने)', audit_badge: 'मेट्न मिल्दैन',
     col_time: 'समय', col_actor: 'कर्मचारी', col_detail: 'विवरण',
     conf_title: 'IACT ९५% प्रमाणीकरण गेट', conf_ok_btn: 'निश्चित — पोस्ट गर्नुहोस्',
     alert_need_item: 'कृपया कम्तिमा एउटा सामान लेख्नुहोस्।',
-    alert_invalid_pin: 'सही ४-अङ्कको PIN हाल्नुहोस् (1111 - 5555)।',
+    alert_invalid_pin: 'सही गोप्य PIN हाल्नुहोस्।',
+    alert_pin_len: 'PIN ४ देखि ६ अक्षरको हुनुपर्छ।',
+    alert_staff_fields: 'नाम, भूमिका र PIN लेख्नुहोस्।',
+    msg_owner_pin_updated: '🔑 मालिकको गोप्य PIN अपडेट भयो!',
+    msg_staff_saved: (name, role, lang) => `✅ ${name} (${role} • ${lang.toUpperCase()}) सेभ भयो!`,
     msg_no_mic: 'ℹ️ यो ब्राउजरमा लाइभ माइक चल्दैन।',
     msg_need_draft: '⚠️ लेजरमा पोस्ट गर्नुअघि बिल तयार पार्नुहोस्।',
-    msg_rbac_cash: '🔒 RBAC: यो भूमिकामा क्यासफ्लो हेर्ने अनुमति छैन।',
+    msg_rbac_cash: '🔒 RBAC: यो भूमिकामा क्यासफ्लো हेर्ने अनुमति छैन।',
     msg_new_page: '📄 नयाँ खाली पेज खुल्यो!',
     msg_tpl_saved: (name) => `💾 "${name}" सेभ भयो!`,
     msg_tpl_opened: (name, inv) => `📄 "${name}" नयाँ पेज (${inv}) मा खुल्यो।`,
     msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — कुल ${total}।`,
     msg_posted: (inv, total) => `✅ ${inv} (${total}) लेजरमा पोस्ट भयो!`,
-    msg_daily_cash: (m) => `📊 आजको क्यासफ्लो — आम्दानी: ${fmtCents(m.rev)} | नगद: ${fmtCents(m.cash)} | बैंक: ${fmtCents(m.bank)} | खर्च: ${fmtCents(m.exp)} | खुद: ${fmtCents(m.net)}`
+    msg_daily_cash: (m) => `📊 आजको क्यासफ्लো — आम्दानी: ${fmtCents(m.rev)} | नगद: ${fmtCents(m.cash)} | बैंक: ${fmtCents(m.bank)} | खर्च: ${fmtCents(m.exp)} | खुद: ${fmtCents(m.net)}`
   }
 };
 
-const STAFF_PINS = {
-  '1111': { name: 'Owner', role: 'owner', lang: 'dv', canViewLedger: true, canReverse: true },
-  '2222': { name: 'Waiter', role: 'waiter', lang: 'bn', canViewLedger: false, canReverse: false },
-  '3333': { name: 'Treasurer', role: 'treasurer', lang: 'ar', canViewLedger: true, canReverse: true },
-  '4444': { name: 'Manager', role: 'manager', lang: 'en', canViewLedger: true, canReverse: true },
-  '5555': { name: 'Resort Staff', role: 'cashier', lang: 'ne', canViewLedger: true, canReverse: false }
-};
+const STORAGE_KEY = 'getright_iact_state_v1';
+let state = loadState();
+let currentDraft = null;
+let recognition = null;
+let deferredInstallPrompt = null;
+let editorMode = 'draft';
+let editingTemplateId = null;
+let editingDocId = null;
+
+function escapeHtml(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+}
+
+function checkInstalledMode() {
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const btn = document.getElementById('installAppBtn');
+  if (btn && isStandalone) btn.style.display = 'none';
+}
+
+window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
+window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; const btn = document.getElementById('installAppBtn'); if (btn) btn.style.display = 'none'; });
+
+async function triggerInstallApp() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    if (choice && choice.outcome === 'accepted') {
+      const btn = document.getElementById('installAppBtn');
+      if (btn) btn.style.display = 'none';
+    }
+    return;
+  }
+  document.getElementById('installGuideModal').classList.add('open');
+}
+
+function closeInstallGuide() { document.getElementById('installGuideModal').classList.remove('open'); }
+
+function defaultState() {
+  return {
+    lang: 'dv',
+    domain: 'hospitality_resort',
+    whisper: false,
+    periodLocked: false,
+    killSwitch: false,
+    ownerPin: '1111',
+    ownerLang: 'dv',
+    staffList: [
+      { id: 'stf_waiter_1', name: 'Waiter 1', role: 'Waiter', pin: '2222', lang: 'bn', canViewLedger: false, canReverse: false },
+      { id: 'stf_treasurer_1', name: 'Treasurer', role: 'Treasurer', pin: '3333', lang: 'en', canViewLedger: true, canReverse: true }
+    ],
+    activeUser: { type: 'owner', name: 'Owner', role: 'Owner', lang: 'dv', canViewLedger: true, canReverse: true },
+    invoiceCounter: 1,
+    journals: [],
+    slips: [],
+    savedTemplates: [],
+    savedDocs: [],
+    auditLogs: [{ time: new Date().toLocaleTimeString(), actor: 'SYSTEM', action: 'BOOT', detail: 'IACT Core Ready' }]
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : {};
+    const def = defaultState();
+    return {
+      ...def,
+      ...parsed,
+      ownerPin: parsed.ownerPin || def.ownerPin,
+      ownerLang: parsed.ownerLang || parsed.lang || def.ownerLang,
+      staffList: Array.isArray(parsed.staffList) ? parsed.staffList : def.staffList,
+      activeUser: parsed.activeUser || def.activeUser,
+      savedTemplates: Array.isArray(parsed.savedTemplates) ? parsed.savedTemplates : [],
+      savedDocs: Array.isArray(parsed.savedDocs) ? parsed.savedDocs : []
+    };
+  } catch { return defaultState(); }
+}
+
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+
+function normalizeDigits(str) {
+  return String(str || '')
+    .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[০-৯]/g, d => String(d.charCodeAt(0) - 0x09E6))
+    .replace(/[०-९]/g, d => String(d.charCodeAt(0) - 0x0966));
+}
+
+const toCents = (v) => Math.round((Number(normalizeDigits(v)) || 0) * 100);
+const fmtCents = (c) => (c / 100).toFixed(2) + ' MVR';
+
+function addAudit(action, detail) {
+  const actorName = state.activeUser ? `${state.activeUser.name} (${state.activeUser.role})` : 'Owner';
+  state.auditLogs.unshift({ time: new Date().toLocaleTimeString(), actor: actorName, action, detail });
+  saveState();
+  renderAudit();
+}
+
+function renderActiveUserBadge() {
+  const u = state.activeUser || { name: 'Owner', role: 'Owner' };
+  document.getElementById('activeStaffBadge').textContent = `${u.name} • ${u.role}`;
+  document.getElementById('ownerStaffManager').style.display = (u.type === 'owner') ? 'block' : 'none';
+}
+
+function switchStaffByPin() {
+  const pin = normalizeDigits(document.getElementById('staffPinInput').value || '').trim();
+  if (!pin) return;
+
+  if (pin === state.ownerPin) {
+    state.activeUser = { type: 'owner', name: 'Owner', role: 'Owner', lang: state.ownerLang || state.lang, canViewLedger: true, canReverse: true };
+    document.getElementById('staffPinInput').value = '';
+    renderActiveUserBadge();
+    applyLang(state.activeUser.lang);
+    addAudit('LOGIN_OWNER', `lang=${state.activeUser.lang}`);
+    saveState();
+    return;
+  }
+
+  const matched = state.staffList.find(s => s.pin === pin);
+  if (!matched) {
+    alert(I18N[state.lang].alert_invalid_pin);
+    return;
+  }
+
+  state.activeUser = {
+    type: 'staff',
+    id: matched.id,
+    name: matched.name,
+    role: matched.role,
+    lang: matched.lang,
+    canViewLedger: !!matched.canViewLedger,
+    canReverse: !!matched.canReverse
+  };
+  document.getElementById('staffPinInput').value = '';
+  renderActiveUserBadge();
+  applyLang(matched.lang);
+  addAudit('LOGIN_STAFF', `${matched.name} (${matched.role}, ${matched.lang})`);
+  saveState();
+}
+
+function updateOwnerPin() {
+  const newPin = normalizeDigits(document.getElementById('newOwnerPinInput').value || '').trim();
+  if (newPin.length < 4 || newPin.length > 6) {
+    alert(I18N[state.lang].alert_pin_len);
+    return;
+  }
+  state.ownerPin = newPin;
+  state.ownerLang = state.lang;
+  document.getElementById('newOwnerPinInput').value = '';
+  addAudit('UPDATE_OWNER_PIN', 'Owner PIN updated');
+  saveState();
+  alert(I18N[state.lang].msg_owner_pin_updated);
+}
+
+function addOrUpdateStaff() {
+  const name = document.getElementById('newStaffNameInput').value.trim();
+  const role = document.getElementById('newStaffRoleInput').value.trim();
+  const pin = normalizeDigits(document.getElementById('newStaffPinInput').value || '').trim();
+  const lang = document.getElementById('newStaffLangSelect').value;
+  const access = document.getElementById('newStaffAccessSelect').value;
+
+  if (!name || !role || !pin) {
+    alert(I18N[state.lang].alert_staff_fields);
+    return;
+  }
+  if (pin.length < 4 || pin.length > 6) {
+    alert(I18N[state.lang].alert_pin_len);
+    return;
+  }
+
+  const canViewLedger = access === 'full';
+  const canReverse = access === 'full';
+
+  const existingIdx = state.staffList.findIndex(s => s.pin === pin || s.name.toLowerCase() === name.toLowerCase());
+  if (existingIdx !== -1) {
+    state.staffList[existingIdx] = { ...state.staffList[existingIdx], name, role, pin, lang, canViewLedger, canReverse };
+  } else {
+    state.staffList.push({ id: 'stf_' + Date.now(), name, role, pin, lang, canViewLedger, canReverse });
+  }
+
+  document.getElementById('newStaffNameInput').value = '';
+  document.getElementById('newStaffRoleInput').value = '';
+  document.getElementById('newStaffPinInput').value = '';
+  addAudit('SAVE_STAFF', `${name} (${role}, ${lang.toUpperCase()})`);
+  saveState();
+  renderStaffDirectory();
+  alert(I18N[state.lang].msg_staff_saved(name, role, lang));
+}
+
+function removeStaff(id) {
+  state.staffList = state.staffList.filter(s => s.id !== id);
+  addAudit('REMOVE_STAFF', id);
+  saveState();
+  renderStaffDirectory();
+}
+
+function renderStaffDirectory() {
+  const box = document.getElementById('staffDirectoryList');
+  if (!box) return;
+  box.innerHTML = state.staffList.map(s => `
+    <div class="saved-item">
+      <div class="saved-item-info">
+        <div class="saved-item-title">${escapeHtml(s.name)} • <span class="badge">${escapeHtml(s.role)}</span></div>
+        <div class="saved-item-meta">${escapeHtml(s.lang.toUpperCase())} • ${s.canViewLedger ? 'FULL' : 'POS'}</div>
+      </div>
+      <div class="saved-item-actions">
+        <button class="btn btn-danger btn-sm" onclick="removeStaff('${s.id}')">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
 
 const DOMAIN_PRESETS = {
   dv: {
@@ -1328,83 +1622,6 @@ const DOMAIN_PRESETS = {
   }
 };
 
-const STORAGE_KEY = 'getright_iact_state_v1';
-let state = loadState();
-let currentDraft = null;
-let recognition = null;
-let deferredInstallPrompt = null;
-let editorMode = 'draft';
-let editingTemplateId = null;
-let editingDocId = null;
-
-function escapeHtml(str) {
-  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-}
-
-function checkInstalledMode() {
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  const btn = document.getElementById('installAppBtn');
-  if (btn && isStandalone) btn.style.display = 'none';
-}
-
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
-window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; const btn = document.getElementById('installAppBtn'); if (btn) btn.style.display = 'none'; });
-
-async function triggerInstallApp() {
-  if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    const choice = await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    if (choice && choice.outcome === 'accepted') {
-      const btn = document.getElementById('installAppBtn');
-      if (btn) btn.style.display = 'none';
-    }
-    return;
-  }
-  document.getElementById('installGuideModal').classList.add('open');
-}
-
-function closeInstallGuide() { document.getElementById('installGuideModal').classList.remove('open'); }
-
-function defaultState() {
-  return {
-    lang: 'dv', domain: 'hospitality_resort', whisper: false, periodLocked: false, killSwitch: false,
-    activePin: '1111', invoiceCounter: 1, journals: [], slips: [], savedTemplates: [], savedDocs: [],
-    auditLogs: [{ time: new Date().toLocaleTimeString(), actor: 'SYSTEM', action: 'BOOT', detail: 'IACT Core Ready' }]
-  };
-}
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : {};
-    return {
-      ...defaultState(), ...parsed,
-      savedTemplates: Array.isArray(parsed.savedTemplates) ? parsed.savedTemplates : [],
-      savedDocs: Array.isArray(parsed.savedDocs) ? parsed.savedDocs : []
-    };
-  } catch { return defaultState(); }
-}
-
-function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
-
-function normalizeDigits(str) {
-  return String(str || '')
-    .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
-    .replace(/[০-৯]/g, d => String(d.charCodeAt(0) - 0x09E6))
-    .replace(/[०-९]/g, d => String(d.charCodeAt(0) - 0x0966));
-}
-
-const toCents = (v) => Math.round((Number(normalizeDigits(v)) || 0) * 100);
-const fmtCents = (c) => (c / 100).toFixed(2) + ' MVR';
-
-function addAudit(action, detail) {
-  const staff = STAFF_PINS[state.activePin];
-  state.auditLogs.unshift({ time: new Date().toLocaleTimeString(), actor: `${staff.name} (${staff.role})`, action, detail });
-  saveState();
-  renderAudit();
-}
-
 function isAnyPresetText(val) {
   const trimmed = (val || '').trim();
   if (!trimmed) return false;
@@ -1432,6 +1649,7 @@ function updateSecurityToggleButtons() {
 function applyLang(lang) {
   if (!I18N[lang]) return;
   state.lang = lang;
+  if (state.activeUser && state.activeUser.type === 'owner') state.ownerLang = lang;
   const dict = I18N[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = dict.dir;
@@ -1443,12 +1661,19 @@ function applyLang(lang) {
     if (dict[key] && typeof dict[key] === 'string') el.textContent = dict[key];
   });
 
-  // Dynamic placeholders & select options
   document.getElementById('optPayCash').textContent = dict.pay_cash;
   document.getElementById('optPayBank').textContent = dict.pay_bank;
   document.getElementById('optPayCredit').textContent = dict.pay_credit;
+  document.getElementById('optAccPos').textContent = dict.acc_pos_only;
+  document.getElementById('optAccFull').textContent = dict.acc_full;
+
   document.getElementById('blindCashInput').placeholder = dict.counted_cash_ph;
   document.getElementById('docTitleInput').placeholder = dict.doc_title_ph;
+  document.getElementById('staffPinInput').placeholder = dict.pin_input_ph;
+  document.getElementById('newOwnerPinInput').placeholder = dict.new_owner_pin_ph;
+  document.getElementById('newStaffNameInput').placeholder = dict.staff_name_ph;
+  document.getElementById('newStaffRoleInput').placeholder = dict.staff_role_ph;
+  document.getElementById('newStaffPinInput').placeholder = dict.staff_pin_ph;
 
   const voiceBox = document.getElementById('voiceText');
   voiceBox.placeholder = dict.voice_placeholder;
@@ -1462,6 +1687,7 @@ function applyLang(lang) {
   renderPresets();
   renderSavedTemplates();
   renderSavedDocs();
+  renderStaffDirectory();
   renderSlips();
   renderLedger();
   saveState();
@@ -1950,18 +2176,18 @@ function computeLedgerMetrics() {
 }
 
 function askDailyCash() {
-  const staff = STAFF_PINS[state.activePin];
-  if (!staff.canViewLedger) { showReply(I18N[state.lang].msg_rbac_cash); return; }
+  const u = state.activeUser || { canViewLedger: true };
+  if (!u.canViewLedger) { showReply(I18N[state.lang].msg_rbac_cash); return; }
   const msg = I18N[state.lang].msg_daily_cash(computeLedgerMetrics());
   showReply(state.whisper ? '🔇 ' + msg : msg);
 }
 
 function renderLedger() {
-  const staff = STAFF_PINS[state.activePin];
+  const u = state.activeUser || { canViewLedger: true };
   const dict = I18N[state.lang];
   const lockBox = document.getElementById('rbacLedgerLock');
   const content = document.getElementById('ledgerContent');
-  if (!staff.canViewLedger) { lockBox.classList.add('show'); content.style.display = 'none'; return; }
+  if (!u.canViewLedger) { lockBox.classList.add('show'); content.style.display = 'none'; return; }
   lockBox.classList.remove('show');
   content.style.display = 'block';
 
@@ -1996,8 +2222,8 @@ function renderLedger() {
 }
 
 function reverseJournal(idx) {
-  const staff = STAFF_PINS[state.activePin];
-  if (!staff.canReverse || state.periodLocked) return;
+  const u = state.activeUser || { canReverse: true };
+  if (!u.canReverse || state.periodLocked) return;
   const orig = state.journals[idx];
   if (orig.reversed) return;
   orig.reversed = true;
@@ -2145,19 +2371,6 @@ function exportAuditJSON() {
   addAudit('EXPORT_AUDIT', 'JSON');
 }
 
-function quickPin(pin) { document.getElementById('staffPinInput').value = pin; switchStaffByPin(); }
-
-function switchStaffByPin() {
-  const pin = document.getElementById('staffPinInput').value.trim();
-  const staff = STAFF_PINS[pin];
-  if (!staff) { alert(I18N[state.lang].alert_invalid_pin); return; }
-  state.activePin = pin;
-  document.getElementById('activeStaffBadge').textContent = `${staff.name} (${pin})`;
-  applyLang(staff.lang);
-  addAudit('STAFF_PIN_SWITCH', `${staff.name} (${staff.lang})`);
-  saveState();
-}
-
 function togglePeriodLock() {
   state.periodLocked = !state.periodLocked;
   updateSecurityToggleButtons();
@@ -2187,10 +2400,9 @@ function resetDemoData() { localStorage.removeItem(STORAGE_KEY); state = default
 
 function init() {
   checkInstalledMode();
+  renderActiveUserBadge();
   applyLang(state.lang);
   setDomain(state.domain);
-  const staff = STAFF_PINS[state.activePin];
-  document.getElementById('activeStaffBadge').textContent = `${staff.name} (${state.activePin})`;
   document.getElementById('whisperBtn').classList.toggle('active', state.whisper);
   document.getElementById('invoiceSeqBadge').textContent = `GR-2026-${String(state.invoiceCounter).padStart(4, '0')}`;
   renderAudit();
