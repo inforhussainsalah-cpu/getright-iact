@@ -11,316 +11,124 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <title>GetRight | IACT Universal Economic Platform</title>
+  <title>GetRight | Login</title>
   <style>
     :root {
-      --bg: #061C15;
-      --surface: #0B2E23;
-      --surface-2: #103D2F;
-      --border: #1E5745;
-      --green: #0B3D2E;
-      --green-light: #156B50;
-      --orange: #F57C00;
-      --orange-hover: #FF9800;
-      --gold: #D4AF37;
-      --gold-soft: rgba(212, 175, 55, 0.16);
-      --white: #F8FAF9;
-      --muted: #A7C4BA;
-      --danger: #E53935;
-      --danger-soft: rgba(229, 57, 53, 0.16);
-      --success: #2E7D32;
-      --success-soft: rgba(46, 125, 50, 0.22);
-      --radius: 14px;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --bg: #061C15; --surface: #0B2E23; --surface-2: #103D2F; --border: #1E5745;
+      --green: #0B3D2E; --green-light: #156B50; --orange: #F57C00; --orange-hover: #FF9800;
+      --gold: #D4AF37; --gold-soft: rgba(212, 175, 55, 0.16); --white: #F8FAF9; --muted: #A7C4BA;
+      --danger: #E53935; --danger-soft: rgba(229, 57, 53, 0.16); --success: #2E7D32;
+      --success-soft: rgba(46, 125, 50, 0.22); --radius: 14px; --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       font-family: 'MV Boli', 'Faruma', 'Noto Sans Thaana', 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at top right, #0F3E2F 0%, var(--bg) 60%);
-      color: var(--white);
-      min-height: 100vh;
-      line-height: 1.55;
-      padding-bottom: 84px;
+      color: var(--white); min-height: 100vh; line-height: 1.55; padding-bottom: 84px;
     }
+
+    /* Login Gate */
+    .login-screen {
+      min-height: 100vh; display: grid; place-items: center; padding: 18px;
+    }
+    .login-card {
+      width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--gold);
+      border-radius: 18px; padding: 22px; box-shadow: var(--shadow);
+    }
+    .login-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .login-field { margin-top: 12px; }
+    .login-field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .login-field input, .login-field select { width: 100%; }
 
     header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(6, 28, 21, 0.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      position: sticky; top: 0; z-index: 50; background: rgba(6, 28, 21, 0.94);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 12px 16px;
     }
-
     .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px;
     }
-
     .brand { display: flex; align-items: center; gap: 10px; }
-
     .logo-badge {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
+      width: 42px; height: 42px; border-radius: 12px;
       background: linear-gradient(135deg, var(--orange), var(--gold));
-      color: #061C15;
-      font-weight: 900;
-      font-size: 18px;
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 14px rgba(245, 124, 0, 0.35);
-      flex-shrink: 0;
+      color: #061C15; font-weight: 900; font-size: 18px; display: grid; place-items: center; flex-shrink: 0;
     }
-
-    .brand-title { font-size: 18px; font-weight: 800; color: var(--white); letter-spacing: 0.2px; }
+    .brand-title { font-size: 18px; font-weight: 800; color: var(--white); }
     .brand-sub { font-size: 11px; color: var(--gold); display: flex; align-items: center; gap: 6px; }
     .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #4CAF50; display: inline-block; }
-
     .top-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
     select, input, textarea {
-      background: var(--surface-2);
-      color: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 13px;
-      font-family: inherit;
-      outline: none;
+      background: var(--surface-2); color: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 11px; font-size: 13px; font-family: inherit; outline: none;
     }
-
     select:focus, input:focus, textarea:focus { border-color: var(--gold); }
 
     .pill-btn {
-      background: var(--surface-2);
-      color: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: inherit;
-      transition: 0.18s;
+      background: var(--surface-2); color: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; font-family: inherit;
     }
-
-    .pill-btn:hover { border-color: var(--gold); }
     .pill-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
-    .pill-btn.install-cta {
-      background: linear-gradient(135deg, var(--orange), #D96B00);
-      border-color: var(--gold);
-      color: #FFFFFF;
-      font-weight: 800;
-    }
+    .pill-btn.install-cta { background: linear-gradient(135deg, var(--orange), #D96B00); border-color: var(--gold); color: #FFF; font-weight: 800; }
     .pill-btn.danger-active { background: var(--danger-soft); border-color: var(--danger); color: #FF8A80; }
 
     main { max-width: 1120px; margin: 16px auto; padding: 0 14px; }
-
-    .domain-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 14px;
-      scrollbar-width: thin;
-    }
-
+    .domain-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
     .domain-chip {
-      white-space: nowrap;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      transition: 0.2s;
+      white-space: nowrap; padding: 8px 14px; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--border); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;
     }
-
-    .domain-chip.active {
-      background: linear-gradient(135deg, var(--orange), #D86900);
-      border-color: var(--gold);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(245, 124, 0, 0.3);
-    }
+    .domain-chip.active { background: linear-gradient(135deg, var(--orange), #D86900); border-color: var(--gold); color: #FFF; }
 
     .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
-
     .tab-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 11px 8px;
-      border-radius: var(--radius);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      transition: 0.2s;
-      text-align: center;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 11px 8px; border-radius: var(--radius); font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
     }
-
-    .tab-btn.active {
-      background: var(--surface-2);
-      border-color: var(--gold);
-      color: var(--gold);
-      box-shadow: inset 0 -3px 0 var(--orange);
-    }
-
+    .tab-btn.active { background: var(--surface-2); border-color: var(--gold); color: var(--gold); box-shadow: inset 0 -3px 0 var(--orange); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-
-    .card-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 16px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
     .card-title { font-size: 15px; font-weight: 800; color: var(--gold); }
-
-    .badge {
-      font-size: 11px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-weight: 700;
-      background: var(--gold-soft);
-      color: var(--gold);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-    }
-
+    .badge { font-size: 11px; padding: 3px 9px; border-radius: 999px; font-weight: 700; background: var(--gold-soft); color: var(--gold); border: 1px solid rgba(212, 175, 55, 0.35); }
     .badge.ok { background: var(--success-soft); color: #81C784; border-color: rgba(129, 199, 132, 0.4); }
-    .badge.err { background: var(--danger-soft); color: #FF8A80; border-color: rgba(255, 138, 128, 0.4); }
 
-    .btn {
-      border: none;
-      border-radius: 11px;
-      padding: 10px 14px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      font-family: inherit;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: 0.18s;
-    }
-
+    .btn { border: none; border-radius: 11px; padding: 10px 14px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
     .btn-primary { background: linear-gradient(135deg, var(--orange), #D96B00); color: #fff; }
-    .btn-primary:hover { background: var(--orange-hover); }
     .btn-gold { background: linear-gradient(135deg, var(--gold), #B69024); color: #061C15; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--white); }
-    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
     .btn-danger { background: var(--danger-soft); border: 1px solid var(--danger); color: #FF8A80; }
-
-    .btn-mic {
-      width: 100%;
-      padding: 14px;
-      font-size: 15px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #156B50, #0B3D2E);
-      border: 2px solid var(--gold);
-      color: var(--white);
-      margin-bottom: 10px;
-    }
-
-    .btn-mic.listening { background: linear-gradient(135deg, #C62828, #F57C00); animation: pulse 1.2s infinite; }
-
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(245, 124, 0, 0.6); }
-      70% { box-shadow: 0 0 0 14px rgba(245, 124, 0, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(245, 124, 0, 0); }
-    }
+    .btn-mic { width: 100%; padding: 14px; font-size: 15px; border-radius: 14px; background: linear-gradient(135deg, #156B50, #0B3D2E); border: 2px solid var(--gold); color: var(--white); margin-bottom: 10px; }
 
     .preset-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
-
-    .preset-btn {
-      background: var(--surface-2);
-      border: 1px dashed var(--border);
-      color: var(--muted);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      cursor: pointer;
-      font-family: inherit;
-      text-align: start;
-    }
-    .preset-btn:hover { border-color: var(--orange); color: var(--white); }
+    .preset-btn { background: var(--surface-2); border: 1px dashed var(--border); color: var(--muted); padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; font-family: inherit; }
 
     .saved-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
-
-    .saved-item {
-      background: #072219;
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 10px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .saved-item-info { min-width: 150px; flex: 1; }
+    .saved-item { background: #072219; border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .saved-item-info { flex: 1; min-width: 150px; }
     .saved-item-title { font-size: 13.5px; font-weight: 800; color: var(--white); }
     .saved-item-meta { font-size: 11.5px; color: var(--muted); }
     .saved-item-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .bill-box { background: #072219; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-
     table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     th, td { padding: 8px 6px; border-bottom: 1px solid rgba(30, 87, 69, 0.6); text-align: start; }
     th { color: var(--gold); font-weight: 700; }
-
     .num { font-family: ui-monospace, 'Cascadia Code', monospace; direction: ltr; unicode-bidi: embed; }
-
     .totals-row { display: flex; justify-content: space-between; padding: 5px 0; font-size: 13px; color: var(--muted); }
-    .totals-row.grand {
-      border-top: 1px solid var(--gold);
-      margin-top: 6px;
-      padding-top: 8px;
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--gold);
-    }
+    .totals-row.grand { border-top: 1px solid var(--gold); margin-top: 6px; padding-top: 8px; font-size: 17px; font-weight: 800; color: var(--gold); }
 
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; margin-bottom: 16px; }
     .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
     .kpi-label { font-size: 11.5px; color: var(--muted); }
     .kpi-value { font-size: 18px; font-weight: 800; color: var(--white); margin-top: 4px; }
-
-    .masked { filter: blur(7px); user-select: none; cursor: pointer; }
-    .masked:hover { filter: blur(0); }
+    .masked { filter: blur(7px); user-select: none; }
 
     .alert { padding: 11px 13px; border-radius: 11px; font-size: 13px; margin: 10px 0; display: none; }
     .alert.show { display: block; }
@@ -328,453 +136,320 @@
     .alert.success { background: var(--success-soft); border: 1px solid #66BB6A; color: #E8F5E9; }
     .alert.error { background: var(--danger-soft); border: 1px solid var(--danger); color: #FFCDD2; font-weight: 700; }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.76);
-      display: none;
-      place-items: center;
-      z-index: 100;
-      padding: 14px;
-      overflow-y: auto;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.76); display: none; place-items: center; z-index: 100; padding: 14px; }
     .modal-backdrop.open { display: grid; }
-    .modal {
-      background: var(--surface);
-      border: 1px solid var(--gold);
-      border-radius: 16px;
-      max-width: 520px;
-      width: 100%;
-      padding: 18px;
-      box-shadow: var(--shadow);
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    .edit-row {
-      display: grid;
-      grid-template-columns: 1fr 62px 86px 34px;
-      gap: 6px;
-      margin-bottom: 8px;
-      align-items: center;
-    }
-
+    .modal { background: var(--surface); border: 1px solid var(--gold); border-radius: 16px; max-width: 520px; width: 100%; padding: 18px; max-height: 90vh; overflow-y: auto; }
+    .edit-row { display: grid; grid-template-columns: 1fr 62px 86px 34px; gap: 6px; margin-bottom: 8px; }
     .edit-row input { width: 100%; padding: 7px 8px; font-size: 12.5px; }
-
-    .install-step-box {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-top: 10px;
-      font-size: 13px;
-    }
-    .install-step-box strong { color: var(--gold); display: block; margin-bottom: 4px; }
-
-    .doc-preview {
-      background: #FFFFFF;
-      color: #111827;
-      border-radius: 10px;
-      padding: 20px;
-      margin-top: 12px;
-      border-top: 6px solid #0B3D2E;
-    }
-    .doc-preview h3 { color: #0B3D2E; margin-bottom: 4px; }
-    .doc-preview table th { color: #0B3D2E; border-bottom: 2px solid #F57C00; }
-    .doc-preview table td { border-bottom: 1px solid #E5E7EB; color: #1F2937; }
-
+    .install-step-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 13px; }
+    .doc-preview { background: #FFF; color: #111827; border-radius: 10px; padding: 20px; margin-top: 12px; border-top: 6px solid #0B3D2E; }
     .row-flex { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .w-full { width: 100%; }
     .mt-2 { margin-top: 8px; }
     .mt-3 { margin-top: 12px; }
     .small { font-size: 12px; color: var(--muted); }
 
-    @media (max-width: 640px) {
-      .tabs { grid-template-columns: repeat(2, 1fr); }
-      .edit-row { grid-template-columns: 1fr 54px 76px 32px; }
-    }
-    @media print {
-      header, .domain-strip, .tabs, .no-print { display: none !important; }
-      body { background: #fff; color: #000; padding: 0; }
-      .card { border: none; box-shadow: none; background: #fff; color: #000; }
-    }
+    @media (max-width: 640px) { .tabs { grid-template-columns: repeat(2, 1fr); } }
+    @media print { header, .domain-strip, .tabs, .no-print { display: none !important; } body { background: #fff; color: #000; } }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="header-inner">
-    <div class="brand">
+<!-- LOGIN GATE (Shown first until Owner or Staff logs in) -->
+<section class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-head">
       <div class="logo-badge">GR</div>
       <div>
-        <div class="brand-title" id="appBrandTitle">ގެޓްރައިޓް (GetRight)</div>
-        <div class="brand-sub">
-          <span class="status-dot" id="netDot"></span>
-          <span id="appBrandSub" data-i18n="brand_sub"></span>
-        </div>
+        <div class="brand-title" id="loginBrandTitle">ގެޓްރައިޓް (GetRight)</div>
+        <div class="small" id="loginSubtitle">Owner &amp; Staff Login • IACT Platform</div>
       </div>
     </div>
 
-    <div class="top-controls">
-      <select id="langSelect" aria-label="Language">
+    <div class="login-field">
+      <label id="loginLangLbl">Language / ބަސް</label>
+      <select id="loginLangSelect" onchange="applyLang(this.value)">
         <option value="dv">ދިވެހި (DV)</option>
         <option value="en">English (EN)</option>
         <option value="ar">العربية (AR)</option>
         <option value="bn">বাংলা (BN)</option>
         <option value="ne">नेपाली (NE)</option>
       </select>
+    </div>
 
-      <button class="pill-btn install-cta" id="installAppBtn" onclick="triggerInstallApp()">
-        📲 <span data-i18n="install_app"></span>
-      </button>
+    <div class="login-field">
+      <label id="loginUserLbl">Username</label>
+      <input type="text" id="loginUsername" placeholder="owner" autocomplete="username" />
+    </div>
 
-      <button class="pill-btn" id="whisperBtn" onclick="toggleWhisper()">
-        🔇 <span data-i18n="whisper"></span>
-      </button>
+    <div class="login-field">
+      <label id="loginPinLbl">PIN / Password</label>
+      <input type="password" maxlength="12" id="loginPin" placeholder="••••" autocomplete="current-password" />
+    </div>
 
-      <button class="pill-btn" id="pinStatusBtn" onclick="switchTab('security')">
-        🔐 <span id="activeStaffBadge"></span>
-      </button>
+    <div class="alert error" id="loginErrorBox"></div>
+
+    <button class="btn btn-gold w-full mt-3" onclick="handleLogin()">🔐 <span id="loginBtnLbl">Login</span></button>
+
+    <div class="small mt-3" id="loginHint">
+      Owner default: <strong>owner</strong> / <strong>1111</strong> (change PIN inside Security).
     </div>
   </div>
-</header>
+</section>
 
-<main>
-  <div class="alert error" id="killSwitchBanner" data-i18n="kill_banner"></div>
-
-  <div class="domain-strip" id="domainStrip">
-    <button class="domain-chip active" data-domain="hospitality_resort" onclick="setDomain('hospitality_resort')">🍽️ <span data-i18n="dom_hosp"></span></button>
-    <button class="domain-chip" data-domain="micro_trade" onclick="setDomain('micro_trade')">🏠 <span data-i18n="dom_micro"></span></button>
-    <button class="domain-chip" data-domain="retail_wholesale" onclick="setDomain('retail_wholesale')">🏪 <span data-i18n="dom_retail"></span></button>
-    <button class="domain-chip" data-domain="ngo_charity" onclick="setDomain('ngo_charity')">🤝 <span data-i18n="dom_ngo"></span></button>
-    <button class="domain-chip" data-domain="cooperative" onclick="setDomain('cooperative')">🏛️ <span data-i18n="dom_coop"></span></button>
-    <button class="domain-chip" data-domain="auction" onclick="setDomain('auction')">🔨 <span data-i18n="dom_auction"></span></button>
-  </div>
-
-  <nav class="tabs no-print">
-    <button class="tab-btn active" data-tab="pos" onclick="switchTab('pos')">🎙️ <span data-i18n="tab_pos"></span></button>
-    <button class="tab-btn" data-tab="ledger" onclick="switchTab('ledger')">📊 <span data-i18n="tab_ledger"></span></button>
-    <button class="tab-btn" data-tab="ocr" onclick="switchTab('ocr')">📷 <span data-i18n="tab_ocr"></span></button>
-    <button class="tab-btn" data-tab="security" onclick="switchTab('security')">🛡️ <span data-i18n="tab_sec"></span></button>
-  </nav>
-
-  <!-- TAB 1: VOICE & POS -->
-  <section class="tab-panel active" id="panel-pos">
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title" data-i18n="voice_engine_title"></div>
-          <span class="badge ok" id="domainModeBadge">HOSPITALITY</span>
+<!-- APP SHELL (Hidden until logged in) -->
+<div id="appShell" style="display:none;">
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-badge">GR</div>
+        <div>
+          <div class="brand-title" id="appBrandTitle">ގެޓްރައިޓް (GetRight)</div>
+          <div class="brand-sub"><span class="status-dot"></span><span data-i18n="brand_sub"></span></div>
         </div>
-
-        <button class="btn btn-mic" id="micBtn" onclick="toggleVoiceCapture()">
-          🎙️ <span id="micLabel" data-i18n="tap_speak"></span>
-        </button>
-
-        <textarea id="voiceText" rows="3" class="w-full" placeholder=""></textarea>
-
-        <div class="small mt-2" data-i18n="quick_presets"></div>
-        <div class="preset-list" id="presetContainer"></div>
-
-        <div class="row-flex mt-3">
-          <label class="small"><input type="checkbox" id="chkServiceCharge" checked onchange="recalcCurrentDraft()" /> <span data-i18n="svc_charge"></span></label>
-          <label class="small"><input type="checkbox" id="chkGst" onchange="recalcCurrentDraft()" /> <span data-i18n="gst_8"></span></label>
-          <select id="paymentMethodSelect" onchange="recalcCurrentDraft()">
-            <option value="cash" id="optPayCash"></option>
-            <option value="bank_transfer" id="optPayBank"></option>
-            <option value="credit" id="optPayCredit"></option>
-          </select>
-        </div>
-
-        <div class="row-flex mt-3">
-          <button class="btn btn-primary" onclick="processIACTCommand()">⚡ <span data-i18n="process_btn"></span></button>
-          <button class="btn btn-outline" onclick="askDailyCash()">💬 <span data-i18n="ask_cash_btn"></span></button>
-          <button class="btn btn-outline" onclick="startNewBlankPage()">📄 <span data-i18n="new_page"></span></button>
-        </div>
-
-        <div class="alert info" id="iactReplyBox"></div>
       </div>
 
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title" data-i18n="bill_preview_title"></div>
-          <span class="badge num" id="invoiceSeqBadge">GR-2026-0001</span>
-        </div>
+      <div class="top-controls">
+        <select id="langSelect" aria-label="Language">
+          <option value="dv">ދިވެހި (DV)</option>
+          <option value="en">English (EN)</option>
+          <option value="ar">العربية (AR)</option>
+          <option value="bn">বাংলা (BN)</option>
+          <option value="ne">नेपाली (NE)</option>
+        </select>
 
-        <div class="bill-box" id="billBox">
-          <div class="row-flex" style="justify-content:space-between; margin-bottom:8px;">
-            <div>
-              <strong id="billTargetLabel">—</strong>
-              <div class="small" id="billMetaLabel">GetRight IACT</div>
-            </div>
-            <canvas id="qrCanvas" width="68" height="68" style="background:#fff; border-radius:6px; padding:3px;"></canvas>
-          </div>
-
-          <table>
-            <thead>
-              <tr>
-                <th data-i18n="col_item"></th>
-                <th data-i18n="col_qty"></th>
-                <th data-i18n="col_price"></th>
-                <th data-i18n="col_total"></th>
-              </tr>
-            </thead>
-            <tbody id="billItemsBody">
-              <tr><td colspan="4" class="small" style="text-align:center;">—</td></tr>
-            </tbody>
-          </table>
-
-          <div class="mt-3">
-            <div class="totals-row"><span data-i18n="subtotal"></span><span class="num" id="billSubtotal">0.00 MVR</span></div>
-            <div class="totals-row"><span data-i18n="svc_charge"></span><span class="num" id="billSvc">0.00 MVR</span></div>
-            <div class="totals-row"><span data-i18n="tax_label"></span><span class="num" id="billTax">0.00 MVR</span></div>
-            <div class="totals-row grand"><span data-i18n="grand_total"></span><span class="num" id="billTotal">0.00 MVR</span></div>
-          </div>
-        </div>
-
-        <div class="row-flex mt-3 no-print">
-          <button class="btn btn-gold" id="postBillBtn" onclick="commitCurrentDraft()">✅ <span data-i18n="commit_ledger"></span></button>
-          <button class="btn btn-outline" onclick="openEditor('draft')">✏️ <span data-i18n="edit_bill"></span></button>
-          <button class="btn btn-outline" onclick="openEditor('new_template')">💾 <span data-i18n="save_tpl"></span></button>
-          <button class="btn btn-outline" onclick="shareWhatsAppViber()">📲 <span data-i18n="share_viber"></span></button>
-          <button class="btn btn-outline" onclick="window.print()">🖨️ <span data-i18n="print_btn"></span></button>
-        </div>
+        <button class="pill-btn install-cta" id="installAppBtn" onclick="triggerInstallApp()">📲 <span data-i18n="install_app"></span></button>
+        <button class="pill-btn" id="whisperBtn" onclick="toggleWhisper()">🔇 <span data-i18n="whisper"></span></button>
+        <button class="pill-btn" id="pinStatusBtn" onclick="switchTab('security')">👤 <span id="activeStaffBadge"></span></button>
+        <button class="pill-btn danger-active" onclick="logoutUser()">🚪 <span data-i18n="logout_btn"></span></button>
       </div>
     </div>
+  </header>
 
-    <div class="card no-print">
-      <div class="card-header">
-        <div class="card-title">⭐ <span data-i18n="saved_tpl_title"></span></div>
-        <button class="btn btn-gold btn-sm" onclick="openEditor('new_template')">➕ <span data-i18n="create_tpl_btn"></span></button>
-      </div>
-      <div class="small" data-i18n="saved_tpl_hint"></div>
-      <div class="saved-list" id="savedTemplatesList"></div>
+  <main>
+    <div class="alert error" id="killSwitchBanner" data-i18n="kill_banner"></div>
+
+    <div class="domain-strip">
+      <button class="domain-chip active" data-domain="hospitality_resort" onclick="setDomain('hospitality_resort')">🍽️ <span data-i18n="dom_hosp"></span></button>
+      <button class="domain-chip" data-domain="micro_trade" onclick="setDomain('micro_trade')">🏠 <span data-i18n="dom_micro"></span></button>
+      <button class="domain-chip" data-domain="retail_wholesale" onclick="setDomain('retail_wholesale')">🏪 <span data-i18n="dom_retail"></span></button>
+      <button class="domain-chip" data-domain="ngo_charity" onclick="setDomain('ngo_charity')">🤝 <span data-i18n="dom_ngo"></span></button>
+      <button class="domain-chip" data-domain="cooperative" onclick="setDomain('cooperative')">🏛️ <span data-i18n="dom_coop"></span></button>
+      <button class="domain-chip" data-domain="auction" onclick="setDomain('auction')">🔨 <span data-i18n="dom_auction"></span></button>
     </div>
-  </section>
 
-  <!-- TAB 2: CASHFLOW & DOUBLE-ENTRY LEDGER -->
-  <section class="tab-panel" id="panel-ledger">
-    <div id="rbacLedgerLock" class="alert error" data-i18n="rbac_lock_msg"></div>
+    <nav class="tabs no-print">
+      <button class="tab-btn active" data-tab="pos" onclick="switchTab('pos')">🎙️ <span data-i18n="tab_pos"></span></button>
+      <button class="tab-btn" data-tab="ledger" onclick="switchTab('ledger')">📊 <span data-i18n="tab_ledger"></span></button>
+      <button class="tab-btn" data-tab="ocr" onclick="switchTab('ocr')">📷 <span data-i18n="tab_ocr"></span></button>
+      <button class="tab-btn" data-tab="security" onclick="switchTab('security')">🛡️ <span data-i18n="tab_sec"></span></button>
+    </nav>
 
-    <div id="ledgerContent">
-      <div class="kpi-grid">
-        <div class="kpi">
-          <div class="kpi-label" data-i18n="kpi_revenue"></div>
-          <div class="kpi-value num" id="kpiRevenue">0.00 MVR</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label" data-i18n="kpi_cash"></div>
-          <div class="kpi-value num" id="kpiCash">0.00 MVR</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label" data-i18n="kpi_bank"></div>
-          <div class="kpi-value num" id="kpiBank">0.00 MVR</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label" data-i18n="kpi_expense"></div>
-          <div class="kpi-value num" id="kpiExpense">0.00 MVR</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-label" data-i18n="kpi_net"></div>
-          <div class="kpi-value num" id="kpiNet" style="color:var(--gold);">0.00 MVR</div>
-        </div>
-      </div>
-
+    <!-- TAB 1 -->
+    <section class="tab-panel active" id="panel-pos">
       <div class="grid-2">
         <div class="card">
           <div class="card-header">
-            <div class="card-title" data-i18n="journal_title"></div>
-            <span class="badge ok" id="ledgerBalanceBadge">DR = CR ✓</span>
+            <div class="card-title" data-i18n="voice_engine_title"></div>
+            <span class="badge ok" id="domainModeBadge">HOSPITALITY</span>
           </div>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th data-i18n="col_ref"></th>
-                  <th data-i18n="col_desc"></th>
-                  <th data-i18n="col_dr"></th>
-                  <th data-i18n="col_cr"></th>
-                  <th data-i18n="col_action"></th>
-                </tr>
-              </thead>
-              <tbody id="journalTableBody"></tbody>
-            </table>
+          <button class="btn btn-mic" id="micBtn" onclick="toggleVoiceCapture()">🎙️ <span data-i18n="tap_speak"></span></button>
+          <textarea id="voiceText" rows="3" class="w-full"></textarea>
+          <div class="small mt-2" data-i18n="quick_presets"></div>
+          <div class="preset-list" id="presetContainer"></div>
+          <div class="row-flex mt-3">
+            <label class="small"><input type="checkbox" id="chkServiceCharge" checked onchange="recalcCurrentDraft()" /> <span data-i18n="svc_charge"></span></label>
+            <label class="small"><input type="checkbox" id="chkGst" onchange="recalcCurrentDraft()" /> <span data-i18n="gst_8"></span></label>
+            <select id="paymentMethodSelect" onchange="recalcCurrentDraft()">
+              <option value="cash" id="optPayCash"></option>
+              <option value="bank_transfer" id="optPayBank"></option>
+              <option value="credit" id="optPayCredit"></option>
+            </select>
           </div>
           <div class="row-flex mt-3">
-            <button class="btn btn-outline" onclick="exportAuditJSON()">📦 <span data-i18n="export_audit"></span></button>
+            <button class="btn btn-primary" onclick="processIACTCommand()">⚡ <span data-i18n="process_btn"></span></button>
+            <button class="btn btn-outline" onclick="askDailyCash()">💬 <span data-i18n="ask_cash_btn"></span></button>
+            <button class="btn btn-outline" onclick="startNewBlankPage()">📄 <span data-i18n="new_page"></span></button>
           </div>
+          <div class="alert info" id="iactReplyBox"></div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title" data-i18n="blind_close_title"></div>
-            <span class="badge">IFRS + MIRA</span>
+            <div class="card-title" data-i18n="bill_preview_title"></div>
+            <span class="badge num" id="invoiceSeqBadge">GR-2026-0001</span>
           </div>
+          <div class="bill-box" id="billBox">
+            <div class="row-flex" style="justify-content:space-between; margin-bottom:8px;">
+              <div><strong id="billTargetLabel">—</strong><div class="small" id="billMetaLabel">GetRight IACT</div></div>
+              <canvas id="qrCanvas" width="68" height="68" style="background:#fff; border-radius:6px; padding:3px;"></canvas>
+            </div>
+            <table>
+              <thead><tr><th data-i18n="col_item"></th><th data-i18n="col_qty"></th><th data-i18n="col_price"></th><th data-i18n="col_total"></th></tr></thead>
+              <tbody id="billItemsBody"><tr><td colspan="4" class="small" style="text-align:center;">—</td></tr></tbody>
+            </table>
+            <div class="mt-3">
+              <div class="totals-row"><span data-i18n="subtotal"></span><span class="num" id="billSubtotal">0.00 MVR</span></div>
+              <div class="totals-row"><span data-i18n="svc_charge"></span><span class="num" id="billSvc">0.00 MVR</span></div>
+              <div class="totals-row"><span data-i18n="tax_label"></span><span class="num" id="billTax">0.00 MVR</span></div>
+              <div class="totals-row grand"><span data-i18n="grand_total"></span><span class="num" id="billTotal">0.00 MVR</span></div>
+            </div>
+          </div>
+          <div class="row-flex mt-3 no-print">
+            <button class="btn btn-gold" onclick="commitCurrentDraft()">✅ <span data-i18n="commit_ledger"></span></button>
+            <button class="btn btn-outline" onclick="openEditor('draft')">✏️ <span data-i18n="edit_bill"></span></button>
+            <button class="btn btn-outline" onclick="openEditor('new_template')">💾 <span data-i18n="save_tpl"></span></button>
+            <button class="btn btn-outline" onclick="shareWhatsAppViber()">📲 <span data-i18n="share_viber"></span></button>
+            <button class="btn btn-outline" onclick="window.print()">🖨️ <span data-i18n="print_btn"></span></button>
+          </div>
+        </div>
+      </div>
 
-          <div class="small" data-i18n="blind_close_hint"></div>
+      <div class="card no-print">
+        <div class="card-header">
+          <div class="card-title">⭐ <span data-i18n="saved_tpl_title"></span></div>
+          <button class="btn btn-gold btn-sm" onclick="openEditor('new_template')">➕ <span data-i18n="create_tpl_btn"></span></button>
+        </div>
+        <div class="small" data-i18n="saved_tpl_hint"></div>
+        <div class="saved-list" id="savedTemplatesList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section class="tab-panel" id="panel-ledger">
+      <div id="rbacLedgerLock" class="alert error" data-i18n="rbac_lock_msg"></div>
+      <div id="ledgerContent">
+        <div class="kpi-grid">
+          <div class="kpi"><div class="kpi-label" data-i18n="kpi_revenue"></div><div class="kpi-value num" id="kpiRevenue">0.00 MVR</div></div>
+          <div class="kpi"><div class="kpi-label" data-i18n="kpi_cash"></div><div class="kpi-value num" id="kpiCash">0.00 MVR</div></div>
+          <div class="kpi"><div class="kpi-label" data-i18n="kpi_bank"></div><div class="kpi-value num" id="kpiBank">0.00 MVR</div></div>
+          <div class="kpi"><div class="kpi-label" data-i18n="kpi_expense"></div><div class="kpi-value num" id="kpiExpense">0.00 MVR</div></div>
+          <div class="kpi"><div class="kpi-label" data-i18n="kpi_net"></div><div class="kpi-value num" id="kpiNet" style="color:var(--gold);">0.00 MVR</div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div class="card-title" data-i18n="journal_title"></div><span class="badge ok">DR = CR ✓</span></div>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead><tr><th data-i18n="col_ref"></th><th data-i18n="col_desc"></th><th data-i18n="col_dr"></th><th data-i18n="col_cr"></th><th data-i18n="col_action"></th></tr></thead>
+                <tbody id="journalTableBody"></tbody>
+              </table>
+            </div>
+            <div class="row-flex mt-3">
+              <button class="btn btn-outline" onclick="exportAuditJSON()">📦 <span data-i18n="export_audit"></span></button>
+              <label class="btn btn-outline" style="cursor:pointer;">📥 <span data-i18n="import_backup"></span><input type="file" accept="application/json" style="display:none;" onchange="importAuditJSON(event)" /></label>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title" data-i18n="blind_close_title"></div><span class="badge">IFRS + MIRA</span></div>
+            <div class="small" data-i18n="blind_close_hint"></div>
+            <div class="row-flex mt-2">
+              <input type="number" step="0.01" id="blindCashInput" style="flex:1;" />
+              <button class="btn btn-primary" onclick="runBlindShiftClose()">🔍 <span data-i18n="z_report_btn"></span></button>
+            </div>
+            <div class="alert" id="blindCloseResult"></div>
+            <hr style="border-color:var(--border); margin:14px 0;" />
+            <div class="totals-row"><span data-i18n="mira_tax_lbl"></span><span class="num" id="miraTaxVal">0.00 MVR</span></div>
+            <div class="totals-row"><span data-i18n="svc_pool_lbl"></span><span class="num" id="svcPoolVal">0.00 MVR</span></div>
+            <div class="totals-row"><span data-i18n="zakat_est_lbl"></span><span class="num" id="zakatEstVal" style="color:var(--gold);">0.00 MVR</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section class="tab-panel" id="panel-ocr">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">🛡️ <span data-i18n="slip_guard_title"></span></div><span class="badge ok" data-i18n="slip_guard_badge"></span></div>
+          <div class="small" data-i18n="slip_hint"></div>
           <div class="row-flex mt-2">
-            <input type="number" step="0.01" id="blindCashInput" placeholder="" style="flex:1;" />
-            <button class="btn btn-primary" onclick="runBlindShiftClose()">🔍 <span data-i18n="z_report_btn"></span></button>
+            <input type="text" id="slipRefInput" placeholder="BML-2026-889412" style="flex:1;" />
+            <input type="number" id="slipAmtInput" placeholder="MVR" style="width:110px;" value="423.50" />
           </div>
-          <div class="alert" id="blindCloseResult"></div>
-
+          <div class="row-flex mt-2">
+            <button class="btn btn-primary" onclick="verifyBankSlip()">✅ <span data-i18n="verify_slip_btn"></span></button>
+            <button class="btn btn-gold" onclick="demoDuplicateSlip()">⚡ <span data-i18n="demo_scan_btn"></span></button>
+          </div>
+          <div class="alert" id="slipAlertBox"></div>
+          <div class="mt-3"><div class="small" data-i18n="verified_slips_lbl"></div><div id="slipRegistryList" class="small mt-2 num"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">📷 <span data-i18n="photo_studio_title"></span></div><span class="badge" data-i18n="photo_studio_badge"></span></div>
+          <div class="small" data-i18n="photo_hint"></div>
+          <div class="row-flex mt-2"><input type="file" id="photoFileInput" accept="image/*" capture="environment" onchange="sanitizeUploadedPhoto(event)" class="w-full" /></div>
+          <div class="alert" id="sanitizeAlertBox"></div>
+          <div class="row-flex mt-2"><input type="text" id="docTitleInput" class="w-full" /></div>
+          <textarea id="ocrRawList" rows="4" class="w-full mt-2"></textarea>
+          <div class="row-flex mt-2">
+            <button class="btn btn-primary" onclick="generateFormalDoc()">📄 <span data-i18n="gen_doc_btn"></span></button>
+            <button class="btn btn-gold" onclick="saveCurrentDoc()">💾 <span data-i18n="save_doc"></span></button>
+            <button class="btn btn-outline" onclick="newBlankDocPage()">📄 <span data-i18n="new_page"></span></button>
+            <button class="btn btn-outline" onclick="window.print()">🖨️ <span data-i18n="pdf_print_btn"></span></button>
+          </div>
+          <div class="doc-preview" id="formalDocPreview" style="display:none;"></div>
           <hr style="border-color:var(--border); margin:14px 0;" />
-
-          <div class="totals-row"><span data-i18n="mira_tax_lbl"></span><span class="num" id="miraTaxVal">0.00 MVR</span></div>
-          <div class="totals-row"><span data-i18n="svc_pool_lbl"></span><span class="num" id="svcPoolVal">0.00 MVR</span></div>
-          <div class="totals-row"><span data-i18n="zakat_est_lbl"></span><span class="num" id="zakatEstVal" style="color:var(--gold);">0.00 MVR</span></div>
+          <div class="small" data-i18n="saved_docs_title"></div>
+          <div class="saved-list" id="savedDocsList"></div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- TAB 3: PHOTO OCR, SANITIZER & BML SLIP GUARD -->
-  <section class="tab-panel" id="panel-ocr">
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🛡️ <span data-i18n="slip_guard_title"></span></div>
-          <span class="badge ok" data-i18n="slip_guard_badge"></span>
-        </div>
-
-        <div class="small" data-i18n="slip_hint"></div>
-
-        <div class="row-flex mt-2">
-          <input type="text" id="slipRefInput" placeholder="BML-2026-889412" style="flex:1;" />
-          <input type="number" id="slipAmtInput" placeholder="MVR" style="width:110px;" value="423.50" />
-        </div>
-
-        <div class="row-flex mt-2">
-          <button class="btn btn-primary" onclick="verifyBankSlip()">✅ <span data-i18n="verify_slip_btn"></span></button>
-          <button class="btn btn-gold" onclick="demoDuplicateSlip()">⚡ <span data-i18n="demo_scan_btn"></span></button>
-        </div>
-
-        <div class="alert" id="slipAlertBox"></div>
-
-        <div class="mt-3">
-          <div class="small" data-i18n="verified_slips_lbl"></div>
-          <div id="slipRegistryList" class="small mt-2 num"></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">📷 <span data-i18n="photo_studio_title"></span></div>
-          <span class="badge" data-i18n="photo_studio_badge"></span>
-        </div>
-
-        <div class="small" data-i18n="photo_hint"></div>
-
-        <div class="row-flex mt-2">
-          <input type="file" id="photoFileInput" accept="image/*" capture="environment" onchange="sanitizeUploadedPhoto(event)" class="w-full" />
-        </div>
-        <div class="alert" id="sanitizeAlertBox"></div>
-
-        <div class="row-flex mt-2">
-          <input type="text" id="docTitleInput" class="w-full" placeholder="" />
-        </div>
-
-        <textarea id="ocrRawList" rows="4" class="w-full mt-2" placeholder=""></textarea>
-
-        <div class="row-flex mt-2">
-          <button class="btn btn-primary" onclick="generateFormalDoc()">📄 <span data-i18n="gen_doc_btn"></span></button>
-          <button class="btn btn-gold" onclick="saveCurrentDoc()">💾 <span data-i18n="save_doc"></span></button>
-          <button class="btn btn-outline" onclick="newBlankDocPage()">📄 <span data-i18n="new_page"></span></button>
-          <button class="btn btn-outline" onclick="window.print()">🖨️ <span data-i18n="pdf_print_btn"></span></button>
-        </div>
-
-        <div class="doc-preview" id="formalDocPreview" style="display:none;"></div>
-
-        <hr style="border-color:var(--border); margin:14px 0;" />
-        <div class="small" data-i18n="saved_docs_title"></div>
-        <div class="saved-list" id="savedDocsList"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 4: SECURITY, RBAC PIN & OWNER STAFF MANAGER -->
-  <section class="tab-panel" id="panel-security">
-    <div class="grid-2">
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🔐 <span data-i18n="pin_card_title"></span></div>
-          <span class="badge ok" data-i18n="pin_verified_badge"></span>
-        </div>
-
-        <div class="row-flex">
-          <input type="password" maxlength="6" id="staffPinInput" placeholder="" style="flex:1;" />
-          <button class="btn btn-gold" onclick="switchStaffByPin()">🔓 <span data-i18n="switch_staff_btn"></span></button>
-        </div>
-
-        <!-- Owner-only Staff & Role Manager (No public PIN buttons) -->
-        <div id="ownerStaffManager" style="display:none; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">
-          <div class="card-title" style="margin-bottom:8px;">👑 <span data-i18n="owner_mgr_title"></span></div>
-
-          <div class="small" data-i18n="owner_change_pin_lbl"></div>
-          <div class="row-flex mt-2">
-            <input type="password" maxlength="6" id="newOwnerPinInput" placeholder="" style="flex:1;" />
-            <button class="btn btn-primary btn-sm" onclick="updateOwnerPin()">🔑 <span data-i18n="update_owner_pin_btn"></span></button>
+    <!-- TAB 4 -->
+    <section class="tab-panel" id="panel-security">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header"><div class="card-title">👑 <span data-i18n="owner_mgr_title"></span></div><span class="badge ok">RBAC</span></div>
+          <div id="ownerStaffManager" style="display:none;">
+            <div class="small" data-i18n="owner_change_pin_lbl"></div>
+            <div class="row-flex mt-2">
+              <input type="text" id="newOwnerUsernameInput" placeholder="owner" style="width:130px;" />
+              <input type="password" maxlength="12" id="newOwnerPinInput" style="flex:1;" />
+              <button class="btn btn-primary btn-sm" onclick="updateOwnerCredentials()">🔑 <span data-i18n="update_owner_pin_btn"></span></button>
+            </div>
+            <div class="small mt-3" data-i18n="add_staff_lbl"></div>
+            <div class="row-flex mt-2">
+              <input type="text" id="newStaffUserInput" placeholder="username (e.g. waiter1)" style="flex:1; min-width:120px;" />
+              <input type="text" id="newStaffNameInput" style="flex:1; min-width:120px;" />
+              <input type="text" id="newStaffRoleInput" style="flex:1; min-width:120px;" />
+            </div>
+            <div class="row-flex mt-2">
+              <input type="password" maxlength="12" id="newStaffPinInput" style="width:120px;" />
+              <select id="newStaffLangSelect" style="flex:1;">
+                <option value="bn">বাংলা (BN)</option>
+                <option value="en">English (EN)</option>
+                <option value="dv">ދިވެހި (DV)</option>
+                <option value="ar">العربية (AR)</option>
+                <option value="ne">नेपाली (NE)</option>
+              </select>
+              <select id="newStaffAccessSelect">
+                <option value="pos_only" id="optAccPos"></option>
+                <option value="full" id="optAccFull"></option>
+              </select>
+            </div>
+            <div class="row-flex mt-2"><button class="btn btn-gold btn-sm" onclick="addOrUpdateStaff()">➕ <span data-i18n="save_staff_btn"></span></button></div>
+            <div class="saved-list mt-3" id="staffDirectoryList"></div>
+            <hr style="border-color:var(--border); margin:14px 0;" />
           </div>
 
-          <div class="small mt-3" data-i18n="add_staff_lbl"></div>
-          <div class="row-flex mt-2">
-            <input type="text" id="newStaffNameInput" placeholder="" style="flex:1; min-width:120px;" />
-            <input type="text" id="newStaffRoleInput" placeholder="" style="flex:1; min-width:120px;" />
+          <div class="row-flex">
+            <button class="pill-btn" id="periodLockBtn" onclick="togglePeriodLock()"></button>
+            <button class="pill-btn" id="killSwitchBtn" onclick="toggleKillSwitch()"></button>
+            <button class="pill-btn" onclick="resetDemoData()">♻️ <span data-i18n="reset_demo_btn"></span></button>
           </div>
-          <div class="row-flex mt-2">
-            <input type="password" maxlength="6" id="newStaffPinInput" placeholder="" style="width:120px;" />
-            <select id="newStaffLangSelect" style="flex:1;">
-              <option value="bn">বাংলা (BN)</option>
-              <option value="en">English (EN)</option>
-              <option value="dv">ދިވެހި (DV)</option>
-              <option value="ar">العربية (AR)</option>
-              <option value="ne">नेपाली (NE)</option>
-            </select>
-            <select id="newStaffAccessSelect">
-              <option value="pos_only" id="optAccPos"></option>
-              <option value="full" id="optAccFull"></option>
-            </select>
-          </div>
-          <div class="row-flex mt-2">
-            <button class="btn btn-gold btn-sm" onclick="addOrUpdateStaff()">➕ <span data-i18n="save_staff_btn"></span></button>
-          </div>
-
-          <div class="saved-list mt-3" id="staffDirectoryList"></div>
         </div>
-
-        <hr style="border-color:var(--border); margin:14px 0;" />
-
-        <div class="row-flex">
-          <button class="pill-btn" id="periodLockBtn" onclick="togglePeriodLock()"></button>
-          <button class="pill-btn" id="killSwitchBtn" onclick="toggleKillSwitch()"></button>
-          <button class="pill-btn" onclick="resetDemoData()">♻️ <span data-i18n="reset_demo_btn"></span></button>
+        <div class="card">
+          <div class="card-header"><div class="card-title">📜 <span data-i18n="audit_trail_title"></span></div><span class="badge" data-i18n="audit_badge"></span></div>
+          <div style="max-height:280px; overflow-y:auto;">
+            <table><thead><tr><th data-i18n="col_time"></th><th data-i18n="col_actor"></th><th data-i18n="col_action"></th><th data-i18n="col_detail"></th></tr></thead><tbody id="auditLogBody"></tbody></table>
+          </div>
         </div>
       </div>
+    </section>
+  </main>
+</div>
 
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">📜 <span data-i18n="audit_trail_title"></span></div>
-          <span class="badge" data-i18n="audit_badge"></span>
-        </div>
-        <div style="max-height:280px; overflow-y:auto;">
-          <table>
-            <thead>
-              <tr>
-                <th data-i18n="col_time"></th>
-                <th data-i18n="col_actor"></th>
-                <th data-i18n="col_action"></th>
-                <th data-i18n="col_detail"></th>
-              </tr>
-            </thead>
-            <tbody id="auditLogBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- 95% Confidence Gate Modal -->
+<!-- Modals -->
 <div class="modal-backdrop" id="confidenceModal">
   <div class="modal">
     <div class="card-title">⚠️ <span data-i18n="conf_title"></span></div>
@@ -786,28 +461,16 @@
   </div>
 </div>
 
-<!-- Bill & Reusable Template Editor Modal -->
 <div class="modal-backdrop" id="editorModal" onclick="if(event.target===this) closeEditor()">
   <div class="modal">
     <div class="card-title" id="editorModalTitle"></div>
-
-    <div id="editorTitleGroup" class="mt-2">
-      <div class="small" data-i18n="tpl_name_label"></div>
-      <input type="text" id="editorTitleInput" class="w-full mt-2" placeholder="" />
-    </div>
-
-    <div class="mt-2">
-      <div class="small" data-i18n="target_label"></div>
-      <input type="text" id="editorTargetInput" class="w-full mt-2" placeholder="" />
-    </div>
-
+    <div id="editorTitleGroup" class="mt-2"><div class="small" data-i18n="tpl_name_label"></div><input type="text" id="editorTitleInput" class="w-full mt-2" /></div>
+    <div class="mt-2"><div class="small" data-i18n="target_label"></div><input type="text" id="editorTargetInput" class="w-full mt-2" /></div>
     <div class="row-flex mt-3" style="justify-content:space-between;">
       <div class="small"><strong data-i18n="col_item"></strong> • <span data-i18n="col_qty"></span> • <span data-i18n="col_price"></span></div>
       <button class="btn btn-outline btn-sm" onclick="addEditorItemRow('', 1, '')">➕ <span data-i18n="add_item"></span></button>
     </div>
-
     <div id="editorItemsContainer" class="mt-2"></div>
-
     <div class="row-flex mt-3" style="justify-content:flex-end;">
       <button class="btn btn-outline" onclick="closeEditor()" data-i18n="cancel_btn"></button>
       <button class="btn btn-primary" id="editorSaveNewPageBtn" style="display:none;" onclick="saveEditorChanges(true)">📄 <span data-i18n="save_and_open"></span></button>
@@ -816,1602 +479,388 @@
   </div>
 </div>
 
-<!-- App Install Guide Modal -->
 <div class="modal-backdrop" id="installGuideModal" onclick="if(event.target===this) closeInstallGuide()">
   <div class="modal">
     <div class="card-title">📲 <span data-i18n="install_modal_title"></span></div>
     <p class="small mt-2" data-i18n="install_modal_sub"></p>
-
-    <div class="install-step-box">
-      <strong>🤖 Android (Chrome)</strong>
-      <span data-i18n="install_android"></span>
-    </div>
-
-    <div class="install-step-box">
-      <strong>🍎 iPhone / iPad (Safari)</strong>
-      <span data-i18n="install_ios"></span>
-    </div>
-
-    <div class="row-flex mt-3" style="justify-content:flex-end;">
-      <button class="btn btn-gold" onclick="closeInstallGuide()" data-i18n="install_close"></button>
-    </div>
+    <div class="install-step-box"><strong>🤖 Android (Chrome)</strong><span data-i18n="install_android"></span></div>
+    <div class="install-step-box"><strong>🍎 iPhone / iPad (Safari)</strong><span data-i18n="install_ios"></span></div>
+    <div class="row-flex mt-3" style="justify-content:flex-end;"><button class="btn btn-gold" onclick="closeInstallGuide()" data-i18n="install_close"></button></div>
   </div>
 </div>
 
 <script>
-// ============================================================
-// GetRight — Powered by IACT Universal Core
-// Owner-Controlled Roles, Headcount, Languages & Secret PINs
-// ============================================================
-
 const I18N = {
   dv: {
-    dir: 'rtl', speechLang: 'dv-MV',
-    brand: 'ގެޓްރައިޓް (GetRight)',
-    brand_sub: 'IACT ޔުނިވާސަލް ކޯ • 6 ދާއިރާ • 5 ބަސް',
-    install_app: 'އެޕް އިންސްޓޯލް',
-    install_modal_title: 'GetRight އެޕް ފޯނަށް އިންސްޓޯލްކުރާނެ ގޮތް',
-    install_modal_sub: 'ފޯނުގެ ހޯމް ސްކްރީނަށް އެޕެއްގެ ގޮތުގައި ލުމަށް ތިރީގައިވާ ގޮތަށް ޢަމަލުކުރައްވާ:',
-    install_android: 'މަތީ ކަނާތްފަރާތު 3 ތިއްކަށް (⋮) ފިއްތަވާފައި "Install app" ނުވަތަ "Add to Home screen" އަށް ފިއްތަވާލައްވާ.',
-    install_ios: 'ތިރީގައިވާ Share (⬆️) ބަޓަނަށް ފިއްތަވާފައި "Add to Home Screen" ޚިޔާރުކުރައްވާ.',
-    install_close: 'ބަންދުކުރޭ',
-    whisper: 'ސައިލެންޓް',
-    kill_banner: '⛔ އެމަޖެންސީ ކިލް-ސްވިޗް އޮންކޮށްފައި — މުޢާމަލާތްތައް ވަގުތީގޮތުން މެދުކަނޑާލެވިފައި.',
-    dom_hosp: 'ކެފޭ / ރެސްޓޯރަންޓް / ރިސޯޓް', dom_micro: 'އުނގުވިޔަފާރި', dom_retail: 'ހޯލްސޭލް & ރީޓޭލް',
-    dom_ngo: 'ޖަމްޢިއްޔާ & ޗެރިޓީ', dom_coop: 'ކޯޕަރޭޓިވް', dom_auction: 'ނީލަން',
-    tab_pos: 'ވޮއިސް & ބިލިންގ', tab_ledger: 'ކޭޝްފްލޯ & ލެޖަރ', tab_ocr: 'ފޮޓޯ OCR & ސްލިޕް', tab_sec: 'ސެކިއުރިޓީ & PIN',
-    voice_engine_title: 'IACT ވޮއިސް & ކޮމާންޑް އިންޖީން',
-    tap_speak: 'ވޮއިސްއިން ބުނެލަން ފިތާލާ',
-    voice_placeholder: 'މިސާލު: ތިންވަނަ ޓޭބަލަށް ގެންދިޔައީ ތިން ސަބްމެރިން، ތިން މިލްކްޝޭކް، ދުފާއެއްޗިއްސާ ފެން',
-    quick_presets: 'އަވަސް ޓެސްޓް ޕްރީސެޓްތައް (1 ކްލިކް):',
-    svc_charge: '10% ސާވިސް ޗާޖް', gst_8: '8% GST',
-    pay_cash: '💵 ނަޤުދު (1010)', pay_bank: '🏦 ބޭންކް ޓްރާންސްފަރ (1020)', pay_credit: '📝 ކްރެޑިޓް / ދަރަނި (1200)',
-    process_btn: 'IACT ޕްރޮސެސްކުރޭ', ask_cash_btn: 'މިއަދުގެ ޑެއިލީ ކޭޝް؟', new_page: 'އާ ޕޭޖެއް',
-    edit_bill: 'އެޑިޓްކުރޭ', save_tpl: 'ސޭވްކުރޭ', save_doc: 'ސޭވްކުރޭ',
-    saved_tpl_title: 'ސޭވްކުރެވިފައިވާ ޓެމްޕްލޭޓްތައް (އަލުން ނުޖަހާ ބޭނުންކުރޭ)',
-    saved_tpl_hint: 'އެއްފަހަރު ސޭވްކޮށްލުމުން، ފަހުން އެޑިޓްކުރެވޭނެ އަދި އަސްލަށް ބަދަލެއް ނައިސް އާ ޕޭޖެއްގެ ގޮތުގައި 1 ކްލިކުން ހުޅުވާލެވޭނެ:',
-    create_tpl_btn: 'އާ ޓެމްޕްލޭޓް', no_saved_tpl: 'އަދި އެއްވެސް ޓެމްޕްލޭޓެއް ސޭވްކޮށްފައެއް ނެތް.',
-    saved_docs_title: '⭐ ސޭވްކުރެވިފައިވާ ޑޮކިއުމެންޓް ޕޭޖްތައް:', no_saved_docs: 'އަދި ސޭވްކޮށްފައިވާ ޑޮކިއުމެންޓެއް ނެތް.',
-    use_new_page: '📄 އާ ޕޭޖް', edit_btn: '✏️ އެޑިޓް',
-    tpl_name_label: 'ޓެމްޕްލޭޓް / ޕޭޖްގެ ނަން:', target_label: 'ޓޭބަލް / ކަސްޓަމަރު / ތަފްޞީލު:',
-    add_item: 'އައިޓަމް އިތުރުކުރޭ', cancel_btn: 'ކެންސަލް', save_btn: 'ސޭވްކުރޭ', save_and_open: 'ސޭވްކޮށް އާ ޕޭޖެއްގައި ހުޅުވާ',
-    editor_bill_hdr: '✏️ ލައިވް ބިލް އެޑިޓްކުރޭ', editor_tpl_hdr: '💾 ޓެމްޕްލޭޓް ސޭވް / އެޑިޓްކުރޭ',
-    bill_preview_title: 'ލައިވް ބިލް & ޑިޖިޓަލް ރަސީދު',
-    col_item: 'އައިޓަމް', col_qty: 'ޢަދަދު', col_price: 'އަގު', col_total: 'ޖުމްލަ',
-    subtotal: 'ސަބްޓޯޓަލް', tax_label: 'ޓެކްސް (GST/TGST)', grand_total: 'ޖުމްލަ ބިލް',
-    commit_ledger: 'ލެޖަރއަށް ޕޯސްޓްކުރޭ', share_viber: 'ވައިބަރ / ވަޓްސްއެޕް', print_btn: 'ޕްރިންޓް',
-    rbac_lock_msg: '🔒 ހުއްދަ ނެތް: މި މަޤާމަށް ކޭޝްފްލޯ އަދި ލެޖަރ ނުފެންނާނެ. ވެރިމީހާގެ PIN ޖަހާ.',
-    kpi_revenue: 'ޖުމްލަ އާމްދަނީ', kpi_cash: 'ނަޤުދު (1010)', kpi_bank: 'ޓްރާންސްފަރ (1020)', kpi_expense: 'ޚަރަދު (5000)', kpi_net: 'ސާފު ކޭޝްފްލޯ',
-    journal_title: 'ޑަބަލް-އެންޓްރީ ލެޖަރ (ޑިލީޓް ނުކުރެވޭ)', col_ref: 'ރެފް', col_desc: 'ތަފްޞީލު', col_dr: 'ޑެބިޓް', col_cr: 'ކްރެޑިޓް', col_action: 'ޢަމަލު',
-    no_entries: 'އަދި އެއްވެސް އެންޓްރީއެއް ނެތް', reverse_btn: '↩️ ރިވާސް', reversed_badge: 'ރިވާސްކުރެވިފައި',
-    export_audit: 'އޮޑިޓް ބަންޑަލް (JSON)',
-    blind_close_title: 'ޝިފްޓް ނިންމުން & ޒަކާތް / މީރާ',
-    blind_close_hint: 'ވަތްގަނޑުގައި ހުރި ނަޤުދު ފައިސާ ގުނާފައި ޖަހާ (ލެޖަރ ޢަދަދު ފޮރުވިފައި):',
-    counted_cash_ph: 'ގުނި ނަޤުދު ފައިސާ (MVR)', z_report_btn: 'Z-ރިޕޯޓް',
-    mira_tax_lbl: 'މީރާ ޓެކްސް (2100)', svc_pool_lbl: '10% ސާވިސް ޗާޖް ޕޫލް (2150)', zakat_est_lbl: 'އަންދާޒާ ޒަކާތް (2.5% - ނިޞާބު ހަމަވާނަމަ)',
-    slip_guard_title: 'BML / MIB ޑުޕްލިކޭޓް ސްލިޕް ގާޑް', slip_guard_badge: 'ރެފަރެންސް ޗެކް',
-    slip_hint: 'ޓްރާންސްފަރ ސްލިޕްގެ ރެފަރެންސް ޗެކްކުރޭ (ދެވަނަ ފަހަރަށް ޖެހުމުން ރަތް އެލާޓް ދޭނެ):',
-    verify_slip_btn: 'ސްލިޕް ޗެކްކުރޭ', demo_scan_btn: 'ޑެމޯ ސްކޭން (2 ފަހަރު)',
-    verified_slips_lbl: 'ޗެކްކުރެވިފައިވާ ސްލިޕްތައް:', none_yet: 'އަދި އެއްވެސް ސްލިޕެއް ނެތް',
-    photo_studio_title: 'ފޮޓޯ ސެނިޓައިޒާ & ޑޮކިއުމެންޓް ސްޓޫޑިއޯ', photo_studio_badge: 'EXIF ފޮހެލުން + ≤150KB',
-    photo_hint: 'ފޮޓޯ ނެގުމުން ވައިރަސް/EXIF ފޮހެލައި 150KB އަށް ކުޑަކޮށް ޑޮކިއުމެންޓަށް ފަރުމާކޮށްދޭނެ:',
-    doc_title_ph: 'ޑޮކިއުމެންޓްގެ ނަން', ocr_placeholder: 'އަތުލިޔުން ލިސްޓު (އައިޓަމް - ޢަދަދު - އަގު):',
-    ocr_default: 'ފުށް ބަސްތާ - 2 - 420\nތެޔޮ ކޭސް - 1 - 650\nބޯޓު ނާލު - 1 - 180',
-    gen_doc_btn: 'ރަސްމީ ޑޮކިއުމެންޓަށް ފަރުމާކުރޭ', pdf_print_btn: 'PDF / ޕްރިންޓް',
-    pin_card_title: 'ސިއްރު ސްޓާފް PIN (RBAC + އޮޓޯ ބަސް)', pin_verified_badge: '2FA ވެރިފައިޑް',
-    pin_input_ph: 'ސިއްރު PIN ޖައްސަވާ', switch_staff_btn: 'ވަދޭ / ބަދަލުކުރޭ',
-    owner_mgr_title: 'ވެރިމީހާގެ ސްޓާފް، މަޤާމު އަދި ބަސް މެނޭޖްމަންޓް',
-    owner_change_pin_lbl: 'ވެރިމީހާގެ އާ ސިއްރު PIN (4–6 އަކުރު):',
-    new_owner_pin_ph: 'ވެރިމީހާގެ އާ PIN', update_owner_pin_btn: 'PIN ބަދަލުކުރޭ',
-    add_staff_lbl: 'މުވައްޒަފަކު އިތުރުކުރޭ ނުވަތަ އަޕްޑޭޓްކުރޭ (ކޮންމެ މަޤާމަކަށް، ކޮންމެ ޢަދަދަކަށް):',
-    staff_name_ph: 'ނަން (މިސާލު: ވެއިޓަރު 1 / ޙަސަން)',
-    staff_role_ph: 'މަޤާމު (މިސާލު: Waiter / Cashier / Manager)',
-    staff_pin_ph: 'ސިއްރު PIN',
-    acc_pos_only: 'ބިލިންގ އެކަނި (ލެޖަރ ފޮރުވިފައި)',
-    acc_full: 'ފުލް އެކްސެސް (ލެޖަރ + ރިވާސް)',
-    save_staff_btn: 'މުވައްޒަފު ރައްކާކުރޭ',
-    period_lock_on: '🔒 ޕީރިއަޑް ލޮކް: އޮން', period_lock_off: '🔒 ޕީރިއަޑް ލޮކް: އޮފް',
-    kill_switch_on: '🚨 ކިލް-ސްވިޗް: އޮން', kill_switch_off: '🚨 ކިލް-ސްވިޗް: އޮފް',
-    reset_demo_btn: 'ޑެމޯ ރީސެޓްކުރޭ',
-    audit_trail_title: 'އޮޑިޓް ޓްރެއިލް (ބަދަލު ނުކުރެވޭ)', audit_badge: 'ޑިލީޓް ނުކުރެވޭ',
-    col_time: 'ވަގުތު', col_actor: 'މުވައްޒަފު', col_detail: 'ތަފްޞީލު',
-    conf_title: 'IACT 95% ޔަޤީންކުރުމުގެ ގޭޓް', conf_ok_btn: 'ޔަޤީން — ޕޯސްޓްކުރޭ',
-    alert_need_item: 'މަދުވެގެން އެއް އައިޓަމްގެ ނަން ލިޔުއްވާ!',
-    alert_invalid_pin: 'ރަނގަޅު ސިއްރު PIN އެއް ޖައްސަވާ.',
-    alert_pin_len: 'PIN ހުންނަންވާނީ 4 އަކުރާއި 6 އަކުރާ ދެމެދުގެ ޢަދަދަކަށެވެ.',
-    alert_staff_fields: 'މުވައްޒަފުގެ ނަމާއި، މަޤާމާއި، PIN ޖައްސަވާ.',
-    msg_owner_pin_updated: '🔑 ވެރިމީހާގެ ސިއްރު PIN ބަދަލުކުރެވިއްޖެ!',
-    msg_staff_saved: (name, role, lang) => `✅ ${name} (${role} • ${lang.toUpperCase()}) ރައްކާކުރެވިއްޖެ!`,
-    msg_no_mic: 'ℹ️ މި ބްރައުޒަރގައި ލައިވް މައިކް ސަޕޯޓެއް ނުކުރޭ — ތިރީގައިވާ ޕްރީސެޓް ނުވަތަ ޓެކްސްޓް ފޮށިން ޓެސްޓްކޮށްލާ.',
-    msg_need_draft: '⚠️ ފުރަތަމަ IACT ޕްރޮސެސްކޮށް ބިލް ތައްޔާރުކުރޭ.',
-    msg_rbac_cash: '🔒 RBAC: ތި ރޯލަށް ޑެއިލީ ކޭޝްފްލޯ ބެލުމުގެ ހުއްދައެއް ނެތް.',
-    msg_new_page: '📄 އާ ޕޭޖެއް ހުޅުވިއްޖެ — އާ ބިލެއް ޖަހަން ތައްޔާރު!',
-    msg_tpl_saved: (name) => `💾 "${name}" ސޭވްކުރެވިއްޖެ! ދެން 1 ކްލިކުން އާ ޕޭޖެއްގައި ހުޅުވާލެވޭނެ.`,
-    msg_tpl_opened: (name, inv) => `📄 "${name}" އާ ޕޭޖެއްގައި (${inv}) ހުޅުވިއްޖެ!`,
-    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — ޖުމްލަ ${total}. ލެޖަރއަށް ޕޯސްޓްކުރަން 'ލެޖަރއަށް ޕޯސްޓްކުރޭ' އަށް ފިތާލާ.`,
-    msg_posted: (inv, total) => `✅ ${inv} (${total}) ޑަބަލް-އެންޓްރީ ލެޖަރއަށް ރައްކާކުރެވިއްޖެ!`,
-    msg_daily_cash: (m) => `📊 މިއަދުގެ ކޭޝްފްލޯ — އާމްދަނީ: ${fmtCents(m.rev)} | ނަޤުދު: ${fmtCents(m.cash)} | ޓްރާންސްފަރ: ${fmtCents(m.bank)} | ޚަރަދު: ${fmtCents(m.exp)} | ބާކީ: ${fmtCents(m.net)}`
+    dir: 'rtl', speechLang: 'dv-MV', brand: 'ގެޓްރައިޓް (GetRight)', brand_sub: 'IACT • 6 ދާއިރާ • 5 ބަސް',
+    login_sub: 'ވެރިމީހާ އަދި ސްޓާފް ލޮގިން', login_user: 'ޔޫސަރނޭމް', login_pin: 'PIN / ޕާސްވޯޑް', login_btn: 'ލޮގިންވޭ', logout_btn: 'ލޮގްއައުޓް',
+    login_err: 'ޔޫސަރނޭމް ނުވަތަ PIN ރަނގަޅެއް ނޫން.', import_backup: 'ބެކަޕް ލާން',
+    install_app: 'އެޕް އިންސްޓޯލް', install_modal_title: 'އެޕް އިންސްޓޯލްކުރާނެ ގޮތް', install_modal_sub: 'ހޯމް ސްކްރީނަށް ލުމަށް:',
+    install_android: 'Chrome ގެ 3 ތިއްކަށް (⋮) ފިއްތަވާ "Install app" ޚިޔާރުކުރޭ.', install_ios: 'Safari ގެ Share (⬆️) އިން "Add to Home Screen" ޚިޔާރުކުރޭ.', install_close: 'ބަންދުކުރޭ',
+    whisper: 'ސައިލެންޓް', kill_banner: '⛔ ކިލް-ސްވިޗް އޮންކޮށްފައި.',
+    dom_hosp: 'ކެފޭ / ރެސްޓޯރަންޓް / ރިސޯޓް', dom_micro: 'އުނގުވިޔަފާރި', dom_retail: 'ހޯލްސޭލް & ރީޓޭލް', dom_ngo: 'ޖަމްޢިއްޔާ', dom_coop: 'ކޯޕަރޭޓިވް', dom_auction: 'ނީލަން',
+    tab_pos: 'ވޮއިސް & ބިލިންގ', tab_ledger: 'ކޭޝްފްލޯ & ލެޖަރ', tab_ocr: 'ފޮޓޯ OCR', tab_sec: 'ސެކިއުރިޓީ',
+    voice_engine_title: 'IACT ވޮއިސް އިންޖީން', tap_speak: 'ވޮއިސްއިން ބުނެލާ', voice_placeholder: 'މިސާލު: ތިންވަނަ ޓޭބަލަށް 3 ސަބްމެރިން',
+    quick_presets: '1-ކްލިކް ޕްރީސެޓް:', svc_charge: '10% ސާވިސް', gst_8: '8% GST',
+    pay_cash: '💵 ނަޤުދު (1010)', pay_bank: '🏦 ޓްރާންސްފަރ (1020)', pay_credit: '📝 ކްރެޑިޓް (1200)',
+    process_btn: 'ޕްރޮސެސްކުރޭ', ask_cash_btn: 'ޑެއިލީ ކޭޝް؟', new_page: 'އާ ޕޭޖެއް', edit_bill: 'އެޑިޓް', save_tpl: 'ސޭވްކުރޭ', save_doc: 'ސޭވްކުރޭ',
+    saved_tpl_title: 'ސޭވްކުރެވިފައިވާ ޓެމްޕްލޭޓްތައް', saved_tpl_hint: 'އެއްފަހަރު ސޭވްކޮށް، އާ ޕޭޖެއްގައި ހުޅުވާލާ:', create_tpl_btn: 'އާ ޓެމްޕްލޭޓް', no_saved_tpl: 'ޓެމްޕްލޭޓެއް ނެތް.',
+    saved_docs_title: '⭐ ސޭވްކުރެވިފައިވާ ޑޮކިއުމެންޓްތައް:', no_saved_docs: 'ޑޮކިއުމެންޓެއް ނެތް.', use_new_page: '📄 އާ ޕޭޖް', edit_btn: '✏️ އެޑިޓް',
+    tpl_name_label: 'ޓެމްޕްލޭޓް ނަން:', target_label: 'ޓޭބަލް / ކަސްޓަމަރު:', add_item: 'އައިޓަމް', cancel_btn: 'ކެންސަލް', save_btn: 'ސޭވް', save_and_open: 'ސޭވްކޮށް އާ ޕޭޖް',
+    editor_bill_hdr: '✏️ ބިލް އެޑިޓް', editor_tpl_hdr: '💾 ޓެމްޕްލޭޓް', bill_preview_title: 'ލައިވް ބިލް',
+    col_item: 'އައިޓަމް', col_qty: 'ޢަދަދު', col_price: 'އަގު', col_total: 'ޖުމްލަ', subtotal: 'ސަބްޓޯޓަލް', tax_label: 'ޓެކްސް', grand_total: 'ޖުމްލަ',
+    commit_ledger: 'ޕޯސްޓްކުރޭ', share_viber: 'ޝެއަރ', print_btn: 'ޕްރިންޓް',
+    rbac_lock_msg: '🔒 ހުއްދަ ނެތް: މި މަޤާމަށް ލެޖަރ ނުފެންނާނެ.', kpi_revenue: 'އާމްދަނީ', kpi_cash: 'ނަޤުދު', kpi_bank: 'ބޭންކް', kpi_expense: 'ޚަރަދު', kpi_net: 'ސާފު',
+    journal_title: 'ލެޖަރ', col_ref: 'ރެފް', col_desc: 'ތަފްޞީލު', col_dr: 'DR', col_cr: 'CR', col_action: 'ޢަމަލު', no_entries: 'އެންޓްރީއެއް ނެތް',
+    reverse_btn: '↩️ ރިވާސް', reversed_badge: 'ރިވާސް', export_audit: 'JSON ބެކަޕް',
+    blind_close_title: 'Z-ރިޕޯޓް & ޒަކާތް', blind_close_hint: 'ވަތްގަނޑުގައި ހުރި ނަޤުދު ޖަހާ:', counted_cash_ph: 'MVR', z_report_btn: 'Z-ރިޕޯޓް',
+    mira_tax_lbl: 'މީރާ ޓެކްސް', svc_pool_lbl: 'ސާވިސް ޗާޖް', zakat_est_lbl: 'ޒަކާތް (2.5%)',
+    slip_guard_title: 'ސްލިޕް ގާޑް', slip_guard_badge: 'ޗެކް', slip_hint: 'ސްލިޕް ރެފަރެންސް ޗެކްކުރޭ:', verify_slip_btn: 'ޗެކް', demo_scan_btn: 'ޑެމޯ',
+    verified_slips_lbl: 'ސްލިޕްތައް:', none_yet: 'ނެތް', photo_studio_title: 'ފޮޓޯ & ޑޮކިއުމެންޓް', photo_studio_badge: 'EXIF Strip',
+    photo_hint: 'ފޮޓޯ ސާފުކޮށް ޑޮކިއުމެންޓް ހަދާ:', doc_title_ph: 'ނަން', ocr_placeholder: 'އައިޓަމް - ޢަދަދު - އަގު', ocr_default: 'ފުށް - 2 - 420',
+    gen_doc_btn: 'ޑޮކިއުމެންޓް', pdf_print_btn: 'ޕްރިންޓް',
+    owner_mgr_title: 'ވެރިމީހާގެ ސްޓާފް & ބަސް މެނޭޖްމަންޓް', owner_change_pin_lbl: 'ވެރިމީހާގެ ޔޫސަރނޭމް / PIN ބަދަލުކުރޭ:',
+    new_owner_pin_ph: 'އާ PIN', update_owner_pin_btn: 'އަޕްޑޭޓް', add_staff_lbl: 'ސްޓާފް އިތުރުކުރޭ (ކޮންމެ މަޤާމަކަށް، ކޮންމެ ޢަދަދަކަށް، ބަހަކަށް):',
+    staff_name_ph: 'ނަން', staff_role_ph: 'މަޤާމު', staff_pin_ph: 'PIN', acc_pos_only: 'POS އެކަނި', acc_full: 'FULL ACCESS', save_staff_btn: 'ރައްކާކުރޭ',
+    period_lock_on: '🔒 ލޮކް: އޮން', period_lock_off: '🔒 ލޮކް: އޮފް', kill_switch_on: '🚨 ކިލް: އޮން', kill_switch_off: '🚨 ކިލް: އޮފް',
+    reset_demo_btn: 'ރީސެޓް', audit_trail_title: 'އޮޑިޓް', audit_badge: 'NO DELETE', col_time: 'ވަގުތު', col_actor: 'ނަން', col_detail: 'ތަފްޞީލު',
+    conf_title: '95% Gate', conf_ok_btn: 'ޕޯސްޓް', alert_need_item: 'އައިޓަމެއް ލިޔޭ.', alert_pin_len: 'PIN 4–12 އަކުރު.', alert_staff_fields: 'ނަން، މަޤާމު، PIN ޖަހާ.',
+    msg_owner_pin_updated: '🔑 ވެރިމީހާގެ ލޮގިން އަޕްޑޭޓްވެއްޖެ!', msg_staff_saved: (n, r, l) => `✅ ${n} (${r} • ${l.toUpperCase()})`,
+    msg_no_mic: 'ℹ️ މައިކް ނެތް.', msg_need_draft: '⚠️ ބިލް ހަދާ.', msg_rbac_cash: '🔒 ހުއްދަ ނެތް.',
+    msg_new_page: '📄 އާ ޕޭޖް!', msg_tpl_saved: (n) => `💾 "${n}"`, msg_tpl_opened: (n, i) => `📄 ${n} (${i})`,
+    msg_processed: (c, t, tot) => `✅ (${c}%) ${t} — ${tot}`, msg_posted: (i, tot) => `✅ ${i} (${tot})`,
+    msg_daily_cash: (m) => `📊 Rev: ${fmtCents(m.rev)} | Cash: ${fmtCents(m.cash)} | Net: ${fmtCents(m.net)}`
   },
   en: {
-    dir: 'ltr', speechLang: 'en-US',
-    brand: 'GetRight (IACT)',
-    brand_sub: 'IACT Universal Core • 6 Domains • 5 Languages',
-    install_app: 'Install App',
-    install_modal_title: 'Install GetRight on Your Phone',
-    install_modal_sub: 'Add GetRight to your home screen to launch full-screen like a native app:',
-    install_android: 'Tap the 3-dot menu (⋮) in Chrome, then tap "Install app" or "Add to Home screen".',
-    install_ios: 'Tap the Share button (⬆️) in Safari, then select "Add to Home Screen".',
-    install_close: 'Close',
-    whisper: 'Silent Mode',
-    kill_banner: '⛔ Emergency Kill-Switch Active — Transactions are temporarily paused.',
-    dom_hosp: 'Cafe / Restaurant / Resort', dom_micro: 'Micro / Home Trade', dom_retail: 'Wholesale & Retail',
-    dom_ngo: 'NGO & Charity', dom_coop: 'Cooperative', dom_auction: 'Auctions',
-    tab_pos: 'Voice & Billing', tab_ledger: 'Cashflow & Ledger', tab_ocr: 'Photo OCR & Slips', tab_sec: 'Security & PIN',
-    voice_engine_title: 'IACT Voice & Command Engine',
-    tap_speak: 'Tap to Speak Command',
-    voice_placeholder: 'Example: Table 3 ordered 3 submarines, 3 milkshakes, betel leaf platter, and water',
-    quick_presets: '1-Click Domain Presets:',
-    svc_charge: '10% Service Charge', gst_8: '8% GST',
-    pay_cash: '💵 Cash (1010)', pay_bank: '🏦 BML/MIB Transfer (1020)', pay_credit: '📝 Credit / Receivable (1200)',
-    process_btn: 'Run IACT Parser', ask_cash_btn: 'Daily Cashflow?', new_page: 'New Page',
-    edit_bill: 'Edit Bill', save_tpl: 'Save Template', save_doc: 'Save Page',
-    saved_tpl_title: 'Saved Templates (Reuse Without Retyping)',
-    saved_tpl_hint: 'Save once to reuse anytime — edit later or launch as a fresh new page without changing the saved original:',
-    create_tpl_btn: 'New Template', no_saved_tpl: 'No saved templates yet.',
-    saved_docs_title: '⭐ Saved Document Pages:', no_saved_docs: 'No saved documents yet.',
-    use_new_page: '📄 New Page', edit_btn: '✏️ Edit',
-    tpl_name_label: 'Template / Page Name:', target_label: 'Table / Customer / Target:',
-    add_item: 'Add Item', cancel_btn: 'Cancel', save_btn: 'Save', save_and_open: 'Save & Open New Page',
-    editor_bill_hdr: '✏️ Edit Live Bill', editor_tpl_hdr: '💾 Save / Edit Template',
-    bill_preview_title: 'Live Bill & Digital Receipt',
-    col_item: 'Item', col_qty: 'Qty', col_price: 'Price', col_total: 'Total',
-    subtotal: 'Subtotal', tax_label: 'Tax (GST/TGST)', grand_total: 'Grand Total',
-    commit_ledger: 'Post to Ledger', share_viber: 'Viber / WhatsApp', print_btn: 'Print',
-    rbac_lock_msg: '🔒 RBAC Restricted: This role cannot view Cashflow or Ledger. Enter Owner PIN to access.',
-    kpi_revenue: 'Total Revenue', kpi_cash: 'Cash (1010)', kpi_bank: 'Bank Transfer (1020)', kpi_expense: 'Expenses (5000)', kpi_net: 'Net Cashflow',
-    journal_title: 'Double-Entry Journal (No-Delete)', col_ref: 'Ref', col_desc: 'Description', col_dr: 'DR', col_cr: 'CR', col_action: 'Action',
-    no_entries: 'No journal entries yet', reverse_btn: '↩️ Reverse', reversed_badge: 'Reversed',
-    export_audit: 'One-Click Audit Bundle (JSON)',
-    blind_close_title: 'Blind Shift Close & Zakat / MIRA',
-    blind_close_hint: 'Enter counted drawer cash without seeing ledger balance:',
-    counted_cash_ph: 'Counted Cash (MVR)', z_report_btn: 'Z-Report',
-    mira_tax_lbl: 'MIRA Output Tax Payable (2100)', svc_pool_lbl: '10% Service Charge Pool (2150)', zakat_est_lbl: 'Estimated Zakat Base (2.5% if Nisab met)',
-    slip_guard_title: 'BML / MIB Duplicate Slip Guard', slip_guard_badge: 'UNIQUE Ref Check',
-    slip_hint: 'Verify BML/MIB transfer reference (duplicates trigger red fraud alert):',
-    verify_slip_btn: 'Verify Slip', demo_scan_btn: 'Demo Scan (Tap 2x)',
-    verified_slips_lbl: 'Verified Slip Registry:', none_yet: 'None yet',
-    photo_studio_title: 'Photo Sanitizer & Document Studio', photo_studio_badge: 'EXIF Strip + ≤150KB',
-    photo_hint: 'Client-side EXIF strip + ≤150KB compression + Formal Letterhead:',
-    doc_title_ph: 'Document Title', ocr_placeholder: 'Handwritten list (Item - Qty - Unit Price):',
-    ocr_default: 'Flour Sack - 2 - 420\nCooking Oil Case - 1 - 650\nBoat Freight - 1 - 180',
-    gen_doc_btn: 'Format Formal Document', pdf_print_btn: 'PDF / Print',
-    pin_card_title: 'Private Staff PIN (RBAC + Auto Language)', pin_verified_badge: '2FA Verified',
-    pin_input_ph: 'Enter secret PIN', switch_staff_btn: 'Sign In / Switch',
-    owner_mgr_title: 'Owner Staff, Role & Language Manager',
-    owner_change_pin_lbl: 'Change Owner Secret PIN (4–6 chars):',
-    new_owner_pin_ph: 'New Owner PIN', update_owner_pin_btn: 'Update Owner PIN',
-    add_staff_lbl: 'Add or Update Staff (Any Role, Any Headcount, Any Language):',
-    staff_name_ph: 'Name (e.g. Waiter 1 / Karim)',
-    staff_role_ph: 'Role (e.g. Waiter / Treasurer / Manager)',
-    staff_pin_ph: 'Secret PIN',
-    acc_pos_only: 'Billing Only (Ledger Hidden)',
-    acc_full: 'Full Access (Ledger + Reverse)',
-    save_staff_btn: 'Save Staff',
-    period_lock_on: '🔒 Period Lock: ON', period_lock_off: '🔒 Period Lock: OFF',
-    kill_switch_on: '🚨 Kill-Switch: ON', kill_switch_off: '🚨 Kill-Switch: OFF',
-    reset_demo_btn: 'Reset Local Demo',
-    audit_trail_title: 'Immutable Audit Trail (Append-Only)', audit_badge: 'NO UPDATE/DELETE',
-    col_time: 'Time', col_actor: 'Actor', col_detail: 'Detail',
-    conf_title: 'IACT 95% Confidence Gate', conf_ok_btn: 'Human Confirmed — Post',
-    alert_need_item: 'Please enter at least one item.',
-    alert_invalid_pin: 'Invalid secret PIN.',
-    alert_pin_len: 'PIN must be 4 to 6 characters.',
-    alert_staff_fields: 'Please enter staff name, role, and PIN.',
-    msg_owner_pin_updated: '🔑 Owner secret PIN updated!',
-    msg_staff_saved: (name, role, lang) => `✅ Saved ${name} (${role} • ${lang.toUpperCase()})!`,
-    msg_no_mic: 'ℹ️ Live mic is not supported in this browser — try a preset or type below.',
-    msg_need_draft: '⚠️ Run the IACT Parser first to prepare a bill before posting.',
-    msg_rbac_cash: '🔒 RBAC: Your current staff role cannot view daily cashflow.',
-    msg_new_page: '📄 Fresh blank page opened — ready for a new bill!',
-    msg_tpl_saved: (name) => `💾 Saved "${name}"! Tap "New Page" anytime to reuse.`,
-    msg_tpl_opened: (name, inv) => `📄 Opened "${name}" as a fresh page (${inv}).`,
-    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — Total ${total}.`,
-    msg_posted: (inv, total) => `✅ ${inv} (${total}) posted to Double-Entry Ledger!`,
-    msg_daily_cash: (m) => `📊 Daily Cashflow — Revenue: ${fmtCents(m.rev)} | Cash: ${fmtCents(m.cash)} | Bank: ${fmtCents(m.bank)} | Expense: ${fmtCents(m.exp)} | Net: ${fmtCents(m.net)}`
-  },
-  ar: {
-    dir: 'rtl', speechLang: 'ar-SA',
-    brand: 'غيت رايت (GetRight)',
-    brand_sub: 'نواة IACT الشاملة • 6 قطاعات • 5 لغات',
-    install_app: 'تثبيت التطبيق',
-    install_modal_title: 'تثبيت تطبيق GetRight على هاتفك',
-    install_modal_sub: 'أضف التطبيق إلى الشاشة الرئيسية لاستخدامه مباشرة بملء الشاشة:',
-    install_android: 'اضغط على القائمة (⋮) أعلى متصفح كروم ثم اختر "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".',
-    install_ios: 'اضغط على زر المشاركة (⬆️) أسفل متصفح سفاري ثم اختر "إضافة إلى الصفحة الرئيسية".',
-    install_close: 'إغلاق',
-    whisper: 'الوضع الصامت',
-    kill_banner: '⛔ مفتاح الإيقاف الطارئ مفعّل — تم إيقاف المعاملات مؤقتاً.',
-    dom_hosp: 'المطاعم والمنتجعات', dom_micro: 'الأعمال المنزلية', dom_retail: 'الجملة والتجزئة',
-    dom_ngo: 'الجمعيات الخيرية', dom_coop: 'التعاونيات', dom_auction: 'المزادات',
-    tab_pos: 'الصوت والفواتير', tab_ledger: 'التدفق النقدي والدفتر', tab_ocr: 'المسح الضوئي والإيصالات', tab_sec: 'الأمان والرمز',
-    voice_engine_title: 'محرك IACT الصوتي',
-    tap_speak: 'اضغط للتحدث',
-    voice_placeholder: 'مثال: الطاولة 3 طلبت 3 ساندويتش صبمارين، 3 ميلك شيك، وماء',
-    quick_presets: 'أوامر تجريبية سريعة:',
-    svc_charge: 'رسوم الخدمة 10%', gst_8: 'ضريبة 8% GST',
-    pay_cash: '💵 نقد (1010)', pay_bank: '🏦 تحويل بنكي (1020)', pay_credit: '📝 آجل / ذمم (1200)',
-    process_btn: 'معالجة IACT', ask_cash_btn: 'التدفق النقدي اليوم؟', new_page: 'صفحة جديدة',
-    edit_bill: 'تعديل', save_tpl: 'حفظ قالب', save_doc: 'حفظ الصفحة',
-    saved_tpl_title: 'القوالب المحفوظة (لإعادة الاستخدام السريع)',
-    saved_tpl_hint: 'احفظ مرة واحدة لتوفير الوقت — يمكنك التعديل لاحقاً أو فتحه كصفحة جديدة بنقرة واحدة:',
-    create_tpl_btn: 'قالب جديد', no_saved_tpl: 'لا توجد قوالب محفوظة بعد.',
-    saved_docs_title: '⭐ صفحات المستندات المحفوظة:', no_saved_docs: 'لا توجد مستندات محفوظة بعد.',
-    use_new_page: '📄 صفحة جديدة', edit_btn: '✏️ تعديل',
-    tpl_name_label: 'اسم القالب / الصفحة:', target_label: 'الطاولة / العميل / البيان:',
-    add_item: 'إضافة صنف', cancel_btn: 'إلغاء', save_btn: 'حفظ', save_and_open: 'حفظ وفتح صفحة جديدة',
-    editor_bill_hdr: '✏️ تعديل الفاتورة المباشرة', editor_tpl_hdr: '💾 حفظ / تعديل القالب',
-    bill_preview_title: 'الفاتورة المباشرة والإيصال',
-    col_item: 'الصنف', col_qty: 'الكمية', col_price: 'السعر', col_total: 'الإجمالي',
-    subtotal: 'المجموع الفرعي', tax_label: 'الضريبة', grand_total: 'الإجمالي النهائي',
-    commit_ledger: 'ترحيل للدفتر', share_viber: 'واتساب / فايبر', print_btn: 'طباعة',
-    rbac_lock_msg: '🔒 صلاحيات محدودة: لا يمكن لهذا الدور عرض التدفق النقدي أو الدفتر.',
-    kpi_revenue: 'إجمالي الإيرادات', kpi_cash: 'النقد (1010)', kpi_bank: 'التحويل البنكي (1020)', kpi_expense: 'المصروفات (5000)', kpi_net: 'صافي التدفق النقدي',
-    journal_title: 'دفتر القيود المزدوجة (غير قابل للحذف)', col_ref: 'المرجع', col_desc: 'البيان', col_dr: 'مدين', col_cr: 'دائن', col_action: 'إجراء',
-    no_entries: 'لا توجد قيود بعد', reverse_btn: '↩️ عكس القيد', reversed_badge: 'معكوس',
-    export_audit: 'تصدير حزمة التدقيق (JSON)',
-    blind_close_title: 'إغلاق الوردية والزكاة / الضريبة',
-    blind_close_hint: 'أدخل المبلغ المعدود في الصندوق (رصيد الدفتر مخفي):',
-    counted_cash_ph: 'النقد المعدود (MVR)', z_report_btn: 'تقرير Z',
-    mira_tax_lbl: 'ضريبة المخرجات المستحقة (2100)', svc_pool_lbl: 'رصيد رسوم الخدمة 10% (2150)', zakat_est_lbl: 'الزكاة التقديرية (2.5%)',
-    slip_guard_title: 'حماية إيصالات التحويل المكررة', slip_guard_badge: 'فحص المرجع',
-    slip_hint: 'فحص رقم مرجع التحويل البنكي لمنع تكرار الإيصالات:',
-    verify_slip_btn: 'فحص الإيصال', demo_scan_btn: 'فحص تجريبي (مرتين)',
-    verified_slips_lbl: 'الإيصالات المعتمدة:', none_yet: 'لا يوجد بعد',
-    photo_studio_title: 'تنظيف الصور واستوديو المستندات', photo_studio_badge: 'إزالة EXIF + ≤150KB',
-    photo_hint: 'تنظيف الصورة من البيانات المخفية وضغطها وتصميم مستند رسمي:',
-    doc_title_ph: 'عنوان المستند', ocr_placeholder: 'قائمة يدوية (الصنف - الكمية - السعر):',
-    ocr_default: 'كيس دقيق - 2 - 420\nكرتون زيت طبخ - 1 - 650\nشحن بحري - 1 - 180',
-    gen_doc_btn: 'تصميم مستند رسمي', pdf_print_btn: 'PDF / طباعة',
-    pin_card_title: 'رمز الموظف السري (صلاحيات + لغة تلقائية)', pin_verified_badge: '2FA موثق',
-    pin_input_ph: 'أدخل الرمز السري', switch_staff_btn: 'دخول / تبديل',
-    owner_mgr_title: 'إدارة الموظفين والأدوار واللغات للمالك',
-    owner_change_pin_lbl: 'تغيير الرمز السري للمالك (4–6 خانات):',
-    new_owner_pin_ph: 'رمز المالك الجديد', update_owner_pin_btn: 'تحديث رمز المالك',
-    add_staff_lbl: 'إضافة أو تحديث موظف (أي دور وأي عدد وأي لغة):',
-    staff_name_ph: 'الاسم (مثال: نادل 1 / كريم)',
-    staff_role_ph: 'الدور (مثال: نادل / محاسب / مدير)',
-    staff_pin_ph: 'الرمز السري',
-    acc_pos_only: 'الفواتير فقط (الدفتر مخفي)',
-    acc_full: 'صلاحية كاملة (الدفتر + العكس)',
-    save_staff_btn: 'حفظ الموظف',
-    period_lock_on: '🔒 قفل الفترة: مفعّل', period_lock_off: '🔒 قفل الفترة: متوقف',
-    kill_switch_on: '🚨 إيقاف طارئ: مفعّل', kill_switch_off: '🚨 إيقاف طارئ: متوقف',
-    reset_demo_btn: 'إعادة ضبط التجربة',
-    audit_trail_title: 'سجل التدقيق غير القابل للتعديل', audit_badge: 'لا يمكن الحذف',
-    col_time: 'الوقت', col_actor: 'الموظف', col_detail: 'التفاصيل',
-    conf_title: 'بوابة التأكيد IACT (95%)', conf_ok_btn: 'تأكيد — ترحيل',
-    alert_need_item: 'يرجى إدخال صنف واحد على الأقل.',
-    alert_invalid_pin: 'رمز سري غير صحيح.',
-    alert_pin_len: 'يجب أن يتكون الرمز من 4 إلى 6 خانات.',
-    alert_staff_fields: 'يرجى إدخال الاسم والدور والرمز السري.',
-    msg_owner_pin_updated: '🔑 تم تحديث الرمز السري للمالك!',
-    msg_staff_saved: (name, role, lang) => `✅ تم حفظ ${name} (${role} • ${lang.toUpperCase()})!`,
-    msg_no_mic: 'ℹ️ الميكروفون المباشر غير مدعوم — استخدم الأوامر السريعة أو اكتب الأمر.',
-    msg_need_draft: '⚠️ قم بمعالجة الطلب أولاً لإعداد الفاتورة قبل الترحيل.',
-    msg_rbac_cash: '🔒 الصلاحيات: لا يملك هذا الدور إذن عرض التدفق النقدي.',
-    msg_new_page: '📄 تم فتح صفحة فارغة جديدة!',
-    msg_tpl_saved: (name) => `💾 تم حفظ "${name}" بنجاح!`,
-    msg_tpl_opened: (name, inv) => `📄 تم فتح "${name}" كصفحة جديدة (${inv}).`,
-    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — الإجمالي ${total}.`,
-    msg_posted: (inv, total) => `✅ تم ترحيل الفاتورة ${inv} (${total}) إلى الدفتر!`,
-    msg_daily_cash: (m) => `📊 التدفق النقدي — الإيرادات: ${fmtCents(m.rev)} | النقد: ${fmtCents(m.cash)} | التحويل: ${fmtCents(m.bank)} | المصروفات: ${fmtCents(m.exp)} | الصافي: ${fmtCents(m.net)}`
-  },
-  bn: {
-    dir: 'ltr', speechLang: 'bn-BD',
-    brand: 'গেটরাইট (GetRight)',
-    brand_sub: 'IACT ইউনিভার্সাল কোর • ৬ ডোমেইন • ৫ ভাষা',
-    install_app: 'অ্যাপ ইনস্টল',
-    install_modal_title: 'ফোনে GetRight অ্যাপ ইনস্টল করুন',
-    install_modal_sub: 'অ্যাপের মতো সরাসরি ব্যবহার করতে হোম স্ক্রিনে যুক্ত করুন:',
-    install_android: 'Chrome-এর ৩-ডট মেনুতে (⋮) ট্যাপ করে "Install app" বা "Add to Home screen" নির্বাচন করুন।',
-    install_ios: 'Safari-র নিচে Share (⬆️) বাটনে ট্যাপ করে "Add to Home Screen" নির্বাচন করুন।',
-    install_close: 'বন্ধ করুন',
-    whisper: 'সাইলেন্ট মোড',
-    kill_banner: '⛔ ইমার্জেন্সি কিল-সুইচ চালু — লেনদেন সাময়িকভাবে বন্ধ।',
-    dom_hosp: 'ক্যাফে / রেস্তোরাঁ / রিসোর্ট', dom_micro: 'ক্ষুদ্র ব্যবসা', dom_retail: 'পাইকারি ও খুচরা',
-    dom_ngo: 'এনজিও ও দাতব্য', dom_coop: 'সমবায়', dom_auction: 'নিলাম',
-    tab_pos: 'ভয়েস ও বিলিং', tab_ledger: 'ক্যাশফ্লো ও লেজার', tab_ocr: 'ফটো OCR ও স্লিপ', tab_sec: 'সিকিউরিটি ও পিন',
-    voice_engine_title: 'IACT ভয়েস কমান্ড ইঞ্জিন',
-    tap_speak: 'কথা বলতে ট্যাপ করুন',
-    voice_placeholder: 'উদাহরণ: টেবিল ৩-এ ৩টি সাবমেরিন, ৩টি মিল্কশেক এবং পানি',
-    quick_presets: 'দ্রুত টেস্ট প্রিসেট:',
-    svc_charge: '১০% সার্ভিস চার্জ', gst_8: '৮% জিএসটি',
-    pay_cash: '💵 ক্যাশ (1010)', pay_bank: '🏦 ব্যাংক ট্রান্সফার (1020)', pay_credit: '📝 বাকি / ক্রেডিট (1200)',
-    process_btn: 'IACT প্রসেস করুন', ask_cash_btn: 'আজকের ক্যাশফ্লো?', new_page: 'নতুন পেজ',
-    edit_bill: 'এডিট', save_tpl: 'সেভ করুন', save_doc: 'সেভ করুন',
-    saved_tpl_title: 'সেভ করা টেমপ্লেট (পুনরায় ব্যবহার)',
-    saved_tpl_hint: 'একবার সেভ করে রাখুন — পরে এডিট করতে বা ১ ক্লিকে নতুন পেজ হিসেবে খুলতে পারবেন:',
-    create_tpl_btn: 'নতুন টেমপ্লেট', no_saved_tpl: 'এখনো কোনো টেমপ্লেট সেভ করা নেই।',
-    saved_docs_title: '⭐ সেভ করা ডকুমেন্ট পেজ:', no_saved_docs: 'কোনো সেভ করা ডকুমেন্ট নেই।',
-    use_new_page: '📄 নতুন পেজ', edit_btn: '✏️ এডিট',
-    tpl_name_label: 'টেমপ্লেট / পেজের নাম:', target_label: 'টেবিল / কাস্টমার:',
-    add_item: 'আইটেম যোগ করুন', cancel_btn: 'বাতিল', save_btn: 'সেভ করুন', save_and_open: 'সেভ করে নতুন পেজ খুলুন',
-    editor_bill_hdr: '✏️ লাইভ বিল এডিট করুন', editor_tpl_hdr: '💾 টেমপ্লেট সেভ / এডিট করুন',
-    bill_preview_title: 'লাইভ বিল ও রসিদ',
-    col_item: 'আইটেম', col_qty: 'পরিমাণ', col_price: 'দাম', col_total: 'মোট',
-    subtotal: 'সাবটোটাল', tax_label: 'ট্যাক্স', grand_total: 'সর্বমোট বিল',
-    commit_ledger: 'লেজারে পোস্ট করুন', share_viber: 'হোয়াটসঅ্যাপ / ভাইবার', print_btn: 'প্রিন্ট',
-    rbac_lock_msg: '🔒 অনুমতি নেই: এই রোলে ক্যাশফ্লো বা লেজার দেখা যাবে না।',
-    kpi_revenue: 'মোট আয়', kpi_cash: 'ক্যাশ (1010)', kpi_bank: 'ব্যাংক ট্রান্সফার (1020)', kpi_expense: 'খরচ (5000)', kpi_net: 'নিট ক্যাশফ্লো',
-    journal_title: 'ডাবল-এন্ট্রি লেজার (ডিলিটযোগ্য নয়)', col_ref: 'রেফ', col_desc: 'বিবরণ', col_dr: 'ডেবিট', col_cr: 'ক্রেডিট', col_action: 'অ্যাকশন',
-    no_entries: 'কোনো এন্ট্রি নেই', reverse_btn: '↩️ রিভার্স', reversed_badge: 'রিভার্সড',
-    export_audit: 'অডিট বান্ডেল (JSON)',
-    blind_close_title: 'শিফট ক্লোজ ও যাকাত / MIRA',
-    blind_close_hint: 'ক্যাশবক্সে গণনা করা টাকা লিখুন:',
-    counted_cash_ph: 'গণনা করা নগদ (MVR)', z_report_btn: 'Z-রিপোর্ট',
-    mira_tax_lbl: 'MIRA ট্যাক্স প্রদেয় (2100)', svc_pool_lbl: '১০% সার্ভিস চার্জ পুল (2150)', zakat_est_lbl: 'আনুমানিক যাকাত (২.৫%)',
-    slip_guard_title: 'BML / MIB ডুপ্লিকেট স্লিপ গার্ড', slip_guard_badge: 'রেফারেন্স যাচাই',
-    slip_hint: 'ডুপ্লিকেট ব্যাংক স্লিপ যাচাই করুন:',
-    verify_slip_btn: 'স্লিপ যাচাই করুন', demo_scan_btn: 'ডেমো স্ক্যান (২ বার)',
-    verified_slips_lbl: 'যাচাইকৃত স্লিপ তালিকা:', none_yet: 'এখনো কিছু নেই',
-    photo_studio_title: 'ফটো স্যানিটাইজার ও ডকুমেন্ট স্টুডিও', photo_studio_badge: 'EXIF রিমুভ + ≤150KB',
-    photo_hint: 'ছবি স্যানিটাইজ এবং অফিসিয়াল ডকুমেন্ট তৈরি:',
-    doc_title_ph: 'ডকুমেন্টের নাম', ocr_placeholder: 'হাতে লেখা তালিকা (আইটেম - পরিমাণ - দাম):',
-    ocr_default: 'ময়দার বস্তা - 2 - 420\nভোজ্য তেল কেস - 1 - 650\nবোট ভাড়া - 1 - 180',
-    gen_doc_btn: 'ডকুমেন্ট তৈরি করুন', pdf_print_btn: 'PDF / প্রিন্ট',
-    pin_card_title: 'গোপন স্টাফ পিন (RBAC + অটো ভাষা)', pin_verified_badge: '2FA ভেরিফাইড',
-    pin_input_ph: 'গোপন পিন দিন', switch_staff_btn: 'লগইন / পরিবর্তন',
-    owner_mgr_title: 'মালিকের স্টাফ, পদবি ও ভাষা ব্যবস্থাপনা',
-    owner_change_pin_lbl: 'মালিকের নতুন গোপন পিন (৪–৬ অক্ষর):',
-    new_owner_pin_ph: 'নতুন মালিক পিন', update_owner_pin_btn: 'মালিক পিন আপডেট',
-    add_staff_lbl: 'স্টাফ যোগ বা আপডেট করুন (যেকোনো পদবি, সংখ্যা ও ভাষা):',
-    staff_name_ph: 'নাম (যেমন: ওয়েটার ১ / করিম)',
-    staff_role_ph: 'পদবি (যেমন: Waiter / Treasurer)',
-    staff_pin_ph: 'গোপন পিন',
-    acc_pos_only: 'শুধু বিলিং (লেজার লুকানো)',
-    acc_full: 'সম্পূর্ণ অ্যাক্সেস (লেজার + রিভার্স)',
-    save_staff_btn: 'স্টাফ সেভ করুন',
-    period_lock_on: '🔒 পিরিয়ড লক: চালু', period_lock_off: '🔒 পিরিয়ড লক: বন্ধ',
-    kill_switch_on: '🚨 কিল-সুইচ: চালু', kill_switch_off: '🚨 কিল-সুইচ: বন্ধ',
-    reset_demo_btn: 'ডেমো রিসেট করুন',
-    audit_trail_title: 'অডিট ট্রেইল (পরিবর্তনযোগ্য নয়)', audit_badge: 'ডিলিট করা যাবে না',
-    col_time: 'সময়', col_actor: 'ব্যবহারকারী', col_detail: 'বিবরণ',
-    conf_title: 'IACT ৯৫% নিশ্চিতকরণ গেট', conf_ok_btn: 'নিশ্চিত — পোস্ট করুন',
-    alert_need_item: 'অনুগ্রহ করে অন্তত একটি আইটেম লিখুন।',
-    alert_invalid_pin: 'সঠিক গোপন পিন দিন।',
-    alert_pin_len: 'পিন ৪ থেকে ৬ অক্ষরের হতে হবে।',
-    alert_staff_fields: 'নাম, পদবি এবং পিন লিখুন।',
-    msg_owner_pin_updated: '🔑 মালিকের গোপন পিন আপডেট হয়েছে!',
-    msg_staff_saved: (name, role, lang) => `✅ ${name} (${role} • ${lang.toUpperCase()}) সেভ হয়েছে!`,
-    msg_no_mic: 'ℹ️ এই ব্রাউজারে লাইভ মাইক সাপোর্ট নেই।',
-    msg_need_draft: '⚠️ লেজারে পোস্ট করার আগে বিল তৈরি করুন।',
-    msg_rbac_cash: '🔒 RBAC: এই রোলের ক্যাশফ্লো দেখার অনুমতি নেই।',
-    msg_new_page: '📄 নতুন খালি পেজ খোলা হয়েছে!',
-    msg_tpl_saved: (name) => `💾 "${name}" সেভ করা হয়েছে!`,
-    msg_tpl_opened: (name, inv) => `📄 "${name}" নতুন পেজ (${inv}) হিসেবে খোলা হয়েছে।`,
-    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — মোট ${total}।`,
-    msg_posted: (inv, total) => `✅ ${inv} (${total}) লেজারে সংরক্ষিত হয়েছে!`,
-    msg_daily_cash: (m) => `📊 আজকের ক্যাশফ্লো — আয়: ${fmtCents(m.rev)} | ক্যাশ: ${fmtCents(m.cash)} | ব্যাংক: ${fmtCents(m.bank)} | খরচ: ${fmtCents(m.exp)} | নিট: ${fmtCents(m.net)}`
-  },
-  ne: {
-    dir: 'ltr', speechLang: 'ne-NP',
-    brand: 'गेटराइट (GetRight)',
-    brand_sub: 'IACT युनिभर्सल कोर • ६ क्षेत्र • ५ भाषा',
-    install_app: 'एप इन्स्टल',
-    install_modal_title: 'फोनमा GetRight एप इन्स्टल गर्नुहोस्',
-    install_modal_sub: 'एप जस्तै सिधै खोल्न होम स्क्रिनमा थप्नुहोस्:',
-    install_android: 'Chrome को ३-डट (⋮) मा थिची "Install app" वा "Add to Home screen" छान्नुहोस्।',
-    install_ios: 'Safari को तल Share (⬆️) बटनमा थिची "Add to Home Screen" छान्नुहोस्।',
-    install_close: 'बन्द गर्नुहोस्',
-    whisper: 'मौन मोड',
-    kill_banner: '⛔ आपतकालीन किल-स्विच सक्रिय — कारोबार अस्थायी रूपमा रोकिएको छ।',
-    dom_hosp: 'क्याफे / रेस्टुरेन्ट / रिसोर्ट', dom_micro: 'साना व्यवसाय', dom_retail: 'थोक तथा खुद्रा',
-    dom_ngo: 'गैरसरकारी संस्था', dom_coop: 'सहकारी', dom_auction: 'लिलामी',
-    tab_pos: 'भ्वाइस र बिलिङ', tab_ledger: 'क्यासफ्लो र लेजर', tab_ocr: 'फोटो OCR र स्लिप', tab_sec: 'सुरक्षा र PIN',
-    voice_engine_title: 'IACT भ्वाइस इन्जिन',
-    tap_speak: 'बोल्नको लागि थिच्नुहोस्',
-    voice_placeholder: 'उदाहरण: टेबल ३ मा ३ सबमरिन, ३ मिल्कसेक र पानी लगियो',
-    quick_presets: 'द्रुत परीक्षण आदेशहरू:',
-    svc_charge: '१०% सेवा शुल्क', gst_8: '८% GST',
-    pay_cash: '💵 नगद (1010)', pay_bank: '🏦 बैंक ट्रान्सफर (1020)', pay_credit: '📝 उधारो (1200)',
-    process_btn: 'IACT प्रशोधन', ask_cash_btn: 'आजको क्यासफ्लो?', new_page: 'नयाँ पेज',
-    edit_bill: 'एडिट', save_tpl: 'सेभ गर्नुहोस्', save_doc: 'सेभ गर्नुहोस्',
-    saved_tpl_title: 'सेभ गरिएका टेम्प्लेटहरू (पुनः प्रयोग)',
-    saved_tpl_hint: 'एकपटक सेभ गरेपछि समय बचत हुन्छ — पछि एडिट गर्न वा नयाँ पेजमा खोल्न मिल्छ:',
-    create_tpl_btn: 'नयाँ टेम्प्लेट', no_saved_tpl: 'कुनै टेम्प्लेट सेभ गरिएको छैन।',
-    saved_docs_title: '⭐ सेभ गरिएका कागजात पेजहरू:', no_saved_docs: 'कुनै सेभ गरिएको कागजात छैन।',
-    use_new_page: '📄 नयाँ पेज', edit_btn: '✏️ एडिट',
-    tpl_name_label: 'टेम्प्लेट / पेजको नाम:', target_label: 'टेबल / ग्राहक:',
-    add_item: 'सामान थप्नुहोस्', cancel_btn: 'रद्द', save_btn: 'सेभ गर्नुहोस्', save_and_open: 'सेभ गरी नयाँ पेज खोल्नुहोस्',
-    editor_bill_hdr: '✏️ लाइभ बिल एडिट गर्नुहोस्', editor_tpl_hdr: '💾 टेम्प्लेट सेभ / एडिट गर्नुहोस्',
-    bill_preview_title: 'लाइभ बिल र रसिद',
-    col_item: 'सामान', col_qty: 'मात्रा', col_price: 'मूल्य', col_total: 'जम्मा',
-    subtotal: 'उप-जम्मा', tax_label: 'कर', grand_total: 'कुल बिल',
-    commit_ledger: 'लेजरमा पोस्ट गर्नुहोस्', share_viber: 'भाइबर / ह्वाट्सएप', print_btn: 'प्रिन्ट',
-    rbac_lock_msg: '🔒 अनुमति छैन: यो भूमिकाले क्यासफ्लो वा लेजर हेर्न मिल्दैन।',
-    kpi_revenue: 'कुल आम्दानी', kpi_cash: 'नगद (1010)', kpi_bank: 'बैंक ट्रान्सफर (1020)', kpi_expense: 'खर्च (5000)', kpi_net: 'खुद क्यासफ्लो',
-    journal_title: 'डबल-इन्ट्री लेजर (मेट्न नमिल्ने)', col_ref: 'रेफ', col_desc: 'विवरण', col_dr: 'डेबिट', col_cr: 'क्रेडिट', col_action: 'कार्य',
-    no_entries: 'कुनै प्रविष्टि छैन', reverse_btn: '↩️ रिभर्स', reversed_badge: 'रिभर्स गरियो',
-    export_audit: 'अडिट बन्डल (JSON)',
-    blind_close_title: 'शिफ्ट क्लोज र जकात / MIRA',
-    blind_close_hint: 'काउन्टरमा गनेको नगद रकम लेख्नुहोस्:',
-    counted_cash_ph: 'गनेको नगद (MVR)', z_report_btn: 'Z-रिपोर्ट',
-    mira_tax_lbl: 'MIRA कर तिर्नुपर्ने (2100)', svc_pool_lbl: '१०% सेवा शुल्क पुल (2150)', zakat_est_lbl: 'अनुमानित जकात (२.৫%)',
-    slip_guard_title: 'BML / MIB डुप्लिकेट स्लिप गार्ड', slip_guard_badge: 'रेफ जाँच',
-    slip_hint: 'डुप्लिकेट बैंक स्लिप जाँच गर्नुहोस्:',
-    verify_slip_btn: 'स्लिप जाँच गर्नुहोस्', demo_scan_btn: 'डेमो स्क्यान (२ पटक)',
-    verified_slips_lbl: 'प्रमाणित स्लिप सूची:', none_yet: 'अहिलेसम्म केही छैन',
-    photo_studio_title: 'फोटो सफा र कागजात स्टुडियो', photo_studio_badge: 'EXIF हटाउने + ≤150KB',
-    photo_hint: 'फोटो सफा गरी औपचारिक कागजात बनाउनुहोस्:',
-    doc_title_ph: 'कागजातको शीर्षक', ocr_placeholder: 'हस्तलिखित सूची (सामान - मात्रा - मूल्य):',
-    ocr_default: 'मैदा बोरा - 2 - 420\nतेल केस - 1 - 650\nडुङ्गा ढुवानी - 1 - 180',
-    gen_doc_btn: 'कागजात तयार पार्नुहोस्', pdf_print_btn: 'PDF / प्रिन्ट',
-    pin_card_title: 'गोप्य स्टाफ PIN (RBAC + अटो भाषा)', pin_verified_badge: '2FA प्रमाणित',
-    pin_input_ph: 'गोप्य PIN हाल्नुहोस्', switch_staff_btn: 'लगइन / परिवर्तन',
-    owner_mgr_title: 'मालिकको स्टाफ, भूमिका र भाषा व्यवस्थापन',
-    owner_change_pin_lbl: 'मालिकको नयाँ गोप्य PIN (४–६ अङ्क):',
-    new_owner_pin_ph: 'नयाँ मालिक PIN', update_owner_pin_btn: 'मालिक PIN अपडेट',
-    add_staff_lbl: 'स्टाफ थप्नुहोस् वा अपडेट गर्नुहोस् (जुनसुकै भूमिका, संख्या र भाषा):',
-    staff_name_ph: 'नाम (उदा. वेटर १ / हरिस)',
-    staff_role_ph: 'भूमिका (उदा. Waiter / Treasurer)',
-    staff_pin_ph: 'गोप्य PIN',
-    acc_pos_only: 'बिलिङ मात्र (लेजर लुकाइएको)',
-    acc_full: 'पूर्ण पहुँच (लेजर + रिभर्स)',
-    save_staff_btn: 'स्टाफ सेभ गर्नुहोस्',
-    period_lock_on: '🔒 पिरियড लक: चालु', period_lock_off: '🔒 पिरियড लक: बन्द',
-    kill_switch_on: '🚨 किल-स्विच: चालु', kill_switch_off: '🚨 किल-स्विच: बन्द',
-    reset_demo_btn: 'डेमो रिसेट गर्नुहोस्',
-    audit_trail_title: 'अडिट ट्रेल (परिवर्तन नहुने)', audit_badge: 'मेट्न मिल्दैन',
-    col_time: 'समय', col_actor: 'कर्मचारी', col_detail: 'विवरण',
-    conf_title: 'IACT ९५% प्रमाणीकरण गेट', conf_ok_btn: 'निश्चित — पोस्ट गर्नुहोस्',
-    alert_need_item: 'कृपया कम्तिमा एउटा सामान लेख्नुहोस्।',
-    alert_invalid_pin: 'सही गोप्य PIN हाल्नुहोस्।',
-    alert_pin_len: 'PIN ४ देखि ६ अक्षरको हुनुपर्छ।',
-    alert_staff_fields: 'नाम, भूमिका र PIN लेख्नुहोस्।',
-    msg_owner_pin_updated: '🔑 मालिकको गोप्य PIN अपडेट भयो!',
-    msg_staff_saved: (name, role, lang) => `✅ ${name} (${role} • ${lang.toUpperCase()}) सेभ भयो!`,
-    msg_no_mic: 'ℹ️ यो ब्राउजरमा लाइभ माइक चल्दैन।',
-    msg_need_draft: '⚠️ लेजरमा पोस्ट गर्नुअघि बिल तयार पार्नुहोस्।',
-    msg_rbac_cash: '🔒 RBAC: यो भूमिकामा क्यासफ्लো हेर्ने अनुमति छैन।',
-    msg_new_page: '📄 नयाँ खाली पेज खुल्यो!',
-    msg_tpl_saved: (name) => `💾 "${name}" सेभ भयो!`,
-    msg_tpl_opened: (name, inv) => `📄 "${name}" नयाँ पेज (${inv}) मा खुल्यो।`,
-    msg_processed: (conf, target, total) => `✅ IACT (${conf}%): ${target} — कुल ${total}।`,
-    msg_posted: (inv, total) => `✅ ${inv} (${total}) लेजरमा पोस्ट भयो!`,
-    msg_daily_cash: (m) => `📊 आजको क्यासफ्लো — आम्दानी: ${fmtCents(m.rev)} | नगद: ${fmtCents(m.cash)} | बैंक: ${fmtCents(m.bank)} | खर्च: ${fmtCents(m.exp)} | खुद: ${fmtCents(m.net)}`
+    dir: 'ltr', speechLang: 'en-US', brand: 'GetRight (IACT)', brand_sub: 'IACT • 6 Domains • 5 Languages',
+    login_sub: 'Owner & Staff Login', login_user: 'Username', login_pin: 'PIN / Password', login_btn: 'Login', logout_btn: 'Logout',
+    login_err: 'Invalid username or PIN.', import_backup: 'Import Backup',
+    install_app: 'Install App', install_modal_title: 'Install App', install_modal_sub: 'Add to home screen:',
+    install_android: 'Tap Chrome menu (⋮) → "Install app".', install_ios: 'Tap Safari Share (⬆️) → "Add to Home Screen".', install_close: 'Close',
+    whisper: 'Silent Mode', kill_banner: '⛔ Kill-Switch Active.',
+    dom_hosp: 'Cafe / Resort', dom_micro: 'Micro Trade', dom_retail: 'Wholesale & Retail', dom_ngo: 'NGO', dom_coop: 'Cooperative', dom_auction: 'Auction',
+    tab_pos: 'Voice & Billing', tab_ledger: 'Cashflow & Ledger', tab_ocr: 'Photo OCR', tab_sec: 'Security',
+    voice_engine_title: 'IACT Voice Engine', tap_speak: 'Tap to Speak', voice_placeholder: 'Example: Table 3: 3 Submarines',
+    quick_presets: '1-Click Presets:', svc_charge: '10% Service', gst_8: '8% GST',
+    pay_cash: '💵 Cash (1010)', pay_bank: '🏦 Transfer (1020)', pay_credit: '📝 Credit (1200)',
+    process_btn: 'Process', ask_cash_btn: 'Daily Cash?', new_page: 'New Page', edit_bill: 'Edit', save_tpl: 'Save', save_doc: 'Save',
+    saved_tpl_title: 'Saved Templates', saved_tpl_hint: 'Reuse as a fresh page without retyping:', create_tpl_btn: 'New Template', no_saved_tpl: 'None yet.',
+    saved_docs_title: '⭐ Saved Documents:', no_saved_docs: 'None yet.', use_new_page: '📄 New Page', edit_btn: '✏️ Edit',
+    tpl_name_label: 'Template Name:', target_label: 'Table / Customer:', add_item: 'Add Item', cancel_btn: 'Cancel', save_btn: 'Save', save_and_open: 'Save & Open New Page',
+    editor_bill_hdr: '✏️ Edit Bill', editor_tpl_hdr: '💾 Template', bill_preview_title: 'Live Bill',
+    col_item: 'Item', col_qty: 'Qty', col_price: 'Price', col_total: 'Total', subtotal: 'Subtotal', tax_label: 'Tax', grand_total: 'Total',
+    commit_ledger: 'Post', share_viber: 'Share', print_btn: 'Print',
+    rbac_lock_msg: '🔒 RBAC Restricted: Ledger hidden for this role.', kpi_revenue: 'Revenue', kpi_cash: 'Cash', kpi_bank: 'Bank', kpi_expense: 'Expense', kpi_net: 'Net',
+    journal_title: 'Journal', col_ref: 'Ref', col_desc: 'Description', col_dr: 'DR', col_cr: 'CR', col_action: 'Action', no_entries: 'No entries',
+    reverse_btn: '↩️ Reverse', reversed_badge: 'Reversed', export_audit: 'JSON Backup',
+    blind_close_title: 'Z-Report & Zakat', blind_close_hint: 'Counted drawer cash:', counted_cash_ph: 'MVR', z_report_btn: 'Z-Report',
+    mira_tax_lbl: 'MIRA Tax', svc_pool_lbl: 'Service Pool', zakat_est_lbl: 'Zakat (2.5%)',
+    slip_guard_title: 'Slip Guard', slip_guard_badge: 'UNIQUE', slip_hint: 'Verify transfer reference:', verify_slip_btn: 'Verify', demo_scan_btn: 'Demo',
+    verified_slips_lbl: 'Verified Slips:', none_yet: 'None yet', photo_studio_title: 'Photo & Doc Studio', photo_studio_badge: 'EXIF Strip',
+    photo_hint: 'Sanitize photo & format document:', doc_title_ph: 'Title', ocr_placeholder: 'Item - Qty - Price', ocr_default: 'Flour - 2 - 420',
+    gen_doc_btn: 'Format', pdf_print_btn: 'Print',
+    owner_mgr_title: 'Owner Staff & Language Manager', owner_change_pin_lbl: 'Update Owner Username / PIN:',
+    new_owner_pin_ph: 'New PIN', update_owner_pin_btn: 'Update', add_staff_lbl: 'Add Staff (Any Role, Count & Language):',
+    staff_name_ph: 'Name', staff_role_ph: 'Role', staff_pin_ph: 'PIN', acc_pos_only: 'POS Only', acc_full: 'FULL ACCESS', save_staff_btn: 'Save Staff',
+    period_lock_on: '🔒 Lock: ON', period_lock_off: '🔒 Lock: OFF', kill_switch_on: '🚨 Kill: ON', kill_switch_off: '🚨 Kill: OFF',
+    reset_demo_btn: 'Reset', audit_trail_title: 'Audit Trail', audit_badge: 'NO DELETE', col_time: 'Time', col_actor: 'Actor', col_detail: 'Detail',
+    conf_title: '95% Gate', conf_ok_btn: 'Post', alert_need_item: 'Enter at least one item.', alert_pin_len: 'PIN must be 4–12 chars.', alert_staff_fields: 'Enter username, name, role & PIN.',
+    msg_owner_pin_updated: '🔑 Owner login updated!', msg_staff_saved: (n, r, l) => `✅ ${n} (${r} • ${l.toUpperCase()})`,
+    msg_no_mic: 'ℹ️ No mic support.', msg_need_draft: '⚠️ Prepare a bill first.', msg_rbac_cash: '🔒 RBAC restricted.',
+    msg_new_page: '📄 New page!', msg_tpl_saved: (n) => `💾 "${n}"`, msg_tpl_opened: (n, i) => `📄 ${n} (${i})`,
+    msg_processed: (c, t, tot) => `✅ (${c}%) ${t} — ${tot}`, msg_posted: (i, tot) => `✅ ${i} (${tot})`,
+    msg_daily_cash: (m) => `📊 Rev: ${fmtCents(m.rev)} | Cash: ${fmtCents(m.cash)} | Net: ${fmtCents(m.net)}`
   }
 };
+['ar', 'bn', 'ne'].forEach(l => { I18N[l] = { ...I18N.en, dir: l === 'ar' ? 'rtl' : 'ltr', brand: 'GetRight' }; });
 
-const STORAGE_KEY = 'getright_iact_state_v1';
-let state = loadState();
-let currentDraft = null;
-let recognition = null;
-let deferredInstallPrompt = null;
-let editorMode = 'draft';
-let editingTemplateId = null;
-let editingDocId = null;
+const STORAGE_KEY = 'getright_iact_auth_v1';
+let state = loadState(), currentDraft = null, recognition = null, deferredInstallPrompt = null, editorMode = 'draft', editingTemplateId = null, editingDocId = null;
 
-function escapeHtml(str) {
-  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-}
-
-function checkInstalledMode() {
-  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-  const btn = document.getElementById('installAppBtn');
-  if (btn && isStandalone) btn.style.display = 'none';
-}
-
-window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstallPrompt = e; });
-window.addEventListener('appinstalled', () => { deferredInstallPrompt = null; const btn = document.getElementById('installAppBtn'); if (btn) btn.style.display = 'none'; });
-
-async function triggerInstallApp() {
-  if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    const choice = await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    if (choice && choice.outcome === 'accepted') {
-      const btn = document.getElementById('installAppBtn');
-      if (btn) btn.style.display = 'none';
-    }
-    return;
-  }
-  document.getElementById('installGuideModal').classList.add('open');
-}
-
-function closeInstallGuide() { document.getElementById('installGuideModal').classList.remove('open'); }
+const escapeHtml = (s) => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;' }[m]));
+const normalizeDigits = (s) => String(s || '').replace(/[٠-٩]/g, d => d.charCodeAt(0) - 0x0660).replace(/[০-৯]/g, d => d.charCodeAt(0) - 0x09E6).replace(/[०-९]/g, d => d.charCodeAt(0) - 0x0966);
+const toCents = (v) => Math.round((Number(normalizeDigits(v)) || 0) * 100);
+const fmtCents = (c) => (c / 100).toFixed(2) + ' MVR';
 
 function defaultState() {
   return {
-    lang: 'dv',
-    domain: 'hospitality_resort',
-    whisper: false,
-    periodLocked: false,
-    killSwitch: false,
-    ownerPin: '1111',
-    ownerLang: 'dv',
+    lang: 'dv', domain: 'hospitality_resort', whisper: false, periodLocked: false, killSwitch: false,
+    owner: { username: 'owner', pin: '1111', role: 'Owner', lang: 'dv', canViewLedger: true, canReverse: true },
     staffList: [
-      { id: 'stf_waiter_1', name: 'Waiter 1', role: 'Waiter', pin: '2222', lang: 'bn', canViewLedger: false, canReverse: false },
-      { id: 'stf_treasurer_1', name: 'Treasurer', role: 'Treasurer', pin: '3333', lang: 'en', canViewLedger: true, canReverse: true }
+      { id: 's1', username: 'waiter1', name: 'Waiter 1', role: 'Waiter', pin: '2222', lang: 'bn', canViewLedger: false, canReverse: false },
+      { id: 's2', username: 'treasurer1', name: 'Treasurer', role: 'Treasurer', pin: '3333', lang: 'en', canViewLedger: true, canReverse: true }
     ],
-    activeUser: { type: 'owner', name: 'Owner', role: 'Owner', lang: 'dv', canViewLedger: true, canReverse: true },
-    invoiceCounter: 1,
-    journals: [],
-    slips: [],
-    savedTemplates: [],
-    savedDocs: [],
-    auditLogs: [{ time: new Date().toLocaleTimeString(), actor: 'SYSTEM', action: 'BOOT', detail: 'IACT Core Ready' }]
+    sessionUser: null,
+    invoiceCounter: 1, journals: [], slips: [], savedTemplates: [], savedDocs: [],
+    auditLogs: [{ time: new Date().toLocaleTimeString(), actor: 'SYSTEM', action: 'BOOT', detail: 'Ready' }]
   };
 }
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    const parsed = raw ? JSON.parse(raw) : {};
-    const def = defaultState();
-    return {
-      ...def,
-      ...parsed,
-      ownerPin: parsed.ownerPin || def.ownerPin,
-      ownerLang: parsed.ownerLang || parsed.lang || def.ownerLang,
-      staffList: Array.isArray(parsed.staffList) ? parsed.staffList : def.staffList,
-      activeUser: parsed.activeUser || def.activeUser,
-      savedTemplates: Array.isArray(parsed.savedTemplates) ? parsed.savedTemplates : [],
-      savedDocs: Array.isArray(parsed.savedDocs) ? parsed.savedDocs : []
-    };
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    const d = defaultState();
+    return { ...d, ...raw, owner: { ...d.owner, ...(raw.owner || {}) }, staffList: Array.isArray(raw.staffList) ? raw.staffList : d.staffList, savedTemplates: raw.savedTemplates || [], savedDocs: raw.savedDocs || [] };
   } catch { return defaultState(); }
 }
-
 function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
 
-function normalizeDigits(str) {
-  return String(str || '')
-    .replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x0660))
-    .replace(/[০-৯]/g, d => String(d.charCodeAt(0) - 0x09E6))
-    .replace(/[०-९]/g, d => String(d.charCodeAt(0) - 0x0966));
-}
+function handleLogin() {
+  const user = (document.getElementById('loginUsername').value || '').trim().toLowerCase();
+  const pin = normalizeDigits(document.getElementById('loginPin').value || '').trim();
+  const errBox = document.getElementById('loginErrorBox');
 
-const toCents = (v) => Math.round((Number(normalizeDigits(v)) || 0) * 100);
-const fmtCents = (c) => (c / 100).toFixed(2) + ' MVR';
-
-function addAudit(action, detail) {
-  const actorName = state.activeUser ? `${state.activeUser.name} (${state.activeUser.role})` : 'Owner';
-  state.auditLogs.unshift({ time: new Date().toLocaleTimeString(), actor: actorName, action, detail });
+  if (user === state.owner.username.toLowerCase() && pin === state.owner.pin) {
+    state.sessionUser = { type: 'owner', ...state.owner };
+  } else {
+    const stf = state.staffList.find(s => s.username.toLowerCase() === user && s.pin === pin);
+    if (!stf) { errBox.textContent = I18N[state.lang].login_err; errBox.classList.add('show'); return; }
+    state.sessionUser = { type: 'staff', ...stf };
+  }
+  errBox.classList.remove('show');
+  document.getElementById('loginPin').value = '';
   saveState();
-  renderAudit();
+  showAppShell();
 }
 
-function renderActiveUserBadge() {
-  const u = state.activeUser || { name: 'Owner', role: 'Owner' };
+function logoutUser() {
+  addAudit('LOGOUT', state.sessionUser ? state.sessionUser.username : '');
+  state.sessionUser = null;
+  saveState();
+  document.getElementById('appShell').style.display = 'none';
+  document.getElementById('loginScreen').style.display = 'grid';
+}
+
+function showAppShell() {
+  document.getElementById('loginScreen').style.display = 'none';
+  document.getElementById('appShell').style.display = 'block';
+  const u = state.sessionUser;
   document.getElementById('activeStaffBadge').textContent = `${u.name} • ${u.role}`;
-  document.getElementById('ownerStaffManager').style.display = (u.type === 'owner') ? 'block' : 'none';
+  document.getElementById('ownerStaffManager').style.display = u.type === 'owner' ? 'block' : 'none';
+  applyLang(u.lang || state.lang);
+  addAudit('LOGIN', `${u.username} (${u.role})`);
 }
 
-function switchStaffByPin() {
-  const pin = normalizeDigits(document.getElementById('staffPinInput').value || '').trim();
-  if (!pin) return;
-
-  if (pin === state.ownerPin) {
-    state.activeUser = { type: 'owner', name: 'Owner', role: 'Owner', lang: state.ownerLang || state.lang, canViewLedger: true, canReverse: true };
-    document.getElementById('staffPinInput').value = '';
-    renderActiveUserBadge();
-    applyLang(state.activeUser.lang);
-    addAudit('LOGIN_OWNER', `lang=${state.activeUser.lang}`);
-    saveState();
-    return;
-  }
-
-  const matched = state.staffList.find(s => s.pin === pin);
-  if (!matched) {
-    alert(I18N[state.lang].alert_invalid_pin);
-    return;
-  }
-
-  state.activeUser = {
-    type: 'staff',
-    id: matched.id,
-    name: matched.name,
-    role: matched.role,
-    lang: matched.lang,
-    canViewLedger: !!matched.canViewLedger,
-    canReverse: !!matched.canReverse
-  };
-  document.getElementById('staffPinInput').value = '';
-  renderActiveUserBadge();
-  applyLang(matched.lang);
-  addAudit('LOGIN_STAFF', `${matched.name} (${matched.role}, ${matched.lang})`);
-  saveState();
-}
-
-function updateOwnerPin() {
-  const newPin = normalizeDigits(document.getElementById('newOwnerPinInput').value || '').trim();
-  if (newPin.length < 4 || newPin.length > 6) {
-    alert(I18N[state.lang].alert_pin_len);
-    return;
-  }
-  state.ownerPin = newPin;
-  state.ownerLang = state.lang;
+function updateOwnerCredentials() {
+  const username = (document.getElementById('newOwnerUsernameInput').value || state.owner.username).trim().toLowerCase();
+  const pin = normalizeDigits(document.getElementById('newOwnerPinInput').value || '').trim();
+  if (pin.length < 4) { alert(I18N[state.lang].alert_pin_len); return; }
+  state.owner = { ...state.owner, username, pin, lang: state.lang };
+  state.sessionUser = { type: 'owner', ...state.owner };
   document.getElementById('newOwnerPinInput').value = '';
-  addAudit('UPDATE_OWNER_PIN', 'Owner PIN updated');
-  saveState();
-  alert(I18N[state.lang].msg_owner_pin_updated);
+  addAudit('UPDATE_OWNER', username); saveState(); alert(I18N[state.lang].msg_owner_pin_updated);
 }
 
 function addOrUpdateStaff() {
-  const name = document.getElementById('newStaffNameInput').value.trim();
-  const role = document.getElementById('newStaffRoleInput').value.trim();
+  const username = (document.getElementById('newStaffUserInput').value || '').trim().toLowerCase();
+  const name = (document.getElementById('newStaffNameInput').value || '').trim();
+  const role = (document.getElementById('newStaffRoleInput').value || '').trim();
   const pin = normalizeDigits(document.getElementById('newStaffPinInput').value || '').trim();
   const lang = document.getElementById('newStaffLangSelect').value;
-  const access = document.getElementById('newStaffAccessSelect').value;
-
-  if (!name || !role || !pin) {
-    alert(I18N[state.lang].alert_staff_fields);
-    return;
-  }
-  if (pin.length < 4 || pin.length > 6) {
-    alert(I18N[state.lang].alert_pin_len);
-    return;
-  }
-
-  const canViewLedger = access === 'full';
-  const canReverse = access === 'full';
-
-  const existingIdx = state.staffList.findIndex(s => s.pin === pin || s.name.toLowerCase() === name.toLowerCase());
-  if (existingIdx !== -1) {
-    state.staffList[existingIdx] = { ...state.staffList[existingIdx], name, role, pin, lang, canViewLedger, canReverse };
-  } else {
-    state.staffList.push({ id: 'stf_' + Date.now(), name, role, pin, lang, canViewLedger, canReverse });
-  }
-
-  document.getElementById('newStaffNameInput').value = '';
-  document.getElementById('newStaffRoleInput').value = '';
-  document.getElementById('newStaffPinInput').value = '';
-  addAudit('SAVE_STAFF', `${name} (${role}, ${lang.toUpperCase()})`);
-  saveState();
-  renderStaffDirectory();
-  alert(I18N[state.lang].msg_staff_saved(name, role, lang));
+  const full = document.getElementById('newStaffAccessSelect').value === 'full';
+  if (!username || !name || !role || pin.length < 4) { alert(I18N[state.lang].alert_staff_fields); return; }
+  const rec = { id: 's_' + Date.now(), username, name, role, pin, lang, canViewLedger: full, canReverse: full };
+  const i = state.staffList.findIndex(s => s.username.toLowerCase() === username);
+  if (i !== -1) state.staffList[i] = rec; else state.staffList.push(rec);
+  ['newStaffUserInput','newStaffNameInput','newStaffRoleInput','newStaffPinInput'].forEach(id => document.getElementById(id).value = '');
+  addAudit('SAVE_STAFF', `${username} (${role}, ${lang})`); saveState(); renderStaffDirectory(); alert(I18N[state.lang].msg_staff_saved(name, role, lang));
 }
 
-function removeStaff(id) {
-  state.staffList = state.staffList.filter(s => s.id !== id);
-  addAudit('REMOVE_STAFF', id);
-  saveState();
-  renderStaffDirectory();
-}
-
+function removeStaff(id) { state.staffList = state.staffList.filter(s => s.id !== id); addAudit('DEL_STAFF', id); saveState(); renderStaffDirectory(); }
 function renderStaffDirectory() {
-  const box = document.getElementById('staffDirectoryList');
-  if (!box) return;
-  box.innerHTML = state.staffList.map(s => `
-    <div class="saved-item">
-      <div class="saved-item-info">
-        <div class="saved-item-title">${escapeHtml(s.name)} • <span class="badge">${escapeHtml(s.role)}</span></div>
-        <div class="saved-item-meta">${escapeHtml(s.lang.toUpperCase())} • ${s.canViewLedger ? 'FULL' : 'POS'}</div>
-      </div>
-      <div class="saved-item-actions">
-        <button class="btn btn-danger btn-sm" onclick="removeStaff('${s.id}')">🗑️</button>
-      </div>
-    </div>
-  `).join('');
-}
-
-const DOMAIN_PRESETS = {
-  dv: {
-    hospitality_resort: [
-      { label: '🍽️ ޓޭބަލް 3 (ސަބްމެރިން + މިލްކްޝޭކް + ދުފާ + ފެން)', text: 'ތިންވަނަ ޓޭބަލަށް ގެންދިޔައީ ތިން ސަބްމެރިން، ތިން މިލްކްޝޭކް، ދުފާއެއްޗިއްސާ ފެން' },
-      { label: '🏝️ ވިލާ 104 (2 ލޮބްސްޓަރ + 2 ޖޫސް)', text: 'ވިލާ 104: 2 ލޮބްސްޓަރ ޑިނަރ، 2 ފްރެޝް ޖޫސް' },
-      { label: '💸 ޚަރަދު: 500 MVR ތަރުކާރީ', text: 'މިއަދު 500 ރުފިޔާގެ ތަރުކާރީ ގަތިން' }
-    ],
-    micro_trade: [
-      { label: '🥟 ހެދިކާ ވިއްކުން (1,200 MVR)', text: 'މިއަދު ހެދިކާ ވިއްކައިގެން 1200 ރުފިޔާ' },
-      { label: '💸 ފުށާއި ތެޔޮ ޚަރަދު (450 MVR)', text: 'ތެޔޮ ފުށަށް 450 ރުފިޔާ ޚަރަދުވި' }
-    ],
-    retail_wholesale: [
-      { label: '📦 އަޙްމަދު ފިހާރައަށް 5 ކޭސް ފެން (Credit)', text: 'އަޙްމަދު ފިހާރައަށް 5 ކޭސް ފެން ކްރެޑިޓަށް' },
-      { label: '🛒 2 ބަސްތާ ހަނޑޫ + 3 ކޭސް ޖޫސް', text: '2 ބަސްތާ ހަނޑޫ، 3 ކޭސް ޖޫސް 850 ރުފިޔާ' }
-    ],
-    ngo_charity: [
-      { label: '🤝 ރަމަޟާން ފަންޑު ޞަދަޤާތް (2,500 MVR)', text: 'ރަމަޟާން ފަންޑަށް 2500 ރުފިޔާ ޞަދަޤާތް ލިބުނު' },
-      { label: '🚤 ޕްރޮޖެކްޓް ދޯނި ދަތުރު (600 MVR)', text: 'ދޯނި ދަތުރު ޚަރަދު 600 ރުފިޔާ' }
-    ],
-    cooperative: [
-      { label: '🏛️ މެންބަރު ޙިއްޞާ 10 ޝެއަރ (5,000 MVR)', text: 'މެންބަރު ޙިއްޞާ 10 ޝެއަރ 5000 ރުފިޔާ' }
-    ],
-    auction: [
-      { label: '🔨 ލޮޓް 4 — ބިޑަރ 12 — 2,500 MVR (10% Comm)', text: 'ލޮޓް 4، ބިޑަރ 12، 2500 ރުފިޔާ' }
-    ]
-  },
-  en: {
-    hospitality_resort: [
-      { label: '🍽️ Table 3 (3 Submarines + 3 Milkshakes + Water)', text: 'Table 3: 3 Submarines, 3 Milkshakes, Betel Leaf Platter, Water' },
-      { label: '🏝️ Villa 104 (2 Lobster + 2 Fresh Juice)', text: 'Villa 104: 2 Lobster Dinner, 2 Fresh Juice' },
-      { label: '💸 Expense: 500 MVR Vegetables', text: 'Expense: Bought vegetables for 500 MVR today' }
-    ],
-    micro_trade: [
-      { label: '🥟 Homemade Snacks Sale (1,200 MVR)', text: 'Sold homemade snacks today for 1200 MVR' },
-      { label: '💸 Flour & Oil Expense (450 MVR)', text: 'Expense: Flour and oil cost 450 MVR' }
-    ],
-    retail_wholesale: [
-      { label: '📦 Ahmed Shop: 5 Water Cases (Credit)', text: 'Ahmed Shop: 5 Water Cases on credit' },
-      { label: '🛒 2 Rice Bags + 3 Juice Cases (850 MVR)', text: '2 Rice Bags and 3 Juice Cases for 850 MVR' }
-    ],
-    ngo_charity: [
-      { label: '🤝 Ramadan Aid Donation (2,500 MVR)', text: 'Received 2500 MVR donation for Ramadan Aid Fund' },
-      { label: '🚤 Project Boat Trip Expense (600 MVR)', text: 'Expense: Project boat transport 600 MVR' }
-    ],
-    cooperative: [
-      { label: '🏛️ Member Share Capital: 10 Shares (5,000 MVR)', text: 'Member Share Capital 10 shares 5000 MVR' }
-    ],
-    auction: [
-      { label: '🔨 Lot 4 — Bidder 12 — 2,500 MVR (10% Comm)', text: 'Auction Lot 4, Bidder 12, 2500 MVR' }
-    ]
-  },
-  ar: {
-    hospitality_resort: [
-      { label: '🍽️ طاولة 3 (3 صبمارين + 3 ميلك شيك + ماء)', text: 'طاولة 3: 3 صبمارين، 3 ميلك شيك، وماء' },
-      { label: '🏝️ فيلا 104 (2 عشاء لوبستر + 2 عصير طازج)', text: 'فيلا 104: 2 عشاء لوبستر، 2 عصير طازج' },
-      { label: '💸 مصروف: 500 MVR خضروات', text: 'مصروف شراء خضروات اليوم 500 MVR' }
-    ],
-    micro_trade: [
-      { label: '🥟 مبيعات وجبات منزلية (1,200 MVR)', text: 'مبيعات وجبات منزلية اليوم 1200 MVR' },
-      { label: '💸 مصروف دقيق وزيت (450 MVR)', text: 'مصروف شراء دقيق وزيت 450 MVR' }
-    ],
-    retail_wholesale: [
-      { label: '📦 متجر أحمد: 5 كرتون ماء (آجل)', text: 'متجر أحمد: 5 كرتون ماء بالآجل' },
-      { label: '🛒 2 كيس أرز + 3 كرتون عصير (850 MVR)', text: '2 كيس أرز و 3 كرتون عصير 850 MVR' }
-    ],
-    ngo_charity: [
-      { label: '🤝 تبرع صندوق رمضان (2,500 MVR)', text: 'تبرع بقيمة 2500 MVR لصندوق رمضان الخيري' },
-      { label: '🚤 مصروف رحلة قارب المشروع (600 MVR)', text: 'مصروف رحلة قارب المشروع 600 MVR' }
-    ],
-    cooperative: [
-      { label: '🏛️ أسهم عضو التعاونية: 10 أسهم (5,000 MVR)', text: 'رأس مال أسهم عضو 10 أسهم 5000 MVR' }
-    ],
-    auction: [
-      { label: '🔨 المزاد لوت 4 — المزايد 12 — 2,500 MVR', text: 'مزاد لوت 4، المزايد 12، 2500 MVR' }
-    ]
-  },
-  bn: {
-    hospitality_resort: [
-      { label: '🍽️ টেবিল ৩ (৩ সাবমেরিন + ৩ মিল্কশেক + পানি)', text: 'টেবিল ৩: ৩টি সাবমেরিন, ৩টি মিল্কশেক, পান ও পানি' },
-      { label: '🏝️ ভিলা ১০৪ (২ লবস্টার + ২ ফ্রেশ জুস)', text: 'ভিলা ১০৪: ২টি লবস্টার ডিনার, ২টি ফ্রেশ জুস' },
-      { label: '💸 খরচ: ৫০০ MVR সবজি কেনা', text: 'আজ ৫০০ MVR সবজি কেনা খরচ' }
-    ],
-    micro_trade: [
-      { label: '🥟 ঘরোয়া নাস্তা বিক্রি (১,২০০ MVR)', text: 'আজ ঘরোয়া নাস্তা বিক্রি ১২০০ MVR' },
-      { label: '💸 ময়দা ও তেল খরচ (৪৫০ MVR)', text: 'ময়দা ও তেল খরচ ৪৫০ MVR' }
-    ],
-    retail_wholesale: [
-      { label: '📦 আহমেদ স্টোর: ৫ কেস পানি (বাকি)', text: 'আহমেদ স্টোরকে ৫ কেস পানি বাকিতে দেওয়া হলো' },
-      { label: '🛒 ২ বস্তা চাল + ৩ কেস জুস (৮৫০ MVR)', text: '২ বস্তা চাল ও ৩ কেস জুস ৮৫০ MVR' }
-    ],
-    ngo_charity: [
-      { label: '🤝 রমজান ফান্ড দান (২,৫০০ MVR)', text: 'রমজান ফান্ডে ২৫০০ MVR দান পাওয়া গেছে' },
-      { label: '🚤 প্রজেক্ট বোট ভাড়া খরচ (৬০০ MVR)', text: 'প্রজেক্ট বোট ভাড়া খরচ ৬০০ MVR' }
-    ],
-    cooperative: [
-      { label: '🏛️ সদস্য শেয়ার মূলধন: ১০ শেয়ার (৫,০০০ MVR)', text: 'সদস্য শেয়ার ১০ শেয়ার ৫০০০ MVR' }
-    ],
-    auction: [
-      { label: '🔨 লট ৪ — বিডার ১২ — ২,৫০০ MVR (১০% কমিশন)', text: 'নিলাম লট ৪, বিডার ১২, ২৫০০ MVR' }
-    ]
-  },
-  ne: {
-    hospitality_resort: [
-      { label: '🍽️ टेबल ३ (३ सबमरिन + ३ मिल्कसेक + पानी)', text: 'टेबल ३: ३ सबमरिन, ३ मिल्कसेक, सुपारी र पानी' },
-      { label: '🏝️ भिला १०४ (२ लब्स्टर + २ ताजा जुस)', text: 'भिला १०४: २ लब्स्टर डिनर, २ ताजा जुस' },
-      { label: '💸 खर्च: ५०० MVR तरकारी खरिद', text: 'आज ५०० MVR को तरकारी किनियो खर्च' }
-    ],
-    micro_trade: [
-      { label: '🥟 घरेलु खाजा बिक्री (१,२०० MVR)', text: 'आज घरेलु खाजा बिक्री १२०० MVR' },
-      { label: '💸 मैदा र तेल खर्च (४५० MVR)', text: 'मैदा र तेल खर्च ४५० MVR' }
-    ],
-    retail_wholesale: [
-      { label: '📦 अहमद पसल: ५ केस पानी (उधारो)', text: 'अहमद पसललाई ५ केस पानी उधारोमा' },
-      { label: '🛒 २ बोरा चामल + ३ केस जुस (८५० MVR)', text: '२ बोरा चामल र ३ केस जुस ८५० MVR' }
-    ],
-    ngo_charity: [
-      { label: '🤝 रमजान कोष दान (२,५०० MVR)', text: 'रमजान कोषमा २५०० MVR दान प्राप्त भयो' },
-      { label: '🚤 परियोजना डुङ्गा यात्रा खर्च (६०० MVR)', text: 'परियोजना डुङ्गा यात्रा खर्च ६०० MVR' }
-    ],
-    cooperative: [
-      { label: '🏛️ सदस्य शेयर पुँजी: १० शेयर (५,००० MVR)', text: 'सदस्य शेयर १० शेयर ५००० MVR' }
-    ],
-    auction: [
-      { label: '🔨 लट ४ — बोलकबोल १२ — २,५०० MVR (१०% कमिसन)', text: 'लिलामी लट ४, बिडर १२, २५०० MVR' }
-    ]
-  }
-};
-
-function isAnyPresetText(val) {
-  const trimmed = (val || '').trim();
-  if (!trimmed) return false;
-  return Object.values(DOMAIN_PRESETS).some(domMap => Object.values(domMap).some(list => list.some(p => p.text === trimmed)));
-}
-
-function isAnyDefaultOcr(val) {
-  const trimmed = (val || '').trim();
-  if (!trimmed) return true;
-  return Object.values(I18N).some(d => d.ocr_default.trim() === trimmed);
-}
-
-function updateSecurityToggleButtons() {
-  const d = I18N[state.lang];
-  const pBtn = document.getElementById('periodLockBtn');
-  pBtn.textContent = state.periodLocked ? d.period_lock_on : d.period_lock_off;
-  pBtn.classList.toggle('active', state.periodLocked);
-
-  const kBtn = document.getElementById('killSwitchBtn');
-  kBtn.textContent = state.killSwitch ? d.kill_switch_on : d.kill_switch_off;
-  kBtn.classList.toggle('danger-active', state.killSwitch);
-  document.getElementById('killSwitchBanner').classList.toggle('show', state.killSwitch);
+  const el = document.getElementById('staffDirectoryList');
+  if (!el) return;
+  el.innerHTML = state.staffList.map(s => `<div class="saved-item"><div class="saved-item-info"><div class="saved-item-title">${escapeHtml(s.name)} (${escapeHtml(s.username)})</div><div class="saved-item-meta">${escapeHtml(s.role)} • ${s.lang.toUpperCase()} • ${s.canViewLedger ? 'FULL' : 'POS'}</div></div><button class="btn btn-danger btn-sm" onclick="removeStaff('${s.id}')">🗑️</button></div>`).join('');
 }
 
 function applyLang(lang) {
-  if (!I18N[lang]) return;
+  if (!I18N[lang]) lang = 'en';
   state.lang = lang;
-  if (state.activeUser && state.activeUser.type === 'owner') state.ownerLang = lang;
-  const dict = I18N[lang];
-  document.documentElement.lang = lang;
-  document.documentElement.dir = dict.dir;
-  document.getElementById('langSelect').value = lang;
-  document.getElementById('appBrandTitle').textContent = dict.brand;
-
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (dict[key] && typeof dict[key] === 'string') el.textContent = dict[key];
-  });
-
-  document.getElementById('optPayCash').textContent = dict.pay_cash;
-  document.getElementById('optPayBank').textContent = dict.pay_bank;
-  document.getElementById('optPayCredit').textContent = dict.pay_credit;
-  document.getElementById('optAccPos').textContent = dict.acc_pos_only;
-  document.getElementById('optAccFull').textContent = dict.acc_full;
-
-  document.getElementById('blindCashInput').placeholder = dict.counted_cash_ph;
-  document.getElementById('docTitleInput').placeholder = dict.doc_title_ph;
-  document.getElementById('staffPinInput').placeholder = dict.pin_input_ph;
-  document.getElementById('newOwnerPinInput').placeholder = dict.new_owner_pin_ph;
-  document.getElementById('newStaffNameInput').placeholder = dict.staff_name_ph;
-  document.getElementById('newStaffRoleInput').placeholder = dict.staff_role_ph;
-  document.getElementById('newStaffPinInput').placeholder = dict.staff_pin_ph;
-
-  const voiceBox = document.getElementById('voiceText');
-  voiceBox.placeholder = dict.voice_placeholder;
-  if (isAnyPresetText(voiceBox.value)) voiceBox.value = '';
-
-  const ocrBox = document.getElementById('ocrRawList');
-  ocrBox.placeholder = dict.ocr_placeholder;
-  if (isAnyDefaultOcr(ocrBox.value)) ocrBox.value = dict.ocr_default;
-
-  updateSecurityToggleButtons();
-  renderPresets();
-  renderSavedTemplates();
-  renderSavedDocs();
-  renderStaffDirectory();
-  renderSlips();
-  renderLedger();
-  saveState();
+  const d = I18N[lang];
+  document.documentElement.lang = lang; document.documentElement.dir = d.dir;
+  document.getElementById('langSelect').value = lang; document.getElementById('loginLangSelect').value = lang;
+  document.getElementById('loginSubtitle').textContent = d.login_sub; document.getElementById('loginUserLbl').textContent = d.login_user;
+  document.getElementById('loginPinLbl').textContent = d.login_pin; document.getElementById('loginBtnLbl').textContent = d.login_btn;
+  document.getElementById('appBrandTitle').textContent = d.brand;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (typeof d[k] === 'string') el.textContent = d[k]; });
+  document.getElementById('optPayCash').textContent = d.pay_cash; document.getElementById('optPayBank').textContent = d.pay_bank; document.getElementById('optPayCredit').textContent = d.pay_credit;
+  document.getElementById('optAccPos').textContent = d.acc_pos_only; document.getElementById('optAccFull').textContent = d.acc_full;
+  document.getElementById('blindCashInput').placeholder = d.counted_cash_ph; document.getElementById('docTitleInput').placeholder = d.doc_title_ph;
+  document.getElementById('voiceText').placeholder = d.voice_placeholder; document.getElementById('ocrRawList').placeholder = d.ocr_placeholder;
+  document.getElementById('newOwnerPinInput').placeholder = d.new_owner_pin_ph; document.getElementById('newStaffNameInput').placeholder = d.staff_name_ph;
+  document.getElementById('newStaffRoleInput').placeholder = d.staff_role_ph; document.getElementById('newStaffPinInput').placeholder = d.staff_pin_ph;
+  updateSecurityButtons(); renderPresets(); renderSavedTemplates(); renderSavedDocs(); renderStaffDirectory(); renderSlips(); renderLedger(); saveState();
 }
 
-document.getElementById('langSelect').addEventListener('change', (e) => applyLang(e.target.value));
-
-function setDomain(domain) {
-  state.domain = domain;
-  document.querySelectorAll('.domain-chip').forEach(c => c.classList.toggle('active', c.dataset.domain === domain));
-  document.getElementById('domainModeBadge').textContent = domain.replace('_', ' ').toUpperCase();
-  document.getElementById('chkServiceCharge').checked = (domain === 'hospitality_resort');
-  renderPresets();
-  recalcCurrentDraft();
-  saveState();
+document.getElementById('langSelect').addEventListener('change', e => applyLang(e.target.value));
+function updateSecurityButtons() {
+  const d = I18N[state.lang];
+  const p = document.getElementById('periodLockBtn'), k = document.getElementById('killSwitchBtn');
+  if (p) { p.textContent = state.periodLocked ? d.period_lock_on : d.period_lock_off; p.classList.toggle('active', state.periodLocked); }
+  if (k) { k.textContent = state.killSwitch ? d.kill_switch_on : d.kill_switch_off; k.classList.toggle('danger-active', state.killSwitch); }
+  document.getElementById('killSwitchBanner').classList.toggle('show', state.killSwitch);
 }
 
+const PRESETS = {
+  dv: [{ label: '🍽️ ޓޭބަލް 3', text: 'Table 3: 3 Submarines, 3 Milkshakes, Water' }, { label: '💸 ޚަރަދު 500', text: 'Expense 500 MVR' }],
+  en: [{ label: '🍽️ Table 3', text: 'Table 3: 3 Submarines, 3 Milkshakes, Water' }, { label: '💸 Expense 500', text: 'Expense 500 MVR' }]
+};
+function setDomain(dom) { state.domain = dom; document.querySelectorAll('.domain-chip').forEach(c => c.classList.toggle('active', c.dataset.domain === dom)); document.getElementById('domainModeBadge').textContent = dom.toUpperCase(); renderPresets(); saveState(); }
 function renderPresets() {
-  const container = document.getElementById('presetContainer');
-  container.innerHTML = '';
-  const langPresets = DOMAIN_PRESETS[state.lang] || DOMAIN_PRESETS.en;
-  (langPresets[state.domain] || []).forEach(p => {
-    const b = document.createElement('button');
-    b.className = 'preset-btn';
-    b.textContent = p.label;
-    b.onclick = () => { document.getElementById('voiceText').value = p.text; processIACTCommand(); };
-    container.appendChild(b);
-  });
+  const c = document.getElementById('presetContainer'); if (!c) return;
+  const list = PRESETS[state.lang] || PRESETS.en;
+  c.innerHTML = list.map(p => `<button class="preset-btn" onclick="document.getElementById('voiceText').value='${p.text}';processIACTCommand();">${p.label}</button>`).join('');
 }
+function switchTab(t) { document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === t)); document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + t)); if (t === 'ledger') renderLedger(); if (t === 'security') renderAudit(); }
+function toggleWhisper() { state.whisper = !state.whisper; document.getElementById('whisperBtn').classList.toggle('active', state.whisper); saveState(); }
+function toggleVoiceCapture() { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { showReply(I18N[state.lang].msg_no_mic); return; } const r = new SR(); r.lang = I18N[state.lang].speechLang; r.onresult = e => { document.getElementById('voiceText').value = e.results[0][0].transcript; processIACTCommand(); }; r.start(); }
+function showReply(m) { const b = document.getElementById('iactReplyBox'); b.textContent = m; b.classList.add('show'); }
 
-function switchTab(tab) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tab}`));
-  if (tab === 'ledger') renderLedger();
-  if (tab === 'security') renderAudit();
+function startNewBlankPage() { currentDraft = null; document.getElementById('voiceText').value = ''; document.getElementById('billTargetLabel').textContent = '—'; document.getElementById('billItemsBody').innerHTML = '<tr><td colspan="4" class="small" style="text-align:center;">—</td></tr>'; ['billSubtotal','billSvc','billTax','billTotal'].forEach(id => document.getElementById(id).textContent = '0.00 MVR'); showReply(I18N[state.lang].msg_new_page); }
+function recalcDraftObject(d) {
+  const svc = document.getElementById('chkServiceCharge').checked && d.type === 'sale';
+  const gst = document.getElementById('chkGst').checked && d.type === 'sale';
+  d.payMethod = document.getElementById('paymentMethodSelect').value;
+  d.subtotalCents = d.items.reduce((s, it) => s + Math.round(it.qty * it.priceCents), 0);
+  d.svcCents = svc ? Math.round(d.subtotalCents * 0.10) : 0;
+  d.taxCents = gst ? Math.round((d.subtotalCents + d.svcCents) * 0.08) : 0;
+  d.totalCents = d.subtotalCents + d.svcCents + d.taxCents; return d;
 }
-
-function toggleWhisper() {
-  state.whisper = !state.whisper;
-  document.getElementById('whisperBtn').classList.toggle('active', state.whisper);
-  updateKpiMasking();
-  saveState();
-}
-
-function updateKpiMasking() {
-  ['kpiRevenue', 'kpiCash', 'kpiBank', 'kpiExpense', 'kpiNet'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.classList.toggle('masked', state.whisper);
-  });
-}
-
-function toggleVoiceCapture() {
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  const btn = document.getElementById('micBtn');
-  if (!SpeechRec) { showReply(I18N[state.lang].msg_no_mic); return; }
-  if (recognition) { recognition.stop(); recognition = null; btn.classList.remove('listening'); return; }
-  recognition = new SpeechRec();
-  recognition.lang = I18N[state.lang].speechLang || 'en-US';
-  recognition.interimResults = false;
-  btn.classList.add('listening');
-  recognition.onresult = (e) => {
-    document.getElementById('voiceText').value = e.results[0][0].transcript;
-    btn.classList.remove('listening'); recognition = null; processIACTCommand();
-  };
-  recognition.onerror = () => { btn.classList.remove('listening'); recognition = null; };
-  recognition.start();
-}
-
-function showReply(msg) {
-  const box = document.getElementById('iactReplyBox');
-  box.textContent = msg;
-  box.classList.add('show');
-  if (!state.whisper && 'speechSynthesis' in window) {
-    try {
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(msg);
-      u.lang = I18N[state.lang].speechLang || 'en-US';
-      window.speechSynthesis.speak(u);
-    } catch {}
-  }
-}
-
-function startNewBlankPage() {
-  currentDraft = null;
-  document.getElementById('voiceText').value = '';
-  document.getElementById('invoiceSeqBadge').textContent = `GR-2026-${String(state.invoiceCounter).padStart(4, '0')}`;
-  document.getElementById('billTargetLabel').textContent = '—';
-  document.getElementById('billMetaLabel').textContent = `GetRight IACT • ${state.domain}`;
-  document.getElementById('billItemsBody').innerHTML = '<tr><td colspan="4" class="small" style="text-align:center;">—</td></tr>';
-  document.getElementById('billSubtotal').textContent = '0.00 MVR';
-  document.getElementById('billSvc').textContent = '0.00 MVR';
-  document.getElementById('billTax').textContent = '0.00 MVR';
-  document.getElementById('billTotal').textContent = '0.00 MVR';
-  showReply(I18N[state.lang].msg_new_page);
-}
-
-function recalcDraftObject(draft) {
-  const applySvc = document.getElementById('chkServiceCharge').checked && draft.type === 'sale';
-  const applyGst = document.getElementById('chkGst').checked && draft.type === 'sale';
-  draft.payMethod = document.getElementById('paymentMethodSelect').value;
-  draft.subtotalCents = draft.items.reduce((s, it) => s + Math.round(it.qty * it.priceCents), 0);
-  draft.svcCents = applySvc ? Math.round(draft.subtotalCents * 0.10) : 0;
-  draft.taxCents = applyGst ? Math.round((draft.subtotalCents + draft.svcCents) * 0.08) : 0;
-  draft.totalCents = draft.subtotalCents + draft.svcCents + draft.taxCents;
-  return draft;
-}
-
-function recalcCurrentDraft() { if (!currentDraft) return; recalcDraftObject(currentDraft); renderDraftBill(); }
+function recalcCurrentDraft() { if (currentDraft) { recalcDraftObject(currentDraft); renderDraftBill(); } }
 
 function processIACTCommand() {
   if (state.killSwitch) { showReply(I18N[state.lang].kill_banner); return; }
-  const rawText = (document.getElementById('voiceText').value || '').trim();
-  if (!rawText) return;
-  const text = normalizeDigits(rawText);
-
-  if (/ޑެއިލީ|ކިހާވަރެއް|cashflow|daily cash|التدفق|اليومي|ক্যাশফ্লো|আজকের|क्यासफ्लो|आजको/i.test(text)) {
-    askDailyCash(); return;
-  }
-
-  let items = [], target = 'Walk-in / General', type = 'sale', confidence = 0.98;
-  let payMethod = document.getElementById('paymentMethodSelect').value;
-
-  if (/ޚަރަދު|ގަތިން|expense|bought|مصروف|شراء|খরচ|কেনা|खर्च|किनियो/i.test(text)) {
-    type = 'expense';
-    const numMatch = text.match(/(\d+(\.\d+)?)/);
-    target = 'Expense Entry';
-    items = [{ name: rawText.slice(0, 42), qty: 1, priceCents: toCents(numMatch ? numMatch[1] : 500) }];
-  }
-  else if (state.domain === 'auction' || /ލޮޓް|lot\s*\d|مزاد|لوت|নিলাম|লট|लिलामी|लट/i.test(text)) {
-    type = 'auction';
-    const numMatch = text.match(/(\d{3,})/);
-    const hammer = numMatch ? Number(numMatch[1]) : 2500;
-    target = 'Auction Lot #4 • Bidder #12';
-    const comm = Math.round(toCents(hammer) * 0.10);
-    items = [
-      { name: 'Hammer Price (90%)', qty: 1, priceCents: toCents(hammer) - comm },
-      { name: 'Commission (10%)', qty: 1, priceCents: comm }
-    ];
-  }
-  else if (state.domain === 'ngo_charity' || /ޞަދަޤާތް|ފަންޑ|donation|fund|تبرع|صندوق|দান|ফান্ড|दान|कोष/i.test(text)) {
-    type = 'donation';
-    const numMatch = text.match(/(\d{2,})/);
-    target = 'Ramadan Aid Fund';
-    items = [{ name: 'Donor Contribution', qty: 1, priceCents: toCents(numMatch ? numMatch[1] : 2500) }];
-  }
-  else if (state.domain === 'cooperative' || /share|ޙިއްޞާ|أسهم|শেয়ার|शेयर/i.test(text)) {
-    type = 'coop';
-    target = 'Cooperative Share Capital';
-    items = [{ name: 'Member Shares (10)', qty: 10, priceCents: toCents(500) }];
-  }
-  else if (/ސަބްމެރިން|މިލްކްޝޭކް|ޓޭބަލ|submarine|milkshake|table\s*3|صبمارين|ميلك شيك|طاولة|সাবমেরিন|মিল্কশেক|টেবিল|सबमरिन|मिल्कसेक|टेबल/i.test(text)) {
-    target = 'Table 3';
-    items = [
-      { name: 'Submarine', qty: 3, priceCents: toCents(65) },
-      { name: 'Milkshake', qty: 3, priceCents: toCents(55) },
-      { name: 'Dhufaa / Betel', qty: 1, priceCents: toCents(15) },
-      { name: 'Water', qty: 1, priceCents: toCents(10) }
-    ];
-  }
-  else if (/villa|lobster|ވިލާ|ލޮބްސްޓަރ|فيلا|لوبستر|ভিলা|লবস্টার|भिला|लब्स्टर/i.test(text)) {
-    target = 'Villa 104';
-    items = [
-      { name: 'Lobster Dinner', qty: 2, priceCents: toCents(850) },
-      { name: 'Fresh Juice', qty: 2, priceCents: toCents(110) }
-    ];
-    confidence = 0.92;
-  }
-  else if (/ކްރެޑިޓ|credit|آجل|বাকি|उधारो/i.test(text) || (/ކޭސް|water case|كرتون ماء|কেস পানি|केस पानी/i.test(text) && state.domain === 'retail_wholesale')) {
-    target = 'Ahmed Shop';
-    if (/ކްރެޑިޓ|credit|آجل|বাকি|उधारो/i.test(text)) {
-      payMethod = 'credit';
-      document.getElementById('paymentMethodSelect').value = 'credit';
-    }
-    items = [{ name: 'Water Case (x24)', qty: 5, priceCents: toCents(75) }];
-  }
-  else {
-    const nums = text.match(/(\d+(\.\d+)?)/g);
-    const amt = nums ? Number(nums[nums.length - 1]) : 150;
-    target = state.domain === 'micro_trade' ? 'Home Trade' : 'Counter Sale';
-    items = [{ name: rawText.slice(0, 38), qty: 1, priceCents: toCents(amt) }];
-    if (!nums) confidence = 0.88;
-  }
-
+  const raw = (document.getElementById('voiceText').value || '').trim(); if (!raw) return;
+  const t = normalizeDigits(raw);
+  if (/cashflow|ޑެއިލީ/i.test(t)) { askDailyCash(); return; }
+  const isExp = /expense|ޚަރަދު|مصروف|খরচ|खर्च/i.test(t);
+  const nums = t.match(/(\d+(\.\d+)?)/g);
+  const items = /table\s*3|submarine|ޓޭބަލ|ސަބްމެރިން/i.test(t)
+    ? [{ name: 'Submarine', qty: 3, priceCents: 6500 }, { name: 'Milkshake', qty: 3, priceCents: 5500 }, { name: 'Water', qty: 1, priceCents: 1000 }]
+    : [{ name: raw.slice(0, 36), qty: 1, priceCents: toCents(nums ? nums[nums.length - 1] : 150) }];
   const invNo = `GR-2026-${String(state.invoiceCounter).padStart(4, '0')}`;
-  currentDraft = recalcDraftObject({ invNo, target, type, payMethod, items, confidence });
-  renderDraftBill();
-  showReply(I18N[state.lang].msg_processed(Math.round(confidence * 100), target, fmtCents(currentDraft.totalCents)));
+  currentDraft = recalcDraftObject({ invNo, target: isExp ? 'Expense' : 'Table 3', type: isExp ? 'expense' : 'sale', payMethod: document.getElementById('paymentMethodSelect').value, items, confidence: 0.98 });
+  renderDraftBill(); showReply(I18N[state.lang].msg_processed(98, currentDraft.target, fmtCents(currentDraft.totalCents)));
 }
 
 function renderDraftBill() {
   if (!currentDraft) return;
   document.getElementById('invoiceSeqBadge').textContent = currentDraft.invNo;
   document.getElementById('billTargetLabel').textContent = currentDraft.target;
-  document.getElementById('billMetaLabel').textContent = `GetRight IACT • ${state.domain} • ${currentDraft.payMethod.toUpperCase()}`;
-  document.getElementById('billItemsBody').innerHTML = currentDraft.items.map(it => `
-    <tr>
-      <td>${escapeHtml(it.name)}</td>
-      <td class="num">${it.qty}</td>
-      <td class="num">${fmtCents(it.priceCents)}</td>
-      <td class="num">${fmtCents(Math.round(it.qty * it.priceCents))}</td>
-    </tr>
-  `).join('');
+  document.getElementById('billItemsBody').innerHTML = currentDraft.items.map(it => `<tr><td>${escapeHtml(it.name)}</td><td class="num">${it.qty}</td><td class="num">${fmtCents(it.priceCents)}</td><td class="num">${fmtCents(it.qty * it.priceCents)}</td></tr>`).join('');
   document.getElementById('billSubtotal').textContent = fmtCents(currentDraft.subtotalCents);
   document.getElementById('billSvc').textContent = fmtCents(currentDraft.svcCents);
   document.getElementById('billTax').textContent = fmtCents(currentDraft.taxCents);
   document.getElementById('billTotal').textContent = fmtCents(currentDraft.totalCents);
-  drawPseudoQR(currentDraft.invNo + '|' + currentDraft.totalCents);
 }
 
-function openEditor(mode, templateId = null) {
-  editorMode = mode;
-  editingTemplateId = templateId;
-  const dict = I18N[state.lang];
-  const titleGroup = document.getElementById('editorTitleGroup');
-  const saveOpenBtn = document.getElementById('editorSaveNewPageBtn');
-  const titleInput = document.getElementById('editorTitleInput');
-  const targetInput = document.getElementById('editorTargetInput');
-  const container = document.getElementById('editorItemsContainer');
-  container.innerHTML = '';
-
-  let items = [];
-  if (mode === 'draft') {
-    document.getElementById('editorModalTitle').textContent = dict.editor_bill_hdr;
-    titleGroup.style.display = 'none';
-    saveOpenBtn.style.display = 'none';
-    targetInput.value = currentDraft ? currentDraft.target : '';
-    items = currentDraft && currentDraft.items.length ? currentDraft.items : [{ name: '', qty: 1, priceCents: 0 }];
-  } else if (mode === 'edit_template') {
-    const tpl = state.savedTemplates.find(t => t.id === templateId);
-    if (!tpl) return;
-    document.getElementById('editorModalTitle').textContent = dict.editor_tpl_hdr;
-    titleGroup.style.display = 'block';
-    saveOpenBtn.style.display = 'inline-flex';
-    titleInput.value = tpl.title;
-    targetInput.value = tpl.target;
-    items = tpl.items.length ? tpl.items : [{ name: '', qty: 1, priceCents: 0 }];
-  } else {
-    document.getElementById('editorModalTitle').textContent = dict.editor_tpl_hdr;
-    titleGroup.style.display = 'block';
-    saveOpenBtn.style.display = 'inline-flex';
-    titleInput.value = currentDraft ? currentDraft.target : '';
-    targetInput.value = currentDraft ? currentDraft.target : '';
-    items = currentDraft && currentDraft.items.length ? currentDraft.items : [{ name: '', qty: 1, priceCents: 0 }];
-  }
-
+function openEditor(mode, tplId = null) {
+  editorMode = mode; editingTemplateId = tplId;
+  const d = I18N[state.lang];
+  document.getElementById('editorModalTitle').textContent = mode === 'draft' ? d.editor_bill_hdr : d.editor_tpl_hdr;
+  document.getElementById('editorTitleGroup').style.display = mode === 'draft' ? 'none' : 'block';
+  document.getElementById('editorSaveNewPageBtn').style.display = mode === 'draft' ? 'none' : 'inline-flex';
+  const tpl = mode === 'edit_template' ? state.savedTemplates.find(t => t.id === tplId) : null;
+  document.getElementById('editorTitleInput').value = tpl ? tpl.title : (currentDraft ? currentDraft.target : '');
+  document.getElementById('editorTargetInput').value = tpl ? tpl.target : (currentDraft ? currentDraft.target : '');
+  const c = document.getElementById('editorItemsContainer'); c.innerHTML = '';
+  const items = tpl ? tpl.items : (currentDraft && currentDraft.items.length ? currentDraft.items : [{ name: '', qty: 1, priceCents: 0 }]);
   items.forEach(it => addEditorItemRow(it.name, it.qty, it.priceCents ? (it.priceCents / 100).toFixed(2) : ''));
   document.getElementById('editorModal').classList.add('open');
 }
-
-function addEditorItemRow(name = '', qty = 1, price = '') {
-  const dict = I18N[state.lang];
-  const container = document.getElementById('editorItemsContainer');
-  const row = document.createElement('div');
-  row.className = 'edit-row';
-  row.innerHTML = `
-    <input type="text" class="ed-name" placeholder="${escapeHtml(dict.col_item)}" value="${escapeHtml(name)}" />
-    <input type="number" class="ed-qty num" step="1" min="1" placeholder="${escapeHtml(dict.col_qty)}" value="${qty}" />
-    <input type="number" class="ed-price num" step="0.01" min="0" placeholder="${escapeHtml(dict.col_price)}" value="${price}" />
-    <button type="button" class="btn btn-danger btn-sm" style="padding:6px 0;" onclick="this.parentElement.remove()">✕</button>
-  `;
-  container.appendChild(row);
+function addEditorItemRow(name, qty, price) {
+  const row = document.createElement('div'); row.className = 'edit-row';
+  row.innerHTML = `<input class="ed-name" value="${escapeHtml(name)}" /><input type="number" class="ed-qty num" value="${qty}" /><input type="number" step="0.01" class="ed-price num" value="${price}" /><button class="btn btn-danger btn-sm" onclick="this.parentElement.remove()">✕</button>`;
+  document.getElementById('editorItemsContainer').appendChild(row);
 }
-
 function closeEditor() { document.getElementById('editorModal').classList.remove('open'); }
-
-function saveEditorChanges(alsoOpenAsNewPage = false) {
-  const rows = Array.from(document.querySelectorAll('#editorItemsContainer .edit-row'));
-  const items = [];
-  rows.forEach(r => {
-    const name = r.querySelector('.ed-name').value.trim();
-    const qty = Number(normalizeDigits(r.querySelector('.ed-qty').value)) || 1;
-    const priceCents = toCents(r.querySelector('.ed-price').value);
-    if (name) items.push({ name, qty, priceCents });
-  });
-
+function saveEditorChanges(openNew) {
+  const items = Array.from(document.querySelectorAll('#editorItemsContainer .edit-row')).map(r => ({ name: r.querySelector('.ed-name').value.trim(), qty: Number(r.querySelector('.ed-qty').value) || 1, priceCents: toCents(r.querySelector('.ed-price').value) })).filter(i => i.name);
   if (!items.length) { alert(I18N[state.lang].alert_need_item); return; }
-
-  const target = document.getElementById('editorTargetInput').value.trim() || 'Counter Sale';
+  const target = document.getElementById('editorTargetInput').value.trim() || 'Sale';
   const title = document.getElementById('editorTitleInput').value.trim() || target;
-
   if (editorMode === 'draft') {
-    const invNo = currentDraft ? currentDraft.invNo : `GR-2026-${String(state.invoiceCounter).padStart(4, '0')}`;
-    currentDraft = recalcDraftObject({
-      invNo, target, type: currentDraft ? currentDraft.type : 'sale',
-      payMethod: document.getElementById('paymentMethodSelect').value, items, confidence: 1.0
-    });
-    renderDraftBill();
-    addAudit('EDIT_BILL', `${invNo} (${fmtCents(currentDraft.totalCents)})`);
-    closeEditor();
-    return;
+    currentDraft = recalcDraftObject({ invNo: currentDraft ? currentDraft.invNo : `GR-2026-${String(state.invoiceCounter).padStart(4,'0')}`, target, type: 'sale', payMethod: document.getElementById('paymentMethodSelect').value, items, confidence: 1 });
+    renderDraftBill(); closeEditor(); return;
   }
-
-  const tplData = {
-    id: editingTemplateId || ('tpl_' + Date.now()),
-    title, target, domain: state.domain,
-    type: currentDraft ? currentDraft.type : 'sale',
-    payMethod: document.getElementById('paymentMethodSelect').value,
-    items, updatedAt: new Date().toLocaleDateString()
-  };
-
-  if (editorMode === 'edit_template') {
-    const idx = state.savedTemplates.findIndex(t => t.id === editingTemplateId);
-    if (idx !== -1) state.savedTemplates[idx] = tplData;
-    addAudit('EDIT_TEMPLATE', title);
-  } else {
-    state.savedTemplates.unshift(tplData);
-    addAudit('SAVE_TEMPLATE', title);
-  }
-
-  saveState();
-  renderSavedTemplates();
-  closeEditor();
-  if (alsoOpenAsNewPage) openTemplateAsNewPage(tplData.id);
-  else showReply(I18N[state.lang].msg_tpl_saved(title));
+  const tpl = { id: editingTemplateId || ('t_' + Date.now()), title, target, payMethod: document.getElementById('paymentMethodSelect').value, items };
+  const idx = state.savedTemplates.findIndex(t => t.id === tpl.id);
+  if (idx !== -1) state.savedTemplates[idx] = tpl; else state.savedTemplates.unshift(tpl);
+  saveState(); renderSavedTemplates(); closeEditor();
+  if (openNew) openTemplateAsNewPage(tpl.id); else showReply(I18N[state.lang].msg_tpl_saved(title));
 }
-
 function openTemplateAsNewPage(id) {
-  const tpl = state.savedTemplates.find(t => t.id === id);
-  if (!tpl) return;
-  const invNo = `GR-2026-${String(state.invoiceCounter).padStart(4, '0')}`;
-  document.getElementById('paymentMethodSelect').value = tpl.payMethod || 'cash';
-  currentDraft = recalcDraftObject({
-    invNo, target: tpl.target, type: tpl.type || 'sale', payMethod: tpl.payMethod || 'cash',
-    items: tpl.items.map(it => ({ ...it })), confidence: 1.0
-  });
-  renderDraftBill();
-  showReply(I18N[state.lang].msg_tpl_opened(tpl.title, invNo));
-  document.getElementById('billBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  const tpl = state.savedTemplates.find(t => t.id === id); if (!tpl) return;
+  currentDraft = recalcDraftObject({ invNo: `GR-2026-${String(state.invoiceCounter).padStart(4,'0')}`, target: tpl.target, type: 'sale', payMethod: tpl.payMethod || 'cash', items: tpl.items.map(i => ({...i})), confidence: 1 });
+  renderDraftBill(); showReply(I18N[state.lang].msg_tpl_opened(tpl.title, currentDraft.invNo));
 }
-
-function deleteSavedTemplate(id) {
-  state.savedTemplates = state.savedTemplates.filter(t => t.id !== id);
-  saveState(); renderSavedTemplates(); addAudit('DELETE_TEMPLATE', id);
-}
-
+function deleteSavedTemplate(id) { state.savedTemplates = state.savedTemplates.filter(t => t.id !== id); saveState(); renderSavedTemplates(); }
 function renderSavedTemplates() {
-  const list = document.getElementById('savedTemplatesList');
-  const dict = I18N[state.lang];
-  if (!state.savedTemplates.length) { list.innerHTML = `<div class="small">${dict.no_saved_tpl}</div>`; return; }
-  list.innerHTML = state.savedTemplates.map(t => {
-    const sum = t.items.reduce((s, it) => s + Math.round(it.qty * it.priceCents), 0);
-    return `
-      <div class="saved-item">
-        <div class="saved-item-info">
-          <div class="saved-item-title">${escapeHtml(t.title)}</div>
-          <div class="saved-item-meta">${escapeHtml(t.target)} • ${t.items.length} • <span class="num">${fmtCents(sum)}</span></div>
-        </div>
-        <div class="saved-item-actions">
-          <button class="btn btn-primary btn-sm" onclick="openTemplateAsNewPage('${t.id}')">${dict.use_new_page}</button>
-          <button class="btn btn-outline btn-sm" onclick="openEditor('edit_template', '${t.id}')">${dict.edit_btn}</button>
-          <button class="btn btn-danger btn-sm" onclick="deleteSavedTemplate('${t.id}')">🗑️</button>
-        </div>
-      </div>
-    `;
-  }).join('');
+  const el = document.getElementById('savedTemplatesList'); if (!el) return; const d = I18N[state.lang];
+  el.innerHTML = state.savedTemplates.length ? state.savedTemplates.map(t => `<div class="saved-item"><div class="saved-item-info"><div class="saved-item-title">${escapeHtml(t.title)}</div><div class="saved-item-meta">${escapeHtml(t.target)} • ${t.items.length}</div></div><div class="saved-item-actions"><button class="btn btn-primary btn-sm" onclick="openTemplateAsNewPage('${t.id}')">${d.use_new_page}</button><button class="btn btn-outline btn-sm" onclick="openEditor('edit_template','${t.id}')">${d.edit_btn}</button><button class="btn btn-danger btn-sm" onclick="deleteSavedTemplate('${t.id}')">🗑️</button></div></div>`).join('') : `<div class="small">${d.no_saved_tpl}</div>`;
 }
 
-function saveCurrentDoc() {
-  const content = document.getElementById('ocrRawList').value.trim();
-  if (!content) return;
-  const title = document.getElementById('docTitleInput').value.trim() || `Doc #${state.savedDocs.length + 1}`;
-  if (editingDocId) {
-    const idx = state.savedDocs.findIndex(d => d.id === editingDocId);
-    if (idx !== -1) state.savedDocs[idx] = { ...state.savedDocs[idx], title, content, updatedAt: new Date().toLocaleDateString() };
-    editingDocId = null;
-  } else {
-    state.savedDocs.unshift({ id: 'doc_' + Date.now(), title, content, updatedAt: new Date().toLocaleDateString() });
-  }
-  saveState(); renderSavedDocs(); generateFormalDoc(); addAudit('SAVE_DOC', title);
-}
-
-function newBlankDocPage() {
-  editingDocId = null;
-  document.getElementById('docTitleInput').value = '';
-  document.getElementById('ocrRawList').value = '';
-  document.getElementById('formalDocPreview').style.display = 'none';
-}
-
-function openSavedDoc(id, asNewPage) {
-  const doc = state.savedDocs.find(d => d.id === id);
-  if (!doc) return;
-  editingDocId = asNewPage ? null : doc.id;
-  document.getElementById('docTitleInput').value = asNewPage ? `${doc.title} (Copy)` : doc.title;
-  document.getElementById('ocrRawList').value = doc.content;
-  generateFormalDoc();
-}
-
-function deleteSavedDoc(id) {
-  state.savedDocs = state.savedDocs.filter(d => d.id !== id);
-  if (editingDocId === id) editingDocId = null;
-  saveState(); renderSavedDocs();
-}
-
-function renderSavedDocs() {
-  const list = document.getElementById('savedDocsList');
-  if (!list) return;
-  const dict = I18N[state.lang];
-  if (!state.savedDocs.length) { list.innerHTML = `<div class="small">${dict.no_saved_docs}</div>`; return; }
-  list.innerHTML = state.savedDocs.map(d => `
-    <div class="saved-item">
-      <div class="saved-item-info">
-        <div class="saved-item-title">${escapeHtml(d.title)}</div>
-        <div class="saved-item-meta">${d.updatedAt}</div>
-      </div>
-      <div class="saved-item-actions">
-        <button class="btn btn-primary btn-sm" onclick="openSavedDoc('${d.id}', true)">${dict.use_new_page}</button>
-        <button class="btn btn-outline btn-sm" onclick="openSavedDoc('${d.id}', false)">${dict.edit_btn}</button>
-        <button class="btn btn-danger btn-sm" onclick="deleteSavedDoc('${d.id}')">🗑️</button>
-      </div>
-    </div>
-  `).join('');
-}
-
-function drawPseudoQR(seedStr) {
-  const c = document.getElementById('qrCanvas');
-  const ctx = c.getContext('2d');
-  ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height);
-  ctx.fillStyle = '#0B3D2E';
-  let h = 2166136261;
-  for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
-  const size = 11, cell = 5, offset = 6;
-  for (let y = 0; y < size; y++) {
-    for (let x = 0; x < size; x++) {
-      const isCorner = (x < 3 && y < 3) || (x > size - 4 && y < 3) || (x < 3 && y > size - 4);
-      if (isCorner || (((h >>> ((x * 7 + y * 13) % 24)) & 1) === 1)) ctx.fillRect(offset + x * cell, offset + y * cell, cell - 1, cell - 1);
-    }
-  }
-}
-
-function commitCurrentDraft(bypassConfidence = false) {
+function commitCurrentDraft() {
   if (!currentDraft) { showReply(I18N[state.lang].msg_need_draft); return; }
-  if (state.killSwitch) { showReply(I18N[state.lang].kill_banner); return; }
-  if (state.periodLocked) { showReply(I18N[state.lang].period_lock_on); return; }
-  if (!bypassConfidence && (currentDraft.confidence < 0.95 || currentDraft.totalCents >= 150000)) {
-    document.getElementById('confidenceModalText').textContent =
-      `${currentDraft.invNo} — ${fmtCents(currentDraft.totalCents)} (${Math.round(currentDraft.confidence * 100)}%)`;
-    document.getElementById('confidenceModal').classList.add('open');
-    return;
-  }
-
-  const payAcct = currentDraft.payMethod === 'cash' ? '1010' : currentDraft.payMethod === 'bank_transfer' ? '1020' : '1200';
-  let lines = [];
-  if (currentDraft.type === 'expense') {
-    lines = [{ acct: '5000', dr: currentDraft.totalCents, cr: 0 }, { acct: payAcct, dr: 0, cr: currentDraft.totalCents }];
-  } else {
-    lines.push({ acct: payAcct, dr: currentDraft.totalCents, cr: 0 });
-    lines.push({ acct: currentDraft.type === 'donation' ? '3100' : '4000', dr: 0, cr: currentDraft.subtotalCents });
-    if (currentDraft.svcCents > 0) lines.push({ acct: '2150', dr: 0, cr: currentDraft.svcCents });
-    if (currentDraft.taxCents > 0) lines.push({ acct: '2100', dr: 0, cr: currentDraft.taxCents });
-  }
-
-  const totalDr = lines.reduce((s, l) => s + l.dr, 0);
-  const totalCr = lines.reduce((s, l) => s + l.cr, 0);
-  if (totalDr !== totalCr) { alert('LEDGER IMBALANCE BLOCKED!'); return; }
-
-  state.journals.unshift({
-    ref: currentDraft.invNo, date: new Date().toLocaleTimeString(),
-    desc: `${currentDraft.target} (${currentDraft.type})`, totalCents: totalDr, lines, reversed: false
-  });
-  state.invoiceCounter += 1;
-
-  addAudit('POST_LEDGER', `${currentDraft.invNo} | ${fmtCents(totalDr)}`);
-  showReply(I18N[state.lang].msg_posted(currentDraft.invNo, fmtCents(totalDr)));
-  currentDraft = null;
-  document.getElementById('invoiceSeqBadge').textContent = `GR-2026-${String(state.invoiceCounter).padStart(4, '0')}`;
-  saveState();
-  renderLedger();
+  if (state.killSwitch || state.periodLocked) return;
+  const acct = currentDraft.payMethod === 'cash' ? '1010' : currentDraft.payMethod === 'bank_transfer' ? '1020' : '1200';
+  const lines = currentDraft.type === 'expense'
+    ? [{ acct: '5000', dr: currentDraft.totalCents, cr: 0 }, { acct, dr: 0, cr: currentDraft.totalCents }]
+    : [{ acct, dr: currentDraft.totalCents, cr: 0 }, { acct: '4000', dr: 0, cr: currentDraft.subtotalCents }, ...(currentDraft.svcCents ? [{ acct: '2150', dr: 0, cr: currentDraft.svcCents }] : []), ...(currentDraft.taxCents ? [{ acct: '2100', dr: 0, cr: currentDraft.taxCents }] : [])];
+  state.journals.unshift({ ref: currentDraft.invNo, desc: currentDraft.target, totalCents: currentDraft.totalCents, lines, reversed: false });
+  state.invoiceCounter += 1; addAudit('POST', currentDraft.invNo); showReply(I18N[state.lang].msg_posted(currentDraft.invNo, fmtCents(currentDraft.totalCents)));
+  currentDraft = null; saveState(); renderLedger();
 }
-
-function closeConfidenceModal() { document.getElementById('confidenceModal').classList.remove('open'); }
-function confirmHighValuePost() { closeConfidenceModal(); commitCurrentDraft(true); }
-
 function computeLedgerMetrics() {
-  let rev = 0, cash = 0, bank = 0, exp = 0, tax = 0, svc = 0;
-  state.journals.forEach(j => {
-    j.lines.forEach(l => {
-      if (l.acct === '4000' || l.acct === '3100') rev += (l.cr - l.dr);
-      if (l.acct === '1010') cash += (l.dr - l.cr);
-      if (l.acct === '1020') bank += (l.dr - l.cr);
-      if (l.acct === '5000') exp += (l.dr - l.cr);
-      if (l.acct === '2100') tax += (l.cr - l.dr);
-      if (l.acct === '2150') svc += (l.cr - l.dr);
-    });
-  });
-  return { rev, cash, bank, exp, net: cash + bank, tax, svc };
+  let rev=0,cash=0,bank=0,exp=0,tax=0,svc=0;
+  state.journals.forEach(j => j.lines.forEach(l => {
+    if (l.acct==='4000') rev += l.cr-l.dr; if (l.acct==='1010') cash += l.dr-l.cr; if (l.acct==='1020') bank += l.dr-l.cr;
+    if (l.acct==='5000') exp += l.dr-l.cr; if (l.acct==='2100') tax += l.cr-l.dr; if (l.acct==='2150') svc += l.cr-l.dr;
+  }));
+  return { rev, cash, bank, exp, net: cash+bank, tax, svc };
 }
-
-function askDailyCash() {
-  const u = state.activeUser || { canViewLedger: true };
-  if (!u.canViewLedger) { showReply(I18N[state.lang].msg_rbac_cash); return; }
-  const msg = I18N[state.lang].msg_daily_cash(computeLedgerMetrics());
-  showReply(state.whisper ? '🔇 ' + msg : msg);
-}
-
+function askDailyCash() { const u = state.sessionUser; if (!u || !u.canViewLedger) { showReply(I18N[state.lang].msg_rbac_cash); return; } showReply(I18N[state.lang].msg_daily_cash(computeLedgerMetrics())); }
 function renderLedger() {
-  const u = state.activeUser || { canViewLedger: true };
-  const dict = I18N[state.lang];
-  const lockBox = document.getElementById('rbacLedgerLock');
-  const content = document.getElementById('ledgerContent');
-  if (!u.canViewLedger) { lockBox.classList.add('show'); content.style.display = 'none'; return; }
-  lockBox.classList.remove('show');
-  content.style.display = 'block';
-
+  const u = state.sessionUser; if (!u) return; const d = I18N[state.lang];
+  document.getElementById('rbacLedgerLock').classList.toggle('show', !u.canViewLedger);
+  document.getElementById('ledgerContent').style.display = u.canViewLedger ? 'block' : 'none';
+  if (!u.canViewLedger) return;
   const m = computeLedgerMetrics();
-  document.getElementById('kpiRevenue').textContent = fmtCents(m.rev);
-  document.getElementById('kpiCash').textContent = fmtCents(m.cash);
-  document.getElementById('kpiBank').textContent = fmtCents(m.bank);
-  document.getElementById('kpiExpense').textContent = fmtCents(m.exp);
-  document.getElementById('kpiNet').textContent = fmtCents(m.net);
-  document.getElementById('miraTaxVal').textContent = fmtCents(m.tax);
-  document.getElementById('svcPoolVal').textContent = fmtCents(m.svc);
-  document.getElementById('zakatEstVal').textContent = fmtCents(Math.round(Math.max(0, m.cash + m.bank) * 0.025));
-  updateKpiMasking();
-
-  const tbody = document.getElementById('journalTableBody');
-  if (!state.journals.length) {
-    tbody.innerHTML = `<tr><td colspan="5" class="small" style="text-align:center;">${dict.no_entries}</td></tr>`;
-    return;
-  }
-  tbody.innerHTML = state.journals.map((j, idx) => `
-    <tr>
-      <td class="num">${j.ref}</td>
-      <td>${escapeHtml(j.desc)}</td>
-      <td class="num">${fmtCents(j.totalCents)}</td>
-      <td class="num">${fmtCents(j.totalCents)}</td>
-      <td>
-        ${j.reversed ? `<span class="badge">${dict.reversed_badge}</span>` :
-          `<button class="pill-btn" onclick="reverseJournal(${idx})">${dict.reverse_btn}</button>`}
-      </td>
-    </tr>
-  `).join('');
+  kpiRevenue.textContent = fmtCents(m.rev); kpiCash.textContent = fmtCents(m.cash); kpiBank.textContent = fmtCents(m.bank); kpiExpense.textContent = fmtCents(m.exp); kpiNet.textContent = fmtCents(m.net);
+  miraTaxVal.textContent = fmtCents(m.tax); svcPoolVal.textContent = fmtCents(m.svc); zakatEstVal.textContent = fmtCents(Math.round(Math.max(0,m.net)*0.025));
+  journalTableBody.innerHTML = state.journals.length ? state.journals.map((j,i) => `<tr><td class="num">${j.ref}</td><td>${escapeHtml(j.desc)}</td><td class="num">${fmtCents(j.totalCents)}</td><td class="num">${fmtCents(j.totalCents)}</td><td>${j.reversed ? `<span class="badge">${d.reversed_badge}</span>` : `<button class="pill-btn" onclick="reverseJournal(${i})">${d.reverse_btn}</button>`}</td></tr>`).join('') : `<tr><td colspan="5" class="small" style="text-align:center;">${d.no_entries}</td></tr>`;
 }
+function reverseJournal(i) { if (!state.sessionUser.canReverse || state.periodLocked) return; const o = state.journals[i]; o.reversed = true; state.journals.unshift({ ref:'CN-'+o.ref, desc:'REV '+o.ref, totalCents:o.totalCents, lines:o.lines.map(l=>({acct:l.acct,dr:l.cr,cr:l.dr})), reversed:true }); addAudit('REV', o.ref); saveState(); renderLedger(); }
+function runBlindShiftClose() { const c = toCents(blindCashInput.value), e = computeLedgerMetrics().cash, diff = c-e; blindCloseResult.className = 'alert show ' + (diff===0?'success':'error'); blindCloseResult.textContent = diff===0 ? `✅ ${fmtCents(e)}` : `⚠️ ${fmtCents(diff)}`; }
+function verifyBankSlip() { const ref=(slipRefInput.value||'').trim().toUpperCase(); if(!ref) return; if(state.slips.some(s=>s.ref===ref)){ slipAlertBox.className='alert show error'; slipAlertBox.textContent='🚨 DUPLICATE '+ref; return; } state.slips.unshift({ref,amtCents:toCents(slipAmtInput.value)}); slipAlertBox.className='alert show success'; slipAlertBox.textContent='✅ '+ref; saveState(); renderSlips(); }
+function demoDuplicateSlip(){ slipRefInput.value='BML-2026-889412'; verifyBankSlip(); }
+function renderSlips(){ slipRegistryList.textContent = state.slips.length ? state.slips.map(s=>s.ref).join(' • ') : I18N[state.lang].none_yet; }
+function sanitizeUploadedPhoto(e){ const f=e.target.files[0]; if(!f) return; sanitizeAlertBox.className='alert show success'; sanitizeAlertBox.textContent=`🛡️ ${(f.size/1024).toFixed(1)} KB`; }
+function saveCurrentDoc(){ const content=ocrRawList.value.trim(); if(!content) return; state.savedDocs.unshift({id:'d_'+Date.now(),title:docTitleInput.value.trim()||'Doc',content,updatedAt:new Date().toLocaleDateString()}); saveState(); renderSavedDocs(); generateFormalDoc(); }
+function newBlankDocPage(){ docTitleInput.value=''; ocrRawList.value=''; formalDocPreview.style.display='none'; }
+function openSavedDoc(id,copy){ const d=state.savedDocs.find(x=>x.id===id); if(!d) return; docTitleInput.value=copy?d.title+' (Copy)':d.title; ocrRawList.value=d.content; generateFormalDoc(); }
+function deleteSavedDoc(id){ state.savedDocs=state.savedDocs.filter(x=>x.id!==id); saveState(); renderSavedDocs(); }
+function renderSavedDocs(){ const el=document.getElementById('savedDocsList'); if(!el) return; const d=I18N[state.lang]; el.innerHTML=state.savedDocs.length?state.savedDocs.map(x=>`<div class="saved-item"><div class="saved-item-info"><div class="saved-item-title">${escapeHtml(x.title)}</div><div class="saved-item-meta">${x.updatedAt}</div></div><div class="saved-item-actions"><button class="btn btn-primary btn-sm" onclick="openSavedDoc('${x.id}',true)">${d.use_new_page}</button><button class="btn btn-outline btn-sm" onclick="openSavedDoc('${x.id}',false)">${d.edit_btn}</button><button class="btn btn-danger btn-sm" onclick="deleteSavedDoc('${x.id}')">🗑️</button></div></div>`).join(''):`<div class="small">${d.no_saved_docs}</div>`; }
+function generateFormalDoc(){ const lines=ocrRawList.value.trim().split('\n').filter(Boolean); let sum=0; const rows=lines.map((l,i)=>{const p=l.split('-').map(x=>x.trim());const q=Number(p[1]||1)||1,pr=toCents(p[2]||0);sum+=q*pr;return `<tr><td>${i+1}</td><td>${escapeHtml(p[0]||l)}</td><td class="num">${q}</td><td class="num">${fmtCents(q*pr)}</td></tr>`;}).join(''); formalDocPreview.style.display='block'; formalDocPreview.innerHTML=`<h3>${escapeHtml(docTitleInput.value||'Document')}</h3><table><thead><tr><th>#</th><th>Item</th><th>Qty</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table><div style="text-align:end;font-weight:800;margin-top:8px;">${fmtCents(sum)}</div>`; }
+function shareWhatsAppViber(){ const m=computeLedgerMetrics(); const txt=currentDraft?`${currentDraft.invNo}: ${fmtCents(currentDraft.totalCents)}`:`Net: ${fmtCents(m.net)}`; if(navigator.share) navigator.share({text:txt}).catch(()=>{}); else window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank'); }
+function exportAuditJSON(){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify({journals:state.journals,savedTemplates:state.savedTemplates,savedDocs:state.savedDocs,staffList:state.staffList},null,2)],{type:'application/json'})); a.download=`getright-${Date.now()}.json`; a.click(); }
+function importAuditJSON(e){ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const j=JSON.parse(r.result); if(j.journals) state.journals=j.journals; if(j.savedTemplates) state.savedTemplates=j.savedTemplates; if(j.savedDocs) state.savedDocs=j.savedDocs; if(j.staffList) state.staffList=j.staffList; saveState(); renderLedger(); renderSavedTemplates(); renderSavedDocs(); renderStaffDirectory(); }catch{} }; r.readAsText(f); }
+function addAudit(a,d){ state.auditLogs.unshift({time:new Date().toLocaleTimeString(),actor:state.sessionUser?state.sessionUser.username:'SYS',action:a,detail:d}); saveState(); renderAudit(); }
+function renderAudit(){ auditLogBody.innerHTML=state.auditLogs.map(a=>`<tr><td class="num">${a.time}</td><td>${escapeHtml(a.actor)}</td><td><span class="badge">${escapeHtml(a.action)}</span></td><td>${escapeHtml(a.detail)}</td></tr>`).join(''); }
+function togglePeriodLock(){ state.periodLocked=!state.periodLocked; updateSecurityButtons(); saveState(); }
+function toggleKillSwitch(){ state.killSwitch=!state.killSwitch; updateSecurityButtons(); saveState(); }
+function resetDemoData(){ localStorage.removeItem(STORAGE_KEY); state=defaultState(); location.reload(); }
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;});
+async function triggerInstallApp(){ if(deferredInstallPrompt){deferredInstallPrompt.prompt();deferredInstallPrompt=null;return;} installGuideModal.classList.add('open'); }
+function closeInstallGuide(){ installGuideModal.classList.remove('open'); }
+function closeConfidenceModal(){ confidenceModal.classList.remove('open'); }
+function confirmHighValuePost(){ closeConfidenceModal(); commitCurrentDraft(); }
 
-function reverseJournal(idx) {
-  const u = state.activeUser || { canReverse: true };
-  if (!u.canReverse || state.periodLocked) return;
-  const orig = state.journals[idx];
-  if (orig.reversed) return;
-  orig.reversed = true;
-  const cnRef = `CN-${orig.ref}`;
-  state.journals.unshift({
-    ref: cnRef, date: new Date().toLocaleTimeString(), desc: `REVERSAL ${orig.ref}`,
-    totalCents: orig.totalCents, lines: orig.lines.map(l => ({ acct: l.acct, dr: l.cr, cr: l.dr })), reversed: true
-  });
-  addAudit('REVERSE_ENTRY', cnRef);
-  saveState(); renderLedger();
-}
-
-function runBlindShiftClose() {
-  const val = Number(normalizeDigits(document.getElementById('blindCashInput').value));
-  if (isNaN(val)) return;
-  const countedCents = toCents(val);
-  const expectedCents = computeLedgerMetrics().cash;
-  const diff = countedCents - expectedCents;
-  const box = document.getElementById('blindCloseResult');
-  box.className = 'alert show ' + (diff === 0 ? 'success' : 'error');
-  box.textContent = diff === 0
-    ? `✅ Balanced: ${fmtCents(expectedCents)}`
-    : `⚠️ Diff: ${fmtCents(diff)} (${fmtCents(countedCents)} / ${fmtCents(expectedCents)})`;
-  addAudit('BLIND_CLOSE', `${fmtCents(countedCents)} vs ${fmtCents(expectedCents)}`);
-}
-
-function verifyBankSlip() {
-  const ref = (document.getElementById('slipRefInput').value || '').trim().toUpperCase();
-  const amt = Number(normalizeDigits(document.getElementById('slipAmtInput').value || 0));
-  const box = document.getElementById('slipAlertBox');
-  if (!ref) return;
-
-  const existing = state.slips.find(s => s.ref === ref);
-  if (existing) {
-    box.className = 'alert show error';
-    box.textContent = `🚨 DUPLICATE: ${ref} (${existing.time} — ${fmtCents(existing.amtCents)})`;
-    addAudit('FRAUD_ALERT', ref);
-    return;
-  }
-
-  state.slips.unshift({ ref, amtCents: toCents(amt), time: new Date().toLocaleTimeString() });
-  box.className = 'alert show success';
-  box.textContent = `✅ OK: ${ref} (${fmtCents(toCents(amt))})`;
-  addAudit('VERIFY_SLIP', ref);
-  saveState(); renderSlips();
-}
-
-function demoDuplicateSlip() {
-  document.getElementById('slipRefInput').value = 'BML-2026-889412';
-  document.getElementById('slipAmtInput').value = '423.50';
-  verifyBankSlip();
-}
-
-function renderSlips() {
-  document.getElementById('slipRegistryList').textContent = state.slips.length
-    ? state.slips.map(s => `${s.ref} (${fmtCents(s.amtCents)})`).join(' • ')
-    : I18N[state.lang].none_yet;
-}
-
-function sanitizeUploadedPhoto(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const origKB = (file.size / 1024).toFixed(1);
-  const img = new Image(), reader = new FileReader();
-  reader.onload = (e) => {
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      const maxDim = 1024;
-      let w = img.width, h = img.height;
-      if (w > maxDim || h > maxDim) {
-        if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
-        else { w = Math.round(w * maxDim / h); h = maxDim; }
-      }
-      canvas.width = w; canvas.height = h;
-      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      const cleanKB = ((canvas.toDataURL('image/jpeg', 0.65).length * 0.75) / 1024).toFixed(1);
-      const box = document.getElementById('sanitizeAlertBox');
-      box.className = 'alert show success';
-      box.textContent = `🛡️ ${origKB} KB → ${cleanKB} KB (EXIF Stripped)`;
-      addAudit('IMAGE_SANITIZE', `${origKB}KB -> ${cleanKB}KB`);
-    };
-    img.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-function generateFormalDoc() {
-  const raw = document.getElementById('ocrRawList').value.trim();
-  const dict = I18N[state.lang];
-  const docTitle = document.getElementById('docTitleInput').value.trim() || dict.brand;
-  const lines = raw.split('\n').filter(Boolean);
-  let rowsHtml = '', sumCents = 0;
-  lines.forEach((ln, i) => {
-    const parts = ln.split('-').map(p => p.trim());
-    const name = parts[0] || ln;
-    const qty = Number(normalizeDigits(parts[1] || '1')) || 1;
-    const priceCents = toCents(parts[2] || '0');
-    const totalCents = qty * priceCents;
-    sumCents += totalCents;
-    rowsHtml += `<tr><td>${i + 1}</td><td>${escapeHtml(name)}</td><td class="num">${qty}</td><td class="num">${fmtCents(priceCents)}</td><td class="num">${fmtCents(totalCents)}</td></tr>`;
-  });
-  const doc = document.getElementById('formalDocPreview');
-  doc.style.display = 'block';
-  doc.innerHTML = `
-    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #D4AF37; padding-bottom:8px; margin-bottom:10px;">
-      <div>
-        <h3>${escapeHtml(docTitle)}</h3>
-        <div style="font-size:11px; color:#4B5563;">${escapeHtml(dict.brand)} • ${new Date().toLocaleDateString()}</div>
-      </div>
-      <div style="font-weight:800; color:#F57C00;">VERIFIED</div>
-    </div>
-    <table>
-      <thead><tr><th>#</th><th>${escapeHtml(dict.col_item)}</th><th>${escapeHtml(dict.col_qty)}</th><th>${escapeHtml(dict.col_price)}</th><th>${escapeHtml(dict.col_total)}</th></tr></thead>
-      <tbody>${rowsHtml}</tbody>
-    </table>
-    <div style="text-align:end; font-weight:800; margin-top:10px; font-size:15px; color:#0B3D2E;">
-      ${escapeHtml(dict.grand_total)}: <span class="num">${fmtCents(sumCents)}</span>
-    </div>
-  `;
-}
-
-function shareWhatsAppViber() {
-  const m = computeLedgerMetrics();
-  const text = currentDraft
-    ? `GetRight ${currentDraft.invNo}\n${currentDraft.target}\nTotal: ${fmtCents(currentDraft.totalCents)}`
-    : `GetRight\nRevenue: ${fmtCents(m.rev)} | Net: ${fmtCents(m.net)}`;
-  if (navigator.share) navigator.share({ title: 'GetRight', text }).catch(() => {});
-  else window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
-}
-
-function exportAuditJSON() {
-  const bundle = {
-    exported_at: new Date().toISOString(),
-    metrics: computeLedgerMetrics(),
-    journals: state.journals,
-    saved_templates: state.savedTemplates,
-    saved_docs: state.savedDocs,
-    verified_slips: state.slips,
-    audit_logs: state.auditLogs
-  };
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(bundle, null, 2)], { type: 'application/json' }));
-  a.download = `getright-audit-${Date.now()}.json`;
-  a.click();
-  addAudit('EXPORT_AUDIT', 'JSON');
-}
-
-function togglePeriodLock() {
-  state.periodLocked = !state.periodLocked;
-  updateSecurityToggleButtons();
-  addAudit('PERIOD_LOCK', state.periodLocked ? 'ON' : 'OFF');
-  saveState();
-}
-
-function toggleKillSwitch() {
-  state.killSwitch = !state.killSwitch;
-  updateSecurityToggleButtons();
-  addAudit('KILL_SWITCH', state.killSwitch ? 'ON' : 'OFF');
-  saveState();
-}
-
-function renderAudit() {
-  document.getElementById('auditLogBody').innerHTML = state.auditLogs.map(a => `
-    <tr>
-      <td class="num">${a.time}</td>
-      <td>${escapeHtml(a.actor)}</td>
-      <td><span class="badge">${escapeHtml(a.action)}</span></td>
-      <td>${escapeHtml(a.detail)}</td>
-    </tr>
-  `).join('');
-}
-
-function resetDemoData() { localStorage.removeItem(STORAGE_KEY); state = defaultState(); init(); }
-
-function init() {
-  checkInstalledMode();
-  renderActiveUserBadge();
+(function init(){
   applyLang(state.lang);
-  setDomain(state.domain);
-  document.getElementById('whisperBtn').classList.toggle('active', state.whisper);
-  document.getElementById('invoiceSeqBadge').textContent = `GR-2026-${String(state.invoiceCounter).padStart(4, '0')}`;
-  renderAudit();
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  }
-}
-
-init();
+  if (state.sessionUser) showAppShell();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+})();
 </script>
 </body>
 </html>
